@@ -1,11 +1,12 @@
 {
-  "$comment": "Codec-Profile je Zielformat und Qualitätsstufe 1–10 (Index = Qualität − 1). Einzige Quelle für Oberfläche (src/config/codecProfiles.ts) und Backend (backend/codecArgs.js); tests/codecProfiles.spec.ts vergleicht beide Seiten. Liegt in backend/, weil deploy.sh nur diesen Ordner auf den Server kopiert.",
+  "$comment": "Codec-Profile je Zielformat und Qualitätsstufe 1–10 (Index = Qualität − 1). keepCover: eingebettetes Cover bleibt erhalten (sonst -vn, denn andere Container würden es als Videospur kodieren oder scheitern). extraArgs: feste Zusatzargumente (WMA: wmav2 kann keine Abtastraten über 48 kHz). Einzige Quelle für Oberfläche (src/config/codecProfiles.ts) und Backend (backend/codecArgs.js); tests/codecProfiles.spec.ts vergleicht beide Seiten. Liegt in backend/, weil deploy.sh nur diesen Ordner auf den Server kopiert.",
   "qualityLevels": 10,
   "formats": {
     "mp3": {
       "codec": "libmp3lame",
       "bitratesKbps": [64, 96, 128, 160, 192, 224, 256, 320, 320, 320],
-      "defaultBitrateKbps": 192
+      "defaultBitrateKbps": 192,
+      "keepCover": true
     },
     "aac": {
       "codec": "aac",
@@ -20,11 +21,12 @@
     "wma": {
       "codec": "wmav2",
       "bitratesKbps": [64, 96, 128, 160, 192, 224, 256, 320, 320, 320],
-      "defaultBitrateKbps": 192
+      "defaultBitrateKbps": 192,
+      "extraArgs": ["-ar", "44100"]
     },
     "opus": {
       "codec": "libopus",
-      "bitratesKbps": [32, 48, 64, 96, 128, 160, 192, 256, 320, 510],
+      "bitratesKbps": [32, 48, 64, 96, 128, 160, 192, 256, 256, 256],
       "defaultBitrateKbps": 128
     },
     "ogg": {
@@ -35,7 +37,8 @@
     "flac": {
       "codec": "flac",
       "compressionLevels": [0, 0, 1, 2, 3, 4, 5, 6, 7, 8],
-      "defaultCompressionLevel": 5
+      "defaultCompressionLevel": 5,
+      "keepCover": true
     },
     "wav": {
       "pcmLevels": [

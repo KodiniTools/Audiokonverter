@@ -24,12 +24,12 @@ describe('buildFFmpegArgs', () => {
     ['mp3', 1, ['-codec:a', 'libmp3lame', '-b:a', '64k']],
     ['mp3', 7, ['-codec:a', 'libmp3lame', '-b:a', '256k']],
     ['mp3', 10, ['-codec:a', 'libmp3lame', '-b:a', '320k']],
-    ['aac', 5, ['-codec:a', 'aac', '-b:a', '192k']],
-    ['m4a', 3, ['-codec:a', 'aac', '-b:a', '128k']],
-    ['wma', 8, ['-codec:a', 'wmav2', '-b:a', '320k']],
-    ['opus', 1, ['-codec:a', 'libopus', '-b:a', '32k']],
-    ['opus', 10, ['-codec:a', 'libopus', '-b:a', '510k']],
-    ['ogg', 6, ['-codec:a', 'libvorbis', '-q:a', '6']],
+    ['aac', 5, ['-vn', '-codec:a', 'aac', '-b:a', '192k']],
+    ['m4a', 3, ['-vn', '-codec:a', 'aac', '-b:a', '128k']],
+    ['wma', 8, ['-vn', '-codec:a', 'wmav2', '-b:a', '320k', '-ar', '44100']],
+    ['opus', 1, ['-vn', '-codec:a', 'libopus', '-b:a', '32k']],
+    ['opus', 10, ['-vn', '-codec:a', 'libopus', '-b:a', '256k']],
+    ['ogg', 6, ['-vn', '-codec:a', 'libvorbis', '-q:a', '6']],
   ])('%s mit Qualität %i', (format, quality, expected) => {
     expect(codecArgs(format, quality)).toEqual(expected)
   })
@@ -49,7 +49,7 @@ describe('buildFFmpegArgs', () => {
     [7, 'pcm_s24le'],
     [8, 'pcm_f32le'],
   ])('wav: Qualität %i ergibt %s', (quality, codec) => {
-    expect(codecArgs('wav', quality)).toEqual(['-codec:a', codec])
+    expect(codecArgs('wav', quality)).toEqual(['-vn', '-codec:a', codec])
   })
 
   it.each<[number, string]>([
@@ -57,12 +57,12 @@ describe('buildFFmpegArgs', () => {
     [5, 'pcm_s24be'],
     [8, 'pcm_s32be'],
   ])('aiff: Qualität %i ergibt %s', (quality, codec) => {
-    expect(codecArgs('aiff', quality)).toEqual(['-codec:a', codec])
+    expect(codecArgs('aiff', quality)).toEqual(['-vn', '-codec:a', codec])
   })
 
   it('fällt bei Qualität außerhalb 1–10 auf die Standard-Bitrate zurück', () => {
     expect(codecArgs('mp3', 0)).toEqual(['-codec:a', 'libmp3lame', '-b:a', '192k'])
-    expect(codecArgs('opus', 11)).toEqual(['-codec:a', 'libopus', '-b:a', '128k'])
+    expect(codecArgs('opus', 11)).toEqual(['-vn', '-codec:a', 'libopus', '-b:a', '128k'])
   })
 
   it('verwirft bei WebM-Eingaben die Videospur (-vn)', () => {
@@ -70,7 +70,17 @@ describe('buildFFmpegArgs', () => {
     expect(args.slice(0, 4)).toEqual(['-y', '-i', 'input.webm', '-vn'])
   })
 
-  it('setzt -vn nicht bei reinen Audio-Eingaben', () => {
+  it('setzt -vn bei WebM nur einmal, auch bei MP3 und FLAC', () => {
+    for (const format of ['ogg', 'mp3', 'flac'] as AudioFormat[]) {
+      const args = buildFFmpegArgs('input.webm', `output.${format}`, format, 5)
+      expect(
+        args.filter((arg) => arg === '-vn'),
+        format
+      ).toHaveLength(1)
+    }
+  })
+
+  it('setzt -vn nicht bei MP3 aus Audio-Eingaben (Cover bleibt erhalten)', () => {
     expect(buildFFmpegArgs('input.flac', 'output.mp3', 'mp3', 5)).not.toContain('-vn')
   })
 })

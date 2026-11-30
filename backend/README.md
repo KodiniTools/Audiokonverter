@@ -80,7 +80,8 @@ Repo-Root) prüft, dass beide Seiten für jede Stufe dieselben Argumente bilden.
 | `PORT` | `9000` | nginx proxied `/audiokonverter/` hierher |
 | `FILES_DIR` | `<dieser Ordner>/files` | in `ecosystem.config.cjs` auf `/var/www/kodinitools.com/audiokonverter/files` gesetzt |
 | `CONVERT_TTL_MS` | `21600000` (6 h) | Ergebnisse älter als dieser Wert werden automatisch gelöscht; `0` schaltet das Aufräumen ab. Siehe unten. |
-| `FFMPEG_TIMEOUT_MS` | `120000` | Abbruch langer Konvertierungen |
+| `FFMPEG_TIMEOUT_MS` | `120000` | Grundzeit je Konvertierung; dazu 1 s je Sekunde Audio (Dauer per ffprobe) |
+| `FFMPEG_TIMEOUT_MAX_MS` | `1800000` | Obergrenze des Zeitlimits (30 min) |
 | `MAX_UPLOAD_BYTES` | `314572800` | 300 MB |
 | `FFMPEG_MAX_CONCURRENT` | Anzahl CPU-Kerne | Höchstens so viele ffmpeg-Prozesse laufen gleichzeitig; weitere Anfragen warten (FIFO). Die Oberfläche schickt bis zu 3 Dateien parallel. |
 | `JOB_ORPHAN_MS` | `30000` | Job ohne verbundenen Client wird nach dieser Zeit abgebrochen |

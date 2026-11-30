@@ -3,6 +3,7 @@
     <div
       class="drop-area"
       :class="{ 'drag-over': isDragging }"
+      @click="triggerFileInput"
       @drop.prevent="handleDrop"
       @dragover.prevent="isDragging = true"
       @dragleave.prevent="isDragging = false"
@@ -258,14 +259,16 @@ async function processFiles(files: File[]): Promise<void> {
     }
   }
 
+  // Nicht unterstützte Dateien (z. B. Cover-Bilder in einem Ordner) ergeben eine einzige Sammelmeldung
+  let unsupportedCount = 0
   candidates.forEach((file) => {
-    if (file.size > MAX_FILE_SIZE) {
-      errors.push(`${file.name}: ${t('errors.fileTooLarge')}`)
+    if (!isAudioFile(file)) {
+      unsupportedCount++
       return
     }
 
-    if (!isAudioFile(file)) {
-      errors.push(`${file.name}: ${t('errors.unsupportedFile')}`)
+    if (file.size > MAX_FILE_SIZE) {
+      errors.push(`${file.name}: ${t('errors.fileTooLarge')}`)
       return
     }
 
@@ -276,6 +279,12 @@ async function processFiles(files: File[]): Promise<void> {
     audioStore.addFiles(validFiles)
     showToast('success', t('toast.fileAdded'), {
       message: t('upload.filesSelected', { count: validFiles.length }),
+    })
+  }
+
+  if (unsupportedCount > 0) {
+    showToast('warning', t('toast.unsupportedFormat'), {
+      message: t('upload.skipped', { count: unsupportedCount }, unsupportedCount),
     })
   }
 
@@ -302,6 +311,7 @@ onBeforeUnmount(() => {
   gap: var(--ds-space-2);
   padding: var(--ds-space-8) var(--ds-space-6);
   text-align: center;
+  cursor: pointer;
   background: var(--ds-surface-1);
   border: var(--ds-border-width) dashed var(--ds-border-strong);
   border-radius: var(--ds-radius-lg);

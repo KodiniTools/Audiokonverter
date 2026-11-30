@@ -1,12 +1,12 @@
 import type { AudioFile } from '@/types'
+import { fetchConvertedBlob } from '@/utils/fetchConverted'
 import { saveBlobToDevice, type SaveResult } from '@/utils/fileSaver'
 
 export function useDownload() {
   async function downloadFile(fileData: AudioFile): Promise<SaveResult> {
     if (!fileData.convertedUrl) return 'cancelled'
 
-    const response = await fetch(fileData.convertedUrl)
-    const blob = await response.blob()
+    const blob = await fetchConvertedBlob(fileData)
     const suggestedName = fileData.convertedName ?? `converted-${fileData.name}`
     return saveBlobToDevice(blob, suggestedName)
   }

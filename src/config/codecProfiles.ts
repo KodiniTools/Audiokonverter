@@ -30,6 +30,10 @@ export interface CodecProfile {
   compressionLevels?: number[]
   defaultCompressionLevel?: number
   pcmLevels?: PcmLevel[]
+  /** Eingebettetes Cover übernehmen (MP3, FLAC); sonst wird die Bildspur verworfen (-vn). */
+  keepCover?: boolean
+  /** Feste Zusatzargumente nach den Codec-Argumenten (WMA: -ar 44100). */
+  extraArgs?: string[]
 }
 
 export const QUALITY_LEVELS: number = table.qualityLevels
@@ -62,6 +66,12 @@ function vbrQuality(profile: CodecProfile, quality: number): number | null {
 
 /** ffmpeg-Codec-Argumente der lokalen Konvertierung (ohne Ein- und Ausgabe). */
 export function codecArgs(format: AudioFormat, quality: number): string[] {
+  const profile = CODEC_PROFILES[format]
+  const video = profile.keepCover ? [] : ['-vn']
+  return [...video, ...encoderArgs(format, quality), ...(profile.extraArgs ?? [])]
+}
+
+function encoderArgs(format: AudioFormat, quality: number): string[] {
   const profile = CODEC_PROFILES[format]
   const pcm = pcmLevel(format, quality)
   if (pcm) return ['-codec:a', pcm.codec]

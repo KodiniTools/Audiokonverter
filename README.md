@@ -1,239 +1,74 @@
-# 🎵 Audio Konverter MP3, WAV, FLAC, OGG, AAC, M4A
+# Audio-Konverter
 
-Eine moderne Audio-Konverter-Anwendung mit Vue 3, Vite und i18n-Unterstützung.
+Audiodateien zwischen MP3, WAV, FLAC, OGG, AAC, M4A, OPUS, AIFF und WMA umwandeln.
+Live: <https://kodinitools.com/audiokonverter/> (App: `/audiokonverter/app`).
 
-## ✨ Features
+## Funktionen
 
-- 🎯 **Modern & Responsiv** - Gebaut mit Vue 3 Composition API
-- 🌍 **Mehrsprachig** - Deutsch & Englisch mit Vue I18n
-- 🎨 **Dark Mode** - Automatischer Theme-Wechsel
-- 📦 **Drag & Drop** - Intuitive Datei-Upload-Funktion
-- 🔄 **Batch-Konvertierung** - Mehrere Dateien gleichzeitig
-- 🎛️ **Flexible Einstellungen** - Format & Qualität anpassbar
-- 📱 **Mobile-Ready** - Optimiert für alle Geräte
+- **Eingabe:** MP3, WAV, FLAC, OGG, AAC, M4A, OPUS, AIFF (`.aiff`, `.aif`), WMA, WebM (`.webm`, `.weba`)
+  sowie ZIP-Archive mit solchen Dateien (im Browser entpackt). Hinzufügen per Auswahl,
+  Ordner, Drag & Drop oder Strg+V.
+- **Ausgabe:** MP3, WAV, FLAC, OGG, AAC, M4A, OPUS, AIFF, WMA.
+- **Qualität:** Regler mit 10 Stufen (Standard 7). Die Werte je Format stehen in
+  [`backend/codecProfiles.json`](backend/codecProfiles.json), z. B. MP3 64–320 kbps,
+  OPUS 32–256 kbps, WAV 16/24/32 Bit, FLAC Kompressionsstufe 0–8.
+- **Cover und Tags:** Tags werden übernommen. Eingebettete Cover bleiben nur bei MP3 und FLAC
+  erhalten; bei allen anderen Formaten wird die Bildspur verworfen (`-vn`). WMA wird immer
+  mit 44,1 kHz gespeichert.
+- **Download:** einzeln, „Alle laden“ oder „ZIP Download“; Teilen (Web Share API) und
+  Übergabe an andere KodiniTools-Werkzeuge über IndexedDB (`?source=audiokonverter`).
+- Format und Qualität werden in `localStorage` (`audiokonverter_settings`) gespeichert und
+  sind während einer laufenden Umwandlung gesperrt.
 
-## 🚀 Unterstützte Formate
+## Verarbeitung: Browser oder Server
 
-**Input & Output:**
-- MP3
-- WAV
-- FLAC
-- OGG Vorbis
-- AAC
-- M4A
+| Datei | Weg | Anzeige in der Liste |
+| --- | --- | --- |
+| bis 20 MB | FFmpeg.wasm im Browser, kein Upload | „Lokal“ |
+| über 20 MB | Upload an `backend/server.js` | „Server“ |
+| bis 20 MB, Browser-Umwandlung nicht möglich | Server (Rückfall) | „Server“ + Hinweis mit Anzahl |
 
-## 🛠️ Technologie-Stack
+- Vor dem ersten lokalen Lauf wartet die App, bis FFmpeg.wasm geladen ist („Wird vorbereitet…“).
+  Scheitert das Laden, gehen die Dateien sichtbar an den Server.
+- Lokal läuft eine Datei nach der anderen, auf dem Server bis zu 3 gleichzeitig.
+- Server: Originaldatei wird nach der Umwandlung gelöscht, Ergebnisse nach 6 Stunden
+  (`CONVERT_TTL_MS`). Zeitlimit: 2 Minuten plus Länge der Aufnahme, höchstens 30 Minuten.
+- Limits: 300 MB pro Datei; ZIP höchstens 500 MB, 1.000 Einträge, 2 GB entpackt.
 
-- **Frontend:** Vue 3 + Vite
-- **State Management:** Pinia
-- **i18n:** Vue I18n
-- **Icons:** FontAwesome
-- **Styling:** CSS3 mit CSS Variables
+Details zum Backend (Endpunkte, Umgebungsvariablen, Deploy): [`backend/README.md`](backend/README.md).
 
-## 📦 Installation
+## Technik
 
-### Voraussetzungen
+Vue 3 (Composition API, `<script setup>`), TypeScript, Pinia, Vue Router, vue-i18n (DE/EN),
+Vite mit PWA-Plugin, FFmpeg.wasm (`@ffmpeg/core` 0.12.6). Backend: Node/Express mit ffmpeg.
 
-- Node.js >= 16.0.0
-- npm >= 8.0.0
+```
+src/
+  components/     Oberfläche (FileUpload, FileList, ConversionSettings, GlobalActions, StatusDisplay …)
+  config/         codecProfiles.ts (liest backend/codecProfiles.json)
+  services/       WasmAudioService (FFmpeg.wasm), serverJob (Fortschritt per SSE)
+  stores/         audioStore (Warteschlange, Lokal/Server, Abbruch)
+  utils/          Dateitypen, ZIP, Fehlerzuordnung, Download
+  locales/        de.ts, en.ts
+backend/          server.js, codecArgs.js, jobs.js, Tests
+tests/            Vitest
+```
 
-### Setup
+## Entwicklung
 
-1. **Dependencies installieren:**
 ```bash
 npm install
-```
+npm run dev          # Vite; /api und /files gehen an http://localhost:3001
+PORT=3001 node backend/server.js   # Backend lokal (ffmpeg und ffprobe im PATH)
 
-2. **Development Server starten:**
-```bash
-npm run dev
-```
-
-3. **Production Build erstellen:**
-```bash
-npm run build
-```
-
-4. **Preview Production Build:**
-```bash
-npm run preview
-```
-
-## 🔧 Backend-Integration
-
-Das Frontend ist konfiguriert, um mit einem Backend-Server zu kommunizieren:
-
-- **Backend URL:** `http://localhost:3001`
-- **API Endpunkte:**
-  - `POST /api/convert` - Datei-Konvertierung
-  - `GET /files/:filename` - Download konvertierte Dateien
-
-### Backend starten
-
-Stelle sicher, dass der Backend-Server läuft:
-
-```bash
-cd backend
-npm install
-npm start
-```
-
-## 📁 Projektstruktur
-
-```
-audio-converter-vue/
-├── src/
-│   ├── assets/
-│   │   └── styles/
-│   │       └── main.css          # Globale Styles
-│   ├── components/
-│   │   ├── HeaderNav.vue         # Navigation
-│   │   ├── HeaderTitle.vue       # Titel
-│   │   ├── FileUpload.vue        # Drag & Drop Upload
-│   │   ├── FileList.vue          # Dateiliste
-│   │   ├── ConversionSettings.vue # Konvertierungs-Einstellungen
-│   │   ├── GlobalActions.vue     # Globale Aktionen
-│   │   ├── StatusDisplay.vue     # Status-Anzeige
-│   │   ├── FaqSection.vue        # FAQ
-│   │   └── ToastContainer.vue    # Toast-Benachrichtigungen
-│   ├── composables/
-│   │   └── useToast.js           # Toast Composable
-│   ├── locales/
-│   │   ├── de.js                 # Deutsche Übersetzungen
-│   │   ├── en.js                 # Englische Übersetzungen
-│   │   └── index.js              # i18n Konfiguration
-│   ├── stores/
-│   │   ├── audioStore.js         # Audio State Management
-│   │   └── themeStore.js         # Theme State Management
-│   ├── App.vue                   # Hauptkomponente
-│   └── main.js                   # Entry Point
-├── public/                        # Statische Assets
-├── index.html                     # HTML Template
-├── vite.config.js                 # Vite Konfiguration
-└── package.json                   # Dependencies
-
-```
-
-## 🌍 Internationalisierung (i18n)
-
-Die App unterstützt mehrere Sprachen:
-
-- **Deutsch (de)** - Standard
-- **Englisch (en)**
-
-### Sprache hinzufügen
-
-1. Erstelle neue Sprachdatei in `src/locales/`:
-```javascript
-// src/locales/fr.js
-export default {
-  app: {
-    title: 'Convertisseur Audio',
-    // ...
-  }
-}
-```
-
-2. Import in `src/locales/index.js`:
-```javascript
-import fr from './fr.js'
-
-export const i18n = createI18n({
-  messages: {
-    de,
-    en,
-    fr  // Neue Sprache hinzufügen
-  }
-})
-```
-
-## 🎨 Theming
-
-Die App unterstützt Light & Dark Mode:
-
-- **Automatische Erkennung** - Folgt System-Präferenz
-- **Manueller Wechsel** - Toggle-Button in Navigation
-- **Persistenz** - Theme wird in localStorage gespeichert
-
-### CSS Variablen anpassen
-
-```css
-:root {
-  --primary-color: #3b82f6;
-  --success-color: #4caf50;
-  --error-color: #f44336;
-  /* ... */
-}
-```
-
-## 🔌 API Integration
-
-### Konvertierungs-Request
-
-```javascript
-const formData = new FormData()
-formData.append('file', audioFile)
-formData.append('format', 'mp3')
-formData.append('quality', '7')
-
-const response = await axios.post('/api/convert', formData)
-```
-
-### Response Format
-
-```json
-{
-  "ok": true,
-  "output": "/files/converted-file.mp3",
-  "filename": "converted-file.mp3"
-}
-```
-
-## 📝 Konfiguration
-
-### Vite Proxy (vite.config.js)
-
-```javascript
-server: {
-  proxy: {
-    '/api': 'http://localhost:3001',
-    '/files': 'http://localhost:3001'
-  }
-}
-```
-
-## 🧪 Testing
-
-```bash
+npm test             # Vitest
+npm run type-check
 npm run lint
+cd backend && PORT=9105 FILES_DIR=$(mktemp -d) node test/convert.test.cjs
 ```
 
-## 📱 Browser-Unterstützung
+Deploy: `deploy.sh` (Linux) bzw. `deploy.ps1` (Windows).
 
-- Chrome/Edge (letzte 2 Versionen)
-- Firefox (letzte 2 Versionen)
-- Safari (letzte 2 Versionen)
-- Mobile Browser (iOS Safari, Chrome Mobile)
+## Lizenz
 
-## 🤝 Contributing
-
-Contributions sind willkommen! Bitte erstelle einen Pull Request.
-
-## 📄 License
-
-MIT License
-
-## 👨‍💻 Autor
-
-Dinko Ramić - Kodini Tools kodinitools.com
-
-## 🙏 Credits
-
-- Vue.js Team
-- FontAwesome
-- Vite Team
-- Vue I18n Team
-
----
-
-**Viel Spaß beim Konvertieren! 🎵**
+MIT. Autor: Dinko Ramić, [KodiniTools](https://kodinitools.com).

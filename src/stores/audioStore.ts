@@ -18,6 +18,12 @@ import {
 } from '@/services/serverJob'
 import type { AudioFile, AudioFormat, ConversionResult, SavedSettings } from '@/types'
 
+/** Format und Qualität eines Laufs; beim Start festgehalten, damit Änderungen ihn nicht mischen. */
+export interface RunSettings {
+  format: AudioFormat
+  quality: number
+}
+
 const STORAGE_KEY = 'audiokonverter_settings'
 
 // Höchstens so viele Server-Konvertierungen gleichzeitig. Das Backend begrenzt
@@ -52,9 +58,21 @@ export const useAudioStore = defineStore('audio', () => {
   const conversionProgress = ref<Record<string, number>>({})
   const wasmReady = ref(false)
   const wasmLoading = ref(false)
+  // FFmpeg.wasm ließ sich nicht laden: kleine Dateien gehen ab dann direkt an den Server
+  const wasmFailed = ref(false)
+  // „Konvertieren“ wartet auf das Laden von FFmpeg.wasm
+  const isPreparing = ref(false)
+  // Dateien bis 20 MB, die im letzten Lauf statt im Browser auf dem Server umgewandelt wurden
+  const lastRunServerFallbacks = ref(0)
 
   // Steuert den Abbruch des laufenden Konvertierungslaufs (Server + WASM)
   let abortController: AbortController | null = null
+  // Abbruch je Datei (Entfernen während der Umwandlung); folgt dem Lauf-Abbruch
+  const fileAborts = new Map<string, AbortController>()
+  // Datei, die gerade lokal (FFmpeg.wasm) umgewandelt wird
+  let localRunningId: string | null = null
+  let wasmPromise: Promise<void> | null = null
+  let serverFallbacks = 0
 
   // Computed
   const hasFiles = computed(() => audioFiles.value.length > 0)
@@ -81,29 +99,43 @@ export const useAudioStore = defineStore('audio', () => {
       convertedName: null,
       convertedSize: null,
       convertedFormat: null,
-      processedLocally: shouldProcessLocally(file),
+      processedLocally: shouldProcessLocally(file) && !wasmFailed.value,
       error: null,
     }))
 
     audioFiles.value.push(...newFiles)
 
-    if (newFiles.some((f) => f.processedLocally) && !wasmReady.value && !wasmLoading.value) {
-      preloadWasm()
+    if (newFiles.some((f) => f.processedLocally) && !wasmReady.value) {
+      void preloadWasm()
     }
 
     return newFiles
   }
 
-  async function preloadWasm(): Promise<void> {
+  /**
+   * Lädt FFmpeg.wasm (einmal; parallele Aufrufe teilen sich das Laden). Scheitert
+   * es, werden wartende kleine Dateien als „Server“ gekennzeichnet.
+   */
+  function preloadWasm(): Promise<void> {
+    if (wasmReady.value || wasmFailed.value) return Promise.resolve()
+    if (wasmPromise) return wasmPromise
     wasmLoading.value = true
-    try {
-      await loadFFmpeg()
-      wasmReady.value = true
-    } catch (err) {
-      console.warn('FFmpeg.wasm konnte nicht geladen werden, Fallback auf Server:', err)
-    } finally {
-      wasmLoading.value = false
-    }
+    wasmPromise = (async () => {
+      try {
+        await loadFFmpeg()
+        wasmReady.value = true
+      } catch (err) {
+        console.warn('FFmpeg.wasm konnte nicht geladen werden, Fallback auf Server:', err)
+        wasmFailed.value = true
+        for (const f of audioFiles.value) {
+          if (f.status !== 'completed') f.processedLocally = false
+        }
+      } finally {
+        wasmLoading.value = false
+        wasmPromise = null
+      }
+    })()
+    return wasmPromise
   }
 
   // Lokal (FFmpeg.wasm) erzeugte Ergebnisse liegen als Blob-URL im Speicher und
@@ -116,20 +148,28 @@ export const useAudioStore = defineStore('audio', () => {
     }
   }
 
+  /** Bricht die Umwandlung einer einzelnen Datei ab (falls sie gerade läuft oder wartet). */
+  function abortFile(fileId: string): void {
+    fileAborts.get(fileId)?.abort()
+    if (localRunningId === fileId) terminateFFmpeg()
+  }
+
   function removeFile(fileId: string): void {
     const index = audioFiles.value.findIndex((f) => f.id === fileId)
     if (index === -1) return
+    abortFile(fileId)
     revokeConvertedUrl(audioFiles.value[index])
     audioFiles.value.splice(index, 1)
     convertedFiles.value = convertedFiles.value.filter((f) => f.id !== fileId)
   }
 
   function clearAllFiles(): void {
+    // Laufende Umwandlungen abbrechen; der Lauf setzt isConverting selbst zurück
+    cancelConversion()
     audioFiles.value.forEach(revokeConvertedUrl)
     audioFiles.value = []
     convertedFiles.value = []
     conversionProgress.value = {}
-    isConverting.value = false
   }
 
   function updateFileProgress(
@@ -147,15 +187,17 @@ export const useAudioStore = defineStore('audio', () => {
 
   async function convertFileLocally(
     fileData: AudioFile,
+    settings: RunSettings,
     signal?: AbortSignal
   ): Promise<ConversionResult> {
     updateFileProgress(fileData.id, 0, 'converting')
+    localRunningId = fileData.id
 
     try {
       const blob = await convertLocally(
         fileData.file,
-        currentFormat.value,
-        currentQuality.value,
+        settings.format,
+        settings.quality,
         (progress) => updateFileProgress(fileData.id, Math.min(progress, 99))
       )
 
@@ -164,8 +206,8 @@ export const useAudioStore = defineStore('audio', () => {
 
       if (file) {
         file.convertedUrl = URL.createObjectURL(blob)
-        file.convertedName = getConvertedFileName(fileData.name, currentFormat.value)
-        file.convertedFormat = currentFormat.value.toUpperCase()
+        file.convertedName = getConvertedFileName(fileData.name, settings.format)
+        file.convertedFormat = settings.format.toUpperCase()
         file.convertedSize = blob.size
         file.status = 'completed'
         file.processedLocally = true
@@ -181,18 +223,26 @@ export const useAudioStore = defineStore('audio', () => {
         return { success: false, error: 'cancelled' }
       }
       console.warn('Lokale Konvertierung fehlgeschlagen, Fallback auf Server:', error)
-      return convertFileRemotely(fileData, signal)
+      // Sichtbar machen: Die Datei geht jetzt doch auf den Server
+      const file = audioFiles.value.find((f) => f.id === fileData.id)
+      if (file) file.processedLocally = false
+      serverFallbacks++
+      localRunningId = null
+      return convertFileRemotely(fileData, settings, signal)
+    } finally {
+      if (localRunningId === fileData.id) localRunningId = null
     }
   }
 
   async function convertFileRemotely(
     fileData: AudioFile,
+    settings: RunSettings,
     signal?: AbortSignal
   ): Promise<ConversionResult> {
     const formData = new FormData()
     formData.append('file', fileData.file)
-    formData.append('format', currentFormat.value)
-    formData.append('quality', String(currentQuality.value))
+    formData.append('format', settings.format)
+    formData.append('quality', String(settings.quality))
     // Job-Modus: echter Fortschritt per Server-Sent Events. Ein Backend ohne
     // Job-Modus ignoriert das Feld und antwortet wie bisher synchron.
     formData.append('mode', 'job')
@@ -241,8 +291,8 @@ export const useAudioStore = defineStore('audio', () => {
       if (file) {
         const urlPath = data.url.startsWith('/') ? data.url : `/${data.url}`
         file.convertedUrl = `/audiokonverter${urlPath}`
-        file.convertedName = getConvertedFileName(fileData.name, currentFormat.value)
-        file.convertedFormat = currentFormat.value.toUpperCase()
+        file.convertedName = getConvertedFileName(fileData.name, settings.format)
+        file.convertedFormat = settings.format.toUpperCase()
         file.convertedSize = data.size ?? null
         file.status = 'completed'
         file.processedLocally = false
@@ -284,11 +334,56 @@ export const useAudioStore = defineStore('audio', () => {
     delete conversionProgress.value[fileId]
   }
 
-  async function convertFile(fileData: AudioFile, signal?: AbortSignal): Promise<ConversionResult> {
-    if (wasmReady.value && shouldProcessLocally(fileData.file)) {
-      return convertFileLocally(fileData, signal)
+  /** Eigenes Abbruch-Signal je Datei, das auch beim Abbruch des ganzen Laufs auslöst. */
+  function fileSignal(fileId: string, runSignal: AbortSignal): AbortSignal {
+    const controller = new AbortController()
+    if (runSignal.aborted) controller.abort()
+    else runSignal.addEventListener('abort', () => controller.abort(), { once: true })
+    fileAborts.set(fileId, controller)
+    return controller.signal
+  }
+
+  function isLocal(fileData: AudioFile): boolean {
+    return wasmReady.value && fileData.processedLocally && shouldProcessLocally(fileData.file)
+  }
+
+  async function convertFile(
+    fileData: AudioFile,
+    settings: RunSettings,
+    runSignal: AbortSignal
+  ): Promise<ConversionResult> {
+    const signal = fileSignal(fileData.id, runSignal)
+    try {
+      if (signal.aborted) return { success: false, error: 'cancelled' }
+      return isLocal(fileData)
+        ? await convertFileLocally(fileData, settings, signal)
+        : await convertFileRemotely(fileData, settings, signal)
+    } finally {
+      fileAborts.delete(fileData.id)
     }
-    return convertFileRemotely(fileData, signal)
+  }
+
+  /** Neuer Versuch einer Datei: zuerst wieder im Browser, wenn sie klein genug ist. */
+  function resetRoute(fileData: AudioFile): void {
+    if (fileData.status === 'error') {
+      fileData.processedLocally = shouldProcessLocally(fileData.file) && !wasmFailed.value
+    }
+  }
+
+  /** Wartet vor dem Lauf auf FFmpeg.wasm, wenn kleine Dateien im Browser umgewandelt werden sollen. */
+  async function waitForWasm(files: AudioFile[], signal: AbortSignal): Promise<void> {
+    if (wasmReady.value || wasmFailed.value || signal.aborted) return
+    if (!files.some((f) => f.processedLocally && shouldProcessLocally(f.file))) return
+    isPreparing.value = true
+    try {
+      // „Abbrechen“ beendet auch das Warten; das Laden selbst läuft im Hintergrund weiter.
+      await new Promise<void>((resolve) => {
+        signal.addEventListener('abort', () => resolve(), { once: true })
+        preloadWasm().then(resolve, resolve)
+      })
+    } finally {
+      isPreparing.value = false
+    }
   }
 
   /**
@@ -297,18 +392,24 @@ export const useAudioStore = defineStore('audio', () => {
    * Abbruch noch laufende Dateien auf 'pending' zurück. Läuft bereits eine
    * Konvertierung, gibt es null zurück und es passiert nichts.
    */
-  async function runExclusive<T>(task: (signal: AbortSignal) => Promise<T>): Promise<T | null> {
+  async function runExclusive<T>(
+    task: (signal: AbortSignal, settings: RunSettings) => Promise<T>
+  ): Promise<T | null> {
     if (isConverting.value) return null
 
     isConverting.value = true
     isCancelling.value = false
+    serverFallbacks = 0
     // Frischen Abbruch-Controller für diesen Lauf erstellen
     abortController = new AbortController()
     const signal = abortController.signal
+    // Format und Qualität gelten für den ganzen Lauf (die Auswahl ist währenddessen gesperrt)
+    const settings: RunSettings = { format: currentFormat.value, quality: currentQuality.value }
 
     try {
-      return await task(signal)
+      return await task(signal, settings)
     } finally {
+      lastRunServerFallbacks.value = serverFallbacks
       // Falls abgebrochen: noch als 'converting' markierte Dateien sauber
       // zurücksetzen. Die hochgeladenen Dateien bleiben immer erhalten.
       if (signal.aborted) {
@@ -323,22 +424,31 @@ export const useAudioStore = defineStore('audio', () => {
   }
 
   async function convertAllFiles(): Promise<{ cancelled: boolean }> {
-    const outcome = await runExclusive(async (signal) => {
+    const outcome = await runExclusive(async (signal, settings) => {
       const pendingFiles = audioFiles.value.filter(
         (f) => f.status === 'pending' || f.status === 'error'
       )
+      pendingFiles.forEach(resetRoute)
+      await waitForWasm(pendingFiles, signal)
+      if (signal.aborted) return { cancelled: true }
+
       const localFiles: AudioFile[] = []
       const serverFiles: AudioFile[] = []
       for (const fileData of pendingFiles) {
-        if (wasmReady.value && shouldProcessLocally(fileData.file)) localFiles.push(fileData)
+        if (isLocal(fileData)) localFiles.push(fileData)
         else serverFiles.push(fileData)
       }
 
       // Beide Warteschlangen laufen nebeneinander; nach einem Abbruch startet
-      // keine von beiden eine neue Datei.
+      // keine von beiden eine neue Datei. Entfernte Dateien werden übersprungen.
+      const stillListed = (f: AudioFile) => audioFiles.value.some((x) => x.id === f.id)
       await Promise.all([
-        runPool(localFiles, 1, signal, (f) => convertFileLocally(f, signal)),
-        runPool(serverFiles, SERVER_CONCURRENCY, signal, (f) => convertFileRemotely(f, signal)),
+        runPool(localFiles, 1, signal, (f) =>
+          stillListed(f) ? convertFile(f, settings, signal) : Promise.resolve()
+        ),
+        runPool(serverFiles, SERVER_CONCURRENCY, signal, (f) =>
+          stillListed(f) ? convertFile(f, settings, signal) : Promise.resolve()
+        ),
       ])
 
       return { cancelled: signal.aborted }
@@ -358,9 +468,11 @@ export const useAudioStore = defineStore('audio', () => {
     const fileData = audioFiles.value.find((f) => f.id === fileId)
     if (!fileData || fileData.status !== 'error') return { started: false, cancelled: false }
 
-    const outcome = await runExclusive(async (signal) => {
+    const outcome = await runExclusive(async (signal, settings) => {
+      resetRoute(fileData)
       fileData.error = null
-      const result = await convertFile(fileData, signal)
+      await waitForWasm([fileData], signal)
+      const result = await convertFile(fileData, settings, signal)
       return { started: true, cancelled: signal.aborted, result }
     })
     return outcome ?? { started: false, cancelled: false }
@@ -401,6 +513,9 @@ export const useAudioStore = defineStore('audio', () => {
     conversionProgress,
     wasmReady,
     wasmLoading,
+    wasmFailed,
+    isPreparing,
+    lastRunServerFallbacks,
     hasFiles,
     hasConvertedFiles,
     fileCount,
