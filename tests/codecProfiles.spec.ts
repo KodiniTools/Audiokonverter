@@ -40,9 +40,9 @@ const ALL_FORMATS: AudioFormat[] = [
 ]
 const QUALITIES = Array.from({ length: QUALITY_LEVELS }, (_, i) => i + 1)
 
-/** Argumente, die nur der Server setzt (M4A: Videospur verwerfen, moov nach vorn). */
+/** Argumente, die nur der Server setzt (M4A: moov nach vorn). */
 const SERVER_ONLY_ARGS: Partial<Record<AudioFormat, string[]>> = {
-  m4a: ['-vn', '-movflags', '+faststart'],
+  m4a: ['-movflags', '+faststart'],
 }
 
 function serverCodecArgs(format: AudioFormat, quality: number): string[] {
@@ -89,12 +89,27 @@ describe('Codec-Profile: eine Tabelle für Oberfläche und Backend', () => {
       '128k',
     ])
   })
+
+  it('Cover bleibt nur bei MP3 und FLAC, alle anderen verwerfen die Bildspur (B3)', () => {
+    for (const format of ALL_FORMATS) {
+      const keep = format === 'mp3' || format === 'flac'
+      expect(codecArgs(format, 7).includes('-vn'), format).toBe(!keep)
+      expect(serverCodecArgs(format, 7).includes('-vn'), format).toBe(!keep)
+    }
+  })
+
+  it('WMA wird immer mit 44,1 kHz gespeichert, OPUS höchstens mit 256 kbps (B4)', () => {
+    for (const quality of QUALITIES) {
+      expect(codecArgs('wma', quality).slice(-2)).toEqual(['-ar', '44100'])
+      expect(bitrateKbps('opus', quality)).toBeLessThanOrEqual(256)
+    }
+  })
 })
 
 describe('Abfragen der Tabelle', () => {
   it('bitrateKbps liefert die Bitrate je Stufe und null ohne Bitraten-Tabelle', () => {
     expect(bitrateKbps('mp3', 7)).toBe(256)
-    expect(bitrateKbps('opus', 10)).toBe(510)
+    expect(bitrateKbps('opus', 10)).toBe(256)
     expect(bitrateKbps('opus', 11)).toBe(128)
     expect(bitrateKbps('flac', 5)).toBeNull()
   })

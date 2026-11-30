@@ -20,6 +20,8 @@ const en = {
     pasteHint: 'or paste from clipboard (Ctrl + V)',
     filesSelected: '{count} file | {count} files',
     extracting: 'Extracting ZIP …',
+    skipped:
+      '{count} file skipped (not a supported audio format) | {count} files skipped (not a supported audio format)',
   },
   zip: {
     extracted: '{count} audio file extracted. | {count} audio files extracted.',
@@ -59,6 +61,7 @@ const en = {
     },
     convert: 'Convert',
     converting: 'Converting...',
+    preparing: 'Preparing\u2026',
     cancel: 'Cancel',
     cancelling: 'Cancelling...',
     progress: 'Progress',
@@ -114,6 +117,10 @@ const en = {
     zipDownloadFailed: 'ZIP download failed',
     allFilesDownloaded: 'All files downloaded',
     downloadFailed: 'Download failed',
+    fileExpired:
+      'The file is no longer on the server (results are deleted after 6 hours). Please convert it again.',
+    serverFallback:
+      '{count} file was converted on the server instead of in the browser. | {count} files were converted on the server instead of in the browser.',
   },
   errors: {
     uploadFailed: 'Upload failed',
@@ -123,6 +130,15 @@ const en = {
     networkError: 'Network error',
     serverError: 'Server error',
     unsupportedFile: 'Not supported',
+  },
+  conversionErrors: {
+    serverBusy: 'The server is busy right now. Please click “Retry” in a minute.',
+    timeout: 'The conversion took too long.',
+    network: 'Network error. Please check your connection and click “Retry”.',
+    tooLarge: 'Too large (max. 300MB)',
+    expired:
+      'The file is no longer on the server (results are deleted after 6 hours). Please convert it again.',
+    failed: 'The file could not be converted. Is it damaged or not a supported audio format?',
   },
   tools: {
     title: 'Our Audio Tools',
@@ -198,15 +214,15 @@ const en = {
       },
       quality: {
         q: 'What does the quality setting mean?',
-        a: 'Higher quality = better sound, larger file.',
+        a: 'The slider sets one of 10 levels, from “Low” to “Maximum” (default: level 7). Below the slider you see what the level means for the chosen format, e.g. 256 kbps for MP3 or 24-bit for WAV. A higher level means better sound and a larger file; for FLAC only the compression changes and the sound stays lossless.',
       },
       privacy: {
         q: 'Are my files safe?',
-        a: 'Yes! Small files (under 20 MB) are converted directly in your browser and never leave your device. Larger files are securely processed on our server and automatically deleted after conversion.',
+        a: 'Files up to 20 MB are converted directly in your browser and do not leave your device. Larger files, and small ones only if the browser cannot convert them, are sent to the KodiniTools server; the file list then shows “Server”. There the original is deleted right after the conversion, the result after 6 hours at the latest.',
       },
       batch: {
         q: 'Can I convert multiple files at once?',
-        a: 'Sure! Just upload multiple files.',
+        a: 'Yes. Choose several files, a whole folder or a ZIP archive. “Convert” turns them all into the chosen format; then download them one by one, with “Download All” or as a “ZIP Download”.',
       },
     },
   },

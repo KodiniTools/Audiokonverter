@@ -55,6 +55,8 @@ import { useAudioPlayer } from '@/composables/useAudioPlayer'
 import { useShare } from '@/composables/useShare'
 import { saveBlobToDevice } from '@/utils/fileSaver'
 import { buildZipBlob, type ZipEntry } from '@/utils/zip'
+import { fetchConvertedBlob } from '@/utils/fetchConverted'
+import { conversionErrorKey } from '@/utils/conversionErrors'
 
 const { t } = useI18n()
 const audioStore = useAudioStore()
@@ -77,6 +79,12 @@ async function clearAll(): Promise<void> {
     audioStore.clearAllFiles()
     showToast('info', t('toast.allFilesCleared'))
   }
+}
+
+/** Abgelaufene Serverdateien verständlich melden, sonst die allgemeine Meldung. */
+function showExpiredOr(error: unknown, fallback: string): void {
+  const expired = conversionErrorKey((error as Error)?.message) === 'expired'
+  showToast('error', expired ? t('toast.fileExpired') : fallback)
 }
 
 async function downloadAllSeparately(): Promise<void> {
@@ -105,7 +113,7 @@ async function downloadAllSeparately(): Promise<void> {
     }
   } catch (error) {
     console.error('Download failed:', error)
-    showToast('error', t('toast.downloadFailed'))
+    showExpiredOr(error, t('toast.downloadFailed'))
   } finally {
     isDownloadingSeparate.value = false
   }
@@ -126,12 +134,10 @@ async function downloadAllAsZip(): Promise<void> {
   try {
     const entries: ZipEntry[] = []
     for (const fileData of completedFiles) {
-      const response = await fetch(fileData.convertedUrl!)
-      // Sonst landet z. B. die 404-Antwort einer abgelaufenen Serverdatei im ZIP
-      if (!response.ok) throw new Error(`${fileData.name}: HTTP ${response.status}`)
+      // Wirft bei einer Fehlerantwort (z. B. abgelaufene Serverdatei), statt sie ins ZIP zu legen
       entries.push({
         name: fileData.convertedName || `converted-${fileData.name}`,
-        data: await response.blob(),
+        data: await fetchConvertedBlob(fileData),
       })
     }
 
@@ -144,7 +150,7 @@ async function downloadAllAsZip(): Promise<void> {
     }
   } catch (error) {
     console.error('ZIP download failed:', error)
-    showToast('error', t('toast.zipDownloadFailed'), { message: (error as Error).message })
+    showExpiredOr(error, t('toast.zipDownloadFailed'))
   } finally {
     isDownloading.value = false
   }

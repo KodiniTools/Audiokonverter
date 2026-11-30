@@ -53,9 +53,9 @@
           </div>
 
           <div class="file-item-status">
-            <!-- Processing mode badge -->
+            <!-- Verarbeitungsort: bleibt nach dem Lauf sichtbar (zeigt auch den Rückfall auf den Server) -->
             <span
-              v-if="file.status === 'pending'"
+              v-if="file.status !== 'error'"
               class="mode-badge"
               :class="file.processedLocally ? 'local' : 'server'"
             >
@@ -90,7 +90,7 @@
               class="btn-icon btn-download"
               :title="t('actions.download')"
               aria-label="Download"
-              @click="downloadFile(file)"
+              @click="onDownload(file)"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -178,8 +178,8 @@
         </div>
 
         <!-- Error Message -->
-        <div v-if="file.error" class="file-error">
-          {{ file.error }}
+        <div v-if="file.error" class="file-error" :title="file.error">
+          {{ t('conversionErrors.' + conversionErrorKey(file.error)) }}
         </div>
       </li>
     </ul>
@@ -195,6 +195,8 @@ import { useDownload } from '@/composables/useDownload'
 import { useAudioPlayer } from '@/composables/useAudioPlayer'
 import { useShare } from '@/composables/useShare'
 import { formatFileSize } from '@/utils/fileUtils'
+import { conversionErrorKey } from '@/utils/conversionErrors'
+import type { AudioFile } from '@/types'
 
 const { t } = useI18n()
 const audioStore = useAudioStore()
@@ -207,6 +209,15 @@ const formattedTotalSize = computed(() => formatFileSize(audioStore.totalSize))
 
 function isRowPlaying(fileId: string): boolean {
   return player.isCurrent(fileId) && player.isPlaying.value
+}
+
+async function onDownload(file: AudioFile): Promise<void> {
+  try {
+    await downloadFile(file)
+  } catch (error) {
+    const key = conversionErrorKey((error as Error).message)
+    showToast('error', key === 'expired' ? t('toast.fileExpired') : t('toast.downloadFailed'))
+  }
 }
 
 function removeFile(fileId: string): void {

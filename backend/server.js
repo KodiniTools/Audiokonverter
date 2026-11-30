@@ -26,7 +26,9 @@
  *   CONVERT_TTL_MS     Aufräumen alter Ergebnisse; Default 6 h.
  *                      0 schaltet das Aufräumen ab. Ein zu kurzer Wert kann
  *                      Download-Links brechen, die noch offen im Browser liegen.
- *   FFMPEG_TIMEOUT_MS  Default 120000
+ *   FFMPEG_TIMEOUT_MS  Grundzeit je Konvertierung; Default 120000. Dazu kommt die
+ *                      Dauer der Eingabe (1 s je Sekunde Audio), höchstens
+ *   FFMPEG_TIMEOUT_MAX_MS  Default 1800000 (30 min)
  *   MAX_UPLOAD_BYTES   Default 314572800 (300 MB)
  *   FFMPEG_MAX_CONCURRENT  Gleichzeitige ffmpeg-Prozesse; Default Anzahl CPU-Kerne
  *   FFMPEG_MAX_QUEUE   Wartende Konvertierungen, danach 503; Default 4 × MAX_CONCURRENT
@@ -42,6 +44,7 @@ const { spawn } = require('child_process')
 const multer = require('multer')
 const { nanoid } = require('nanoid')
 const { isAllowedFormat, qualityToBitrate, audioCodecArgs } = require('./codecArgs')
+const { conversionTimeoutMs } = require('./timeouts')
 const { createJobStore, parseProgressSeconds, progressPercent } = require('./jobs')
 
 const app = express()
@@ -55,6 +58,18 @@ const CONVERT_TTL_MS =
     ? Number(process.env.CONVERT_TTL_MS)
     : 6 * 60 * 60 * 1000
 const FFMPEG_TIMEOUT_MS = Number(process.env.FFMPEG_TIMEOUT_MS) || 120000
+const FFMPEG_TIMEOUT_MAX_MS = Number(process.env.FFMPEG_TIMEOUT_MAX_MS) || 30 * 60 * 1000
+
+/**
+ * Zeitlimit einer Konvertierung: Grundzeit plus Dauer der Eingabe, gedeckelt.
+ * Lange Aufnahmen (z. B. 1 h MP3 → MP3 320k) brauchen mehr als die Grundzeit.
+ *
+ * @param {number | null} durationSeconds per ffprobe; null = unbekannt
+ * @returns {number}
+ */
+function ffmpegTimeoutFor(durationSeconds) {
+  return conversionTimeoutMs(durationSeconds, FFMPEG_TIMEOUT_MS, FFMPEG_TIMEOUT_MAX_MS)
+}
 const MAX_UPLOAD_BYTES = Number(process.env.MAX_UPLOAD_BYTES) || 300 * 1024 * 1024
 // Die Oberfläche schickt bis zu 3 Dateien gleichzeitig. Mehr ffmpeg-Prozesse
 // als Kerne machen jede einzelne Konvertierung nur langsamer.
@@ -101,8 +116,9 @@ function sanitizeOutputName(base, wantedExt) {
   return ext ? cleanBase + '.' + ext : cleanBase
 }
 
-// WebM ist ein Video-Container. Bei solchen Eingaben wird die Videospur
-// verworfen (-vn); bei allen anderen bleibt z. B. eingebettetes Cover-Art erhalten.
+// WebM ist ein Video-Container. Bei solchen Eingaben wird die Videospur immer
+// verworfen (-vn); sonst bleibt eingebettetes Cover-Art bei MP3/FLAC erhalten
+// (die übrigen Formate verwerfen es über audioCodecArgs).
 /** @param {Pick<Express.Multer.File, 'originalname' | 'mimetype'>} file */
 function isWebmInput(file) {
   return (
@@ -353,7 +369,7 @@ async function runJob(job, conv) {
       jobs.setStatus(job, 'running')
       const duration = await probeDuration(conv.inputPath)
       console.log('[convert start]', { ...conv.log, job: job.id, duration })
-      await runFfmpeg(conv.args, FFMPEG_TIMEOUT_MS, {
+      await runFfmpeg(conv.args, ffmpegTimeoutFor(duration), {
         signal,
         onProgress: (seconds) => jobs.setPercent(job, progressPercent(seconds, duration)),
       })
@@ -407,12 +423,13 @@ app.post('/api/convert', upload.single('file'), async (req, res) => {
     const outName = sanitizeOutputName(base + '-' + nanoid(6), fmt)
     const outPath = path.join(FILES_DIR, outName)
 
+    const codec = audioCodecArgs(fmt, bitrate, quality)
     const args = ['-y', '-i', req.file.path]
-    if (isWebmInput(req.file)) args.push('-vn')
+    if (isWebmInput(req.file) && !codec.includes('-vn')) args.push('-vn')
     if (samplerate) args.push('-ar', String(samplerate))
     if (channels) args.push('-ac', String(channels))
     if (normalize) args.push('-filter:a', 'loudnorm=I=-16:TP=-1.5:LRA=11')
-    args.push(...audioCodecArgs(fmt, bitrate, quality), outPath)
+    args.push(...codec, outPath)
 
     // Job-Modus: sofort mit Job-ID antworten, Fortschritt über
     // GET /api/jobs/:id/events. Ohne mode=job bleibt die Antwort synchron.
@@ -442,9 +459,18 @@ app.post('/api/convert', upload.single('file'), async (req, res) => {
       if (!res.writableEnded) clientGone.abort()
     })
     await acquireFfmpegSlot(clientGone.signal)
-    console.log('[convert start]', { fmt, bitrate, samplerate, channels, normalize, out: outName })
     try {
-      await runFfmpeg(args)
+      const duration = await probeDuration(req.file.path)
+      console.log('[convert start]', {
+        fmt,
+        bitrate,
+        samplerate,
+        channels,
+        normalize,
+        out: outName,
+        duration,
+      })
+      await runFfmpeg(args, ffmpegTimeoutFor(duration))
     } finally {
       releaseFfmpegSlot()
     }

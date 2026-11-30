@@ -117,31 +117,35 @@ function wavBuffer(seconds = 0.2, sampleRate = 8000) {
   }
   console.log('[7] entfernte Endpunkte ->', entfernt.length + 'x 404')
 
-  // 8) WebM wird als Eingabe angenommen; die Videospur wird verworfen (-vn).
-  // Nur bei WebM — sonst ginge eingebettetes Cover-Art anderer Formate verloren.
-  // Der Inhalt ist WAV: ffmpeg erkennt das Format am Inhalt, nicht am Namen.
+  // 8) Bildspuren: WebM verwirft die Videospur immer (-vn), andere Eingaben
+  // behalten eingebettetes Cover-Art nur bei MP3/FLAC; OGG, WMA usw. würden es
+  // sonst als Videospur kodieren. Der Inhalt ist WAV: ffmpeg erkennt das Format
+  // am Inhalt, nicht am Namen. Die Qualität wird wie von der Oberfläche gesendet.
   const argsLog = process.env.FFMPEG_ARGS_LOG
-  for (const [name, type, erwartetVn] of [
-    ['Aufnahme.webm', 'video/webm', true],
-    ['Sprache.weba', 'audio/webm', true],
-    ['Song 2.wav', 'audio/wav', false],
+  for (const [name, type, format, erwartetVn] of [
+    ['Aufnahme.webm', 'video/webm', 'mp3', true],
+    ['Sprache.weba', 'audio/webm', 'ogg', true],
+    ['Song 2.wav', 'audio/wav', 'mp3', false],
+    ['Song 3.wav', 'audio/wav', 'ogg', true],
   ]) {
     if (argsLog) fs.writeFileSync(argsLog, '')
     const wfd = new FormData()
     wfd.append('file', new Blob([wavBuffer()], { type }), name)
-    wfd.append('format', 'ogg')
+    wfd.append('format', format)
+    wfd.append('quality', '5')
     const wr = await (await fetch(BASE + '/api/convert', { method: 'POST', body: wfd })).json()
-    assert.strictEqual(wr.ok, true, `${name} -> convert ok`)
+    assert.strictEqual(wr.ok, true, `${name} -> ${format} convert ok (${wr.error || ''})`)
     if (argsLog) {
-      const hatVn = fs.readFileSync(argsLog, 'utf8').split(/\s+/).includes('-vn')
+      const woerter = fs.readFileSync(argsLog, 'utf8').split(/\s+/)
+      const anzahlVn = woerter.filter((w) => w === '-vn').length
       assert.strictEqual(
-        hatVn,
-        erwartetVn,
-        `${name}: -vn ${erwartetVn ? 'gesetzt' : 'nicht gesetzt'}`
+        anzahlVn,
+        erwartetVn ? 1 : 0,
+        `${name} -> ${format}: -vn ${erwartetVn ? 'genau einmal' : 'nicht gesetzt'}`
       )
     }
   }
-  console.log('[8] WebM-Eingabe ok' + (argsLog ? ' (-vn nur bei WebM)' : ''))
+  console.log('[8] Bildspuren ok' + (argsLog ? ' (-vn bei WebM und außer MP3/FLAC)' : ''))
 
   console.log('\nAlle Backend-Checks bestanden.')
   process.exit(0)

@@ -19,6 +19,8 @@
  * @property {number[]} [compressionLevels] FLAC-Kompressionsstufe je Qualitätsstufe
  * @property {number} [defaultCompressionLevel]
  * @property {PcmLevel[]} [pcmLevels]
+ * @property {boolean} [keepCover] Cover übernehmen (MP3, FLAC); sonst -vn
+ * @property {string[]} [extraArgs] feste Zusatzargumente (WMA: -ar 44100)
  */
 
 /**
@@ -74,15 +76,29 @@ function pcmCodec(levels, quality) {
 function audioCodecArgs(fmt, bitrate, quality) {
   const profile = PROFILES[fmt]
   if (!profile) return []
+  // Cover-Art (Bildspur) nur bei MP3/FLAC übernehmen; OGG würde sie z. B. als
+  // Theora-Video, WMA als Videospur kodieren.
+  const video = profile.keepCover ? [] : ['-vn']
+  return [...video, ...encoderArgs(fmt, bitrate, quality), ...(profile.extraArgs || [])]
+}
+
+/**
+ * @param {string} fmt
+ * @param {string | null | undefined} bitrate
+ * @param {number | null | undefined} quality
+ * @returns {string[]}
+ */
+function encoderArgs(fmt, bitrate, quality) {
+  const profile = PROFILES[fmt]
   if (profile.pcmLevels) return ['-codec:a', pcmCodec(profile.pcmLevels, quality)]
 
   // Ohne pcmLevels hat jedes Profil einen Encoder (siehe codecProfiles.json)
   const codec = ['-codec:a', /** @type {string} */ (profile.codec)]
   if (profile.bitratesKbps) {
     const rate = bitrate || profile.defaultBitrateKbps + 'k'
-    // M4A ist ein MP4-Container: nur Audio übernehmen und den moov-Block nach
-    // vorne legen, damit die Datei beim Download sofort abspielbar ist.
-    if (fmt === 'm4a') return ['-vn', ...codec, '-b:a', rate, '-movflags', '+faststart']
+    // M4A ist ein MP4-Container: den moov-Block nach vorne legen, damit die
+    // Datei beim Download sofort abspielbar ist.
+    if (fmt === 'm4a') return [...codec, '-b:a', rate, '-movflags', '+faststart']
     return [...codec, '-b:a', rate]
   }
   if (profile.vbrQuality) {

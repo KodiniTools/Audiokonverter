@@ -18,6 +18,8 @@ const de = {
     pasteHint: 'oder aus der Zwischenablage einfügen (Strg + V)',
     filesSelected: '{count} Datei | {count} Dateien',
     extracting: 'ZIP wird entpackt …',
+    skipped:
+      '{count} Datei übersprungen (kein unterstütztes Audioformat) | {count} Dateien übersprungen (kein unterstütztes Audioformat)',
   },
   zip: {
     extracted: '{count} Audiodatei entpackt. | {count} Audiodateien entpackt.',
@@ -57,6 +59,7 @@ const de = {
     },
     convert: 'Konvertieren',
     converting: 'Läuft...',
+    preparing: 'Wird vorbereitet\u2026',
     cancel: 'Abbrechen',
     cancelling: 'Wird abgebrochen...',
     progress: 'Fortschritt',
@@ -112,6 +115,10 @@ const de = {
     zipDownloadFailed: 'ZIP-Download fehlgeschlagen',
     allFilesDownloaded: 'Alle Dateien heruntergeladen',
     downloadFailed: 'Download fehlgeschlagen',
+    fileExpired:
+      'Die Datei liegt nicht mehr auf dem Server (Ergebnisse werden nach 6 Stunden gelöscht). Bitte erneut konvertieren.',
+    serverFallback:
+      '{count} Datei wurde auf dem Server statt im Browser umgewandelt. | {count} Dateien wurden auf dem Server statt im Browser umgewandelt.',
   },
   errors: {
     uploadFailed: 'Upload fehlgeschlagen',
@@ -122,18 +129,30 @@ const de = {
     serverError: 'Serverfehler',
     unsupportedFile: 'Nicht unterstützt',
   },
+  /** Verständliche Meldungen zu fehlgeschlagenen Konvertierungen (siehe utils/conversionErrors.ts). */
+  conversionErrors: {
+    serverBusy:
+      'Der Server ist gerade ausgelastet. Bitte klicken Sie in einer Minute auf „Wiederholen“.',
+    timeout: 'Die Umwandlung hat zu lange gedauert.',
+    network: 'Netzwerkfehler. Bitte prüfen Sie die Verbindung und klicken Sie auf „Wiederholen“.',
+    tooLarge: 'Zu groß (max. 300MB)',
+    expired:
+      'Die Datei liegt nicht mehr auf dem Server (Ergebnisse werden nach 6 Stunden gelöscht). Bitte erneut konvertieren.',
+    failed:
+      'Die Datei konnte nicht umgewandelt werden. Ist sie beschädigt oder kein unterstütztes Audioformat?',
+  },
   tools: {
     title: 'Unsere Audio-Tools',
     visitTool: 'Zum Tool',
     visualizer: {
       title: 'Audio Visualizer',
       description:
-        'Verwandle deine Musik in ein visuelles Erlebnis! Dieses moderne Tool bietet eine professionelle Echtzeit-Visualisierung deiner Audiodaten direkt im Browser.',
+        'Verwandeln Sie Ihre Musik in ein visuelles Erlebnis! Dieses moderne Tool bietet eine professionelle Echtzeit-Visualisierung Ihrer Audiodaten direkt im Browser.',
     },
     normalizer: {
       title: 'Audio Normalisierer',
       description:
-        'Mit dem Audio Normalizer bringst du deine gesamte Musikbibliothek auf ein einheitliches Lautstärkeniveau, ohne die Klangqualität zu beeinträchtigen.',
+        'Mit dem Audio Normalizer bringen Sie Ihre gesamte Musikbibliothek auf ein einheitliches Lautstärkeniveau, ohne die Klangqualität zu beeinträchtigen.',
     },
     equalizer: {
       title: 'Equalizer 19',
@@ -143,17 +162,17 @@ const de = {
     musicPlayer: {
       title: 'Ultimativer Musikplayer',
       description:
-        'Spiele MP3, WAV, FLAC und mehr direkt im Browser ab – mit Visualisierung, Playlist-Verwaltung und Equalizer. Deine Dateien bleiben auf deinem Gerät.',
+        'Spielen Sie MP3, WAV, FLAC und mehr direkt im Browser ab – mit Visualisierung, Playlist-Verwaltung und Equalizer. Ihre Dateien bleiben auf Ihrem Gerät.',
     },
     playlistGenerator: {
       title: 'Playlist Generator',
       description:
-        'Erstelle aus deinen MP3-, WAV- oder FLAC-Dateien Playlists im Format M3U, XSPF oder JSON – Titel sortieren, benennen und herunterladen.',
+        'Erstellen Sie aus Ihren MP3-, WAV- oder FLAC-Dateien Playlists im Format M3U, XSPF oder JSON – Titel sortieren, benennen und herunterladen.',
     },
     playlistConverter: {
       title: 'Playlist Konverter',
       description:
-        'Füge mehrere MP3- oder WAV-Dateien zu einer einzigen Audiodatei zusammen – als WebM, MP3 oder OGG in wählbarer Qualität.',
+        'Fügen Sie mehrere MP3- oder WAV-Dateien zu einer einzigen Audiodatei zusammen – als WebM, MP3 oder OGG in wählbarer Qualität.',
     },
   },
   import: {
@@ -165,7 +184,7 @@ const de = {
     playlist: 'Playlist erstellen',
     playlistDesc: 'Playlist aus konvertierten Dateien generieren',
     visualizer: 'Im Visualizer ansehen',
-    visualizerDesc: 'Echtzeit-Visualisierung deiner Audiodaten',
+    visualizerDesc: 'Echtzeit-Visualisierung Ihrer Audiodaten',
     normalizer: 'Lautstärke normalisieren',
     normalizerDesc: 'Einheitliches Level für alle Dateien',
     equalizer: 'Im Equalizer anpassen',
@@ -197,15 +216,15 @@ const de = {
       },
       quality: {
         q: 'Was bedeutet die Qualitätseinstellung?',
-        a: 'Höhere Qualität = besserer Sound, größere Datei.',
+        a: 'Mit dem Regler wählen Sie eine von 10 Stufen, von „Niedrig“ bis „Maximum“ (Standard: Stufe 7). Unter dem Regler steht, was die Stufe beim gewählten Format bedeutet, etwa 256 kbps bei MP3 oder 24 Bit bei WAV. Höhere Stufe heißt besserer Klang und größere Datei; bei FLAC ändert sich nur die Kompression, der Klang bleibt verlustfrei.',
       },
       privacy: {
         q: 'Sind meine Dateien sicher?',
-        a: 'Ja! Kleine Dateien (unter 20 MB) werden direkt in deinem Browser konvertiert und verlassen nie dein Gerät. Größere Dateien werden sicher auf dem Server verarbeitet und nach der Konvertierung automatisch gelöscht.',
+        a: 'Dateien bis 20 MB werden direkt in Ihrem Browser umgewandelt und verlassen Ihr Gerät nicht. Größere Dateien, und kleine nur dann, wenn die Umwandlung im Browser nicht möglich ist, werden auf den KodiniTools-Server übertragen; die Dateiliste zeigt dann „Server“. Dort wird die Originaldatei direkt nach der Umwandlung gelöscht, das Ergebnis spätestens nach 6 Stunden.',
       },
       batch: {
         q: 'Kann ich mehrere Dateien gleichzeitig konvertieren?',
-        a: 'Klar! Einfach mehrere Dateien hochladen.',
+        a: 'Ja. Wählen Sie mehrere Dateien, einen ganzen Ordner oder ein ZIP-Archiv. „Konvertieren“ wandelt alle in das gewählte Format um; danach laden Sie sie einzeln, mit „Alle laden“ oder als „ZIP Download“ herunter.',
       },
     },
   },

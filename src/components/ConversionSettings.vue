@@ -8,7 +8,12 @@
         <label for="format-select" class="setting-label">
           {{ t('conversion.format') }}
         </label>
-        <select id="format-select" v-model="audioStore.currentFormat" class="setting-select">
+        <select
+          id="format-select"
+          v-model="audioStore.currentFormat"
+          class="setting-select"
+          :disabled="audioStore.isConverting"
+        >
           <option value="mp3">MP3</option>
           <option value="wav">WAV</option>
           <option value="flac">FLAC</option>
@@ -35,6 +40,7 @@
             min="1"
             max="10"
             class="quality-slider"
+            :disabled="audioStore.isConverting"
           />
           <div class="quality-markers">
             <span>{{ t('conversion.qualityLevels.low') }}</span>
@@ -64,7 +70,7 @@
       >
         <path d="M21 12a9 9 0 1 1-6.219-8.56" />
       </svg>
-      {{ audioStore.isConverting ? t('conversion.converting') : t('conversion.convert') }}
+      {{ convertLabel }}
     </button>
 
     <!-- Cancel Button: nur während einer laufenden Konvertierung sichtbar -->
@@ -106,6 +112,11 @@ const qualityLabel = computed(() => {
   return t('conversion.qualityLevels.maximum')
 })
 
+const convertLabel = computed((): string => {
+  if (audioStore.isPreparing) return t('conversion.preparing')
+  return audioStore.isConverting ? t('conversion.converting') : t('conversion.convert')
+})
+
 const qualityInfo = computed((): string =>
   describeQuality(audioStore.currentFormat, audioStore.currentQuality)
 )
@@ -117,6 +128,10 @@ async function startConversion(): Promise<void> {
       showToast('info', t('toast.conversionCancelled'))
     } else {
       showToast('success', t('toast.conversionComplete'))
+    }
+    const fallbacks = audioStore.lastRunServerFallbacks
+    if (fallbacks > 0) {
+      showToast('info', t('toast.serverFallback', { count: fallbacks }, fallbacks))
     }
   } catch (error) {
     showToast('error', t('toast.conversionFailed'), {

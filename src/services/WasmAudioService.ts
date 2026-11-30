@@ -147,11 +147,12 @@ export function buildFFmpegArgs(
   quality: number
 ): string[] {
   const args = ['-y', '-i', inputName]
-  // WebM ist ein Video-Container: Videospur verwerfen, sonst versuchen
-  // Zielcontainer wie OGG/M4A sie mitzukodieren.
-  if (isWebmName(inputName)) args.push('-vn')
+  const codec = codecArgs(format, quality)
+  // WebM ist ein Video-Container: Videospur auch bei MP3/FLAC verwerfen
+  // (alle anderen Formate verwerfen Bildspuren bereits über codecArgs).
+  if (isWebmName(inputName) && !codec.includes('-vn')) args.push('-vn')
 
-  args.push(...codecArgs(format, quality))
+  args.push(...codec)
   args.push(outputName)
   return args
 }

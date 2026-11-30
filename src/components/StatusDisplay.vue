@@ -90,6 +90,8 @@ import { useToast } from '@/composables/useToast'
 import { useAudioPlayer } from '@/composables/useAudioPlayer'
 import { shareFiles } from '@/services/SharedFileRepository'
 import type { SharedFileInput } from '@/types'
+import { fetchConvertedBlob } from '@/utils/fetchConverted'
+import { conversionErrorKey } from '@/utils/conversionErrors'
 
 const { t } = useI18n()
 const player = useAudioPlayer()
@@ -111,9 +113,7 @@ async function collectConvertedBlobs(): Promise<SharedFileInput[]> {
   )
   const entries: SharedFileInput[] = []
   for (const f of completedFiles) {
-    const response = await fetch(f.convertedUrl!)
-    const blob = await response.blob()
-    entries.push({ name: f.convertedName || f.name, blob })
+    entries.push({ name: f.convertedName || f.name, blob: await fetchConvertedBlob(f) })
   }
   return entries
 }
@@ -130,8 +130,9 @@ async function shareAndOpen(toolKey: string, toolUrl: string): Promise<void> {
     await shareFiles(entries)
     window.open(`${toolUrl}?source=audiokonverter`, '_blank', 'noopener')
     showToast('success', t('wizard.shareSuccess', { count: entries.length }))
-  } catch {
-    showToast('error', t('wizard.shareFailed'))
+  } catch (error) {
+    const expired = conversionErrorKey((error as Error).message) === 'expired'
+    showToast('error', expired ? t('toast.fileExpired') : t('wizard.shareFailed'))
   } finally {
     preparingTool.value = null
   }
