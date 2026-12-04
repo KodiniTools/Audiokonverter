@@ -94,6 +94,8 @@ describe('Namespace und Einbindung', () => {
     expect(controlsIndex).toBeGreaterThan(headerIndex)
     const workspaceIndex = mainTs.indexOf("import './assets/styles/audio-workspace.css'")
     expect(workspaceIndex).toBeGreaterThan(controlsIndex)
+    const consoleIndex = mainTs.indexOf("import './assets/styles/audio-console.css'")
+    expect(consoleIndex).toBeGreaterThan(workspaceIndex)
     const appIndex = mainTs.indexOf("import('./App.vue')")
     expect(tokensIndex).toBeGreaterThanOrEqual(0)
     expect(stylesIndex).toBeGreaterThan(tokensIndex)

@@ -1,5 +1,10 @@
 <template>
-  <div class="file-upload-section">
+  <section class="file-upload-section" aria-labelledby="upload-heading">
+    <div class="eq-screen-head">
+      <span class="eq-screen-label" aria-hidden="true">{{ t('console.input') }}</span>
+      <h2 id="upload-heading">{{ t('console.uploadHeading') }}</h2>
+      <span class="eq-screen-max">{{ t('console.maxSize', { size: maxSizeMb }) }}</span>
+    </div>
     <div
       class="drop-area"
       :class="{ 'drag-over': isDragging }"
@@ -62,7 +67,10 @@
         <template v-if="extractingCount > 0">{{ t('upload.extracting') }}</template>
       </p>
     </div>
-  </div>
+    <div class="eq-screen-axis" aria-hidden="true">
+      <span v-for="format in AXIS_FORMATS" :key="format">{{ format }}</span>
+    </div>
+  </section>
 </template>
 
 <script setup lang="ts">
@@ -76,6 +84,11 @@ import { ZipExtractError, extractAudioFromZip, type ZipErrorCode } from '@/utils
 const { t } = useI18n()
 const audioStore = useAudioStore()
 const { showToast } = useToast()
+
+/** Größte erlaubte Datei in MB für die Kopfzeile der Anzeige. */
+const maxSizeMb = Math.round(MAX_FILE_SIZE / (1024 * 1024))
+/** Beschriftung unter der Anzeige (rein dekorativ, die vollständige Liste steht in der Dropzone). */
+const AXIS_FORMATS = ['MP3', 'WAV', 'FLAC', 'OGG', 'AAC', 'M4A', 'OPUS'] as const
 
 const fileInput = ref<HTMLInputElement | null>(null)
 const folderInput = ref<HTMLInputElement | null>(null)

@@ -3,8 +3,9 @@
    --------------------------------------------------------------------------
    Die Navigation (#anchor-nav) steht auf Landingpage und Werkzeugseite.
    Aussehen wie die Kopfleiste des Audio Normalizers (HeroNav.vue,
-   kodini-header-stage2.css); die aktive Seite (aria-current="page") ist
-   dunkelgold mit weißer Schrift. Nur --ds-*-Tokens.
+   kodini-header-stage2.css), Farben wie die Unterleiste des MP3 Konverters:
+   die aktive Seite (aria-current="page") ist getönt mit goldener Linie unten.
+   Nur --ds-*-Tokens.
    ========================================================================== */
 
 /* === Globale SSI-Navigation: eigene Fläche und Trennlinie === */
@@ -34,8 +35,8 @@ body > .global-nav .global-nav-links.is-open {
   z-index: var(--ds-z-topbar);
   font-size: var(--ds-text-md);
   line-height: var(--ds-leading);
-  background: var(--ds-surface-1);
-  border-bottom: var(--ds-border-width) solid var(--ds-border-strong);
+  background: var(--ds-subnav-bg);
+  border-bottom: var(--ds-border-width) solid var(--ds-subnav-border);
 }
 
 /* Lokaler Vite-Test ohne SSI-Navigation: nichts darüber, also ganz oben kleben */
@@ -92,8 +93,8 @@ body > .global-nav .global-nav-links.is-open {
 .anchor-nav__link {
   display: inline-flex;
   align-items: center;
-  min-height: var(--ds-control-md);
-  padding: var(--ds-space-2) var(--ds-space-3);
+  height: var(--ds-control-sm);
+  padding: 0 var(--ds-space-3);
   border: var(--ds-border-width) solid transparent;
   border-radius: var(--ds-radius-md);
   font-size: var(--ds-text-md);
@@ -105,38 +106,27 @@ body > .global-nav .global-nav-links.is-open {
     background-color var(--ds-duration) var(--ds-ease);
 }
 
-.anchor-nav__link:hover {
-  color: var(--ds-text);
-  background: var(--ds-surface-2);
-}
-
-/* Scroll-Spy (Features, FAQ): Auswahl-Muster wie im Audio Normalizer */
+/* Scroll-Spy (Features, FAQ) sieht aus wie der Hover-Zustand */
+.anchor-nav__link:hover,
 .anchor-nav__link.active {
   color: var(--ds-text);
-  background: var(--ds-accent-soft);
-  border-color: var(--ds-accent);
+  background: var(--ds-subnav-hover-bg);
+  border-color: var(--ds-subnav-hover-border);
 }
 
-/* Aktive Seite (Übersicht oder Konverter): dunkles Gold, weiße Schrift */
+/* Aktive Seite (Übersicht oder Konverter) wie im MP3 Konverter:
+   getönte Fläche mit goldener Linie unten */
 .anchor-nav__link[aria-current='page'],
 .anchor-nav__link[aria-current='page']:hover {
-  color: var(--ds-on-button);
-  background: var(--ds-button-grad);
-  border-color: var(--ds-button-bg);
-}
-
-.anchor-nav__link[aria-current='page']:hover {
-  background: var(--ds-button-grad-hover);
-  border-color: var(--ds-button-bg-hover);
+  color: var(--ds-text);
+  background: var(--ds-subnav-active-bg);
+  border-color: var(--ds-subnav-active-border);
+  box-shadow: var(--ds-subnav-active-line);
 }
 
 /* Der Audio Normalizer nutzt im hellen Theme das dunkle Gold als Akzent */
 :root[data-theme='light'] .anchor-nav__brand-icon {
   color: var(--ds-button-bg);
-}
-
-:root[data-theme='light'] .anchor-nav__link.active {
-  border-color: var(--ds-button-bg);
 }
 
 .anchor-nav__brand:focus-visible,

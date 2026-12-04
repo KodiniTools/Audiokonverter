@@ -107,9 +107,89 @@
   color: var(--ds-on-button);
 }
 
-.audio-landing__cta:focus-visible {
+.audio-landing__cta:focus-visible,
+.audio-landing .hero-secondary:focus-visible {
   outline: none;
   box-shadow: var(--ds-focus-ring);
+}
+
+/* Kennzeile über dem Titel: Pille mit blauem Punkt wie im MP3 Konverter */
+.audio-landing .hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  margin-bottom: var(--ds-space-4);
+  padding: var(--ds-space-2) var(--ds-space-4);
+  border: var(--ds-border-width) solid var(--ds-border-strong);
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-surface-1);
+  color: var(--ds-text-2);
+  font-size: var(--ds-text-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.audio-landing .hero-status-dot {
+  flex-shrink: 0;
+  width: var(--ds-space-2);
+  height: var(--ds-space-2);
+  border-radius: 50%;
+  background: var(--ds-link);
+}
+
+.audio-landing .hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-3);
+}
+
+/* Zweite Aktion: Umriss statt Goldfläche */
+.audio-landing .hero-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--ds-control-lg);
+  padding: 0 var(--ds-space-5);
+  border: var(--ds-border-width) solid var(--ds-border-strong);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-surface-1);
+  color: var(--ds-text);
+  font-size: var(--ds-text-lg);
+  text-decoration: none;
+  transition:
+    background-color var(--ds-duration) var(--ds-ease),
+    border-color var(--ds-duration) var(--ds-ease);
+}
+
+.audio-landing .hero-secondary:hover {
+  border-color: var(--ds-link);
+  background: var(--ds-surface-2);
+  color: var(--ds-text);
+}
+
+.audio-landing .trust-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-2) var(--ds-space-6);
+  margin-top: var(--ds-space-6);
+  padding: 0;
+  list-style: none;
+}
+
+.audio-landing .trust-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  font-size: var(--ds-text-sm);
+  color: var(--ds-text-2);
+}
+
+.audio-landing .trust-badge svg {
+  flex-shrink: 0;
+  width: var(--ds-icon-sm);
+  height: var(--ds-icon-sm);
+  color: var(--ds-link);
 }
 
 .audio-landing__media {
@@ -128,21 +208,43 @@
   /* Seitenverhältnis kommt aus width/height des Bildes (2752 × 1536) */
 }
 
-/* === Abschnitte: Features und FAQ als Band auf Fläche 1, Tools auf der Seite === */
+/* === Abschnitte: Features und Tools als Band auf Fläche 1, die übrigen auf der Seite === */
 .audio-landing .full-width-section {
   /* 32–64 px */
   padding-block: clamp(var(--ds-space-8), 5vw, var(--ds-space-16));
+  scroll-margin-top: calc(var(--nav-height, 60px) + var(--ds-topbar-height));
 }
 
 .audio-landing .full-width-section--band {
   background: var(--ds-surface-1);
   border-top: var(--ds-border-width) solid var(--ds-border);
   border-bottom: var(--ds-border-width) solid var(--ds-border);
-  scroll-margin-top: calc(var(--nav-height, 60px) + var(--ds-topbar-height));
+}
+
+/* Abschnittskopf: blaue Kennzeile, Titel, Unterzeile (wie im MP3 Konverter) */
+.audio-landing .section-header {
+  max-width: calc(var(--ds-space-16) * 10); /* 640 px */
+  margin: 0 auto var(--ds-space-8);
+  text-align: center;
+}
+
+.audio-landing .section-eyebrow {
+  display: block;
+  margin-bottom: var(--ds-space-3);
+  color: var(--ds-link);
+  font-size: var(--ds-text-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.audio-landing .section-subtitle {
+  margin: 0;
+  font-size: var(--ds-text-md);
+  color: var(--ds-text-2);
 }
 
 .audio-landing .landing-section-title {
-  margin-bottom: var(--ds-space-8);
+  margin-bottom: var(--ds-space-2);
   font-size: var(--ds-text-2xl);
   font-weight: var(--ds-weight-regular);
   line-height: var(--ds-leading-tight);
@@ -151,18 +253,17 @@
   color: var(--ds-text);
 }
 
-/* === Karten (Features, Tools) === */
-.audio-landing :is(.features-grid, .tools-grid) {
+/* === Karten (Features, Schritte, Tools): drei Spalten, darunter zwei und eine === */
+.audio-landing :is(.features-grid, .steps-grid, .tools-grid) {
   display: grid;
-  /* min(100 %, 17rem = 272 px) */
-  grid-template-columns: repeat(
-    auto-fit,
-    minmax(min(100%, calc(var(--ds-space-16) * 4 + var(--ds-space-4))), 1fr)
-  );
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--ds-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.audio-landing :is(.feature-card, .tool-card) {
+.audio-landing :is(.feature-card, .step-card, .tool-card, .cta-inner) {
   display: block;
   padding: var(--ds-space-5);
   background: linear-gradient(150deg, var(--ds-surface-1), var(--ds-surface-0));
@@ -173,12 +274,12 @@
   transition: border-color var(--ds-duration) var(--ds-ease);
 }
 
-.audio-landing :is(.feature-card, .tool-card):hover {
+.audio-landing :is(.feature-card, .step-card, .tool-card):hover {
   border-color: var(--ds-border-strong);
   color: var(--ds-text);
 }
 
-.audio-landing .feature-card-icon-box {
+.audio-landing :is(.feature-card-icon-box, .step-icon, .tool-icon) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -189,13 +290,34 @@
   background: var(--ds-surface-2);
 }
 
-.audio-landing .feature-card-icon {
+/* Symbole in Cyan wie im MP3 Konverter */
+.audio-landing :is(.feature-card-icon-box, .step-icon, .tool-icon) svg {
   width: var(--ds-icon-md);
   height: var(--ds-icon-md);
+  color: var(--ds-heading-accent);
+}
+
+/* === Schritte: Nummer oben rechts === */
+.audio-landing .step-card {
+  position: relative;
+}
+
+.audio-landing .step-number {
+  position: absolute;
+  top: var(--ds-space-5);
+  right: var(--ds-space-5);
+  font-size: var(--ds-text-sm);
+  letter-spacing: 0.08em;
+  color: var(--ds-text-3);
+}
+
+.audio-landing .step-card p {
+  margin: 0;
+  font-size: var(--ds-text-md);
   color: var(--ds-text-2);
 }
 
-.audio-landing :is(.feature-card-title, .tool-card-title) {
+.audio-landing :is(.feature-card-title, .tool-card-title, .step-card h3) {
   margin-bottom: var(--ds-space-2);
   font-size: var(--ds-text-lg);
   font-weight: var(--ds-weight-regular);
@@ -209,23 +331,41 @@
   color: var(--ds-text-2);
 }
 
-.audio-landing .tool-card-link {
-  display: inline-flex;
+/* === Tool-Karten liegend: Symbol, Text, Pfeil === */
+.audio-landing .tool-card {
+  display: flex;
   align-items: center;
-  gap: var(--ds-space-1);
-  margin-top: var(--ds-space-3);
-  font-size: var(--ds-text-md);
-  color: var(--ds-link);
+  gap: var(--ds-space-4);
+}
+
+.audio-landing .tool-icon {
+  flex-shrink: 0;
+  margin-bottom: 0;
+}
+
+.audio-landing .tool-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.audio-landing .tool-card-title {
+  margin-bottom: var(--ds-space-1);
+}
+
+.audio-landing .tool-card-desc {
+  font-size: var(--ds-text-sm);
+}
+
+.audio-landing .tool-arrow {
+  flex-shrink: 0;
+  width: var(--ds-icon-md);
+  height: var(--ds-icon-md);
+  color: var(--ds-text-3);
   transition: color var(--ds-duration) var(--ds-ease);
 }
 
-.audio-landing .tool-card:hover .tool-card-link {
-  color: var(--ds-accent);
-}
-
-.audio-landing .tool-card-link svg {
-  width: var(--ds-icon-sm);
-  height: var(--ds-icon-sm);
+.audio-landing .tool-card:hover .tool-arrow {
+  color: var(--ds-link);
 }
 
 /* === FAQ === */
@@ -277,19 +417,21 @@
   box-shadow: var(--ds-focus-ring);
 }
 
-/* Plus / Minus wie im Audio Normalizer */
+/* Pfeil nach unten, geöffnet nach oben (wie im MP3 Konverter) */
 .audio-landing .faq-toggle {
+  display: inline-flex;
   flex-shrink: 0;
-  font-size: var(--ds-text-xl);
   color: var(--ds-text-2);
+  transition: rotate var(--ds-duration) var(--ds-ease);
 }
 
-.audio-landing .faq-toggle::before {
-  content: '+';
+.audio-landing .faq-toggle svg {
+  width: var(--ds-icon-md);
+  height: var(--ds-icon-md);
 }
 
-.audio-landing .faq-item.active .faq-toggle::before {
-  content: '\2212';
+.audio-landing .faq-item.active .faq-toggle {
+  rotate: 180deg;
 }
 
 .audio-landing .faq-answer {
@@ -309,11 +451,51 @@
   color: var(--ds-text-2);
 }
 
+/* === Abschluss: Karte mit Aufruf zum Konverter === */
+.audio-landing .cta-inner {
+  max-width: calc(var(--ds-space-16) * 10); /* 640 px */
+  margin: 0 auto;
+  padding: var(--ds-space-10) var(--ds-space-8);
+  text-align: center;
+}
+
+.audio-landing .cta-inner h2 {
+  margin: 0 0 var(--ds-space-3);
+  font-size: var(--ds-text-2xl);
+  font-weight: var(--ds-weight-regular);
+  line-height: var(--ds-leading-tight);
+  letter-spacing: var(--ds-tracking-tight);
+  color: var(--ds-text);
+}
+
+.audio-landing .cta-inner p {
+  margin: 0 0 var(--ds-space-6);
+  font-size: var(--ds-text-md);
+  color: var(--ds-text-2);
+}
+
 /* === Responsive (Breakpoints wie im Audio Normalizer) === */
+@media (max-width: 1024px) {
+  .audio-landing :is(.features-grid, .tools-grid) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 768px) {
-  .audio-landing .landing-section-title {
+  .audio-landing .section-header {
     margin-bottom: var(--ds-space-6);
+  }
+
+  .audio-landing .landing-section-title {
     font-size: var(--ds-text-xl);
+  }
+
+  .audio-landing :is(.features-grid, .steps-grid, .tools-grid) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .audio-landing .cta-inner {
+    padding: var(--ds-space-8) var(--ds-space-5);
   }
 
   .audio-landing .faq-question {
@@ -341,13 +523,19 @@
     border-radius: var(--ds-radius-md);
   }
 
-  .audio-landing__cta {
+  .audio-landing .hero-actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .audio-landing__cta,
+  .audio-landing .hero-secondary {
     width: 100%;
     max-width: calc(var(--ds-space-16) * 5); /* 320 px */
     height: var(--ds-row-height);
   }
 
-  .audio-landing :is(.feature-card, .tool-card) {
+  .audio-landing :is(.feature-card, .step-card, .tool-card) {
     padding: var(--ds-space-4);
   }
 }

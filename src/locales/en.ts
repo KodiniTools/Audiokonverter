@@ -5,6 +5,17 @@ const en = {
   app: {
     title: 'Audio Converter',
     subtitle: 'Convert MP3 to WAV, FLAC to MP3 and more',
+    titleLead: 'Audio',
+    titleAccent: 'Converter',
+  },
+  console: {
+    input: 'Input',
+    uploadHeading: 'Upload files',
+    maxSize: 'up to {size} MB',
+    playlist: 'Playlist',
+    empty: 'No files selected yet',
+    ready: 'Ready – select audio files',
+    output: 'Output: {format} · {quality}',
   },
   nav: {
     home: 'Home',

@@ -8,292 +8,428 @@
         "$type": "color",
         "$value": "#0a1324",
         "$description": "Seite",
-        "$extensions": { "css": "--ds-surface-0" }
+        "$extensions": {
+          "css": "--ds-surface-0"
+        }
       },
       "surface1": {
         "$type": "color",
         "$value": "#111d33",
         "$description": "Panel, Kopfzeile, Player, Toast",
-        "$extensions": { "css": "--ds-surface-1" }
+        "$extensions": {
+          "css": "--ds-surface-1"
+        }
       },
       "surface2": {
         "$type": "color",
         "$value": "#182741",
         "$description": "Eingaben, Dropzone, Chips, aktives Segment, Sekundär-Button",
-        "$extensions": { "css": "--ds-surface-2" }
+        "$extensions": {
+          "css": "--ds-surface-2"
+        }
       },
       "surface3": {
         "$type": "color",
         "$value": "#1f3050",
         "$description": "Hover auf Flächen und Zeilen",
-        "$extensions": { "css": "--ds-surface-3" }
+        "$extensions": {
+          "css": "--ds-surface-3"
+        }
       },
       "border": {
         "$type": "color",
         "$value": "#223553",
         "$description": "Rahmen, Trennlinien",
-        "$extensions": { "css": "--ds-border" }
+        "$extensions": {
+          "css": "--ds-border"
+        }
       },
       "borderStrong": {
         "$type": "color",
         "$value": "#2f4668",
         "$description": "Rahmen von Feldern und Sekundär-Buttons",
-        "$extensions": { "css": "--ds-border-strong" }
+        "$extensions": {
+          "css": "--ds-border-strong"
+        }
       },
       "text": {
         "$type": "color",
         "$value": "#f2eee2",
         "$description": "Primärtext",
-        "$extensions": { "css": "--ds-text" }
+        "$extensions": {
+          "css": "--ds-text"
+        }
       },
       "text2": {
         "$type": "color",
         "$value": "#a7b3c4",
         "$description": "Sekundärtext, Labels, Meta",
-        "$extensions": { "css": "--ds-text-2" }
+        "$extensions": {
+          "css": "--ds-text-2"
+        }
       },
       "text3": {
         "$type": "color",
         "$value": "#8593a8",
         "$description": "Tertiärtext, Platzhalter, Icons in Ruhe",
-        "$extensions": { "css": "--ds-text-3" }
+        "$extensions": {
+          "css": "--ds-text-3"
+        }
       },
       "accent": {
         "$type": "color",
         "$value": "#d4a257",
         "$description": "Primäraktion, Fokus, aktive Zustände",
-        "$extensions": { "css": "--ds-accent" }
+        "$extensions": {
+          "css": "--ds-accent"
+        }
       },
       "accentHover": {
         "$type": "color",
         "$value": "#e0b06a",
         "$description": "Primäraktion :hover",
-        "$extensions": { "css": "--ds-accent-hover" }
+        "$extensions": {
+          "css": "--ds-accent-hover"
+        }
       },
       "accentSoft": {
         "$type": "color",
         "$value": "rgba(212, 162, 87, 0.14)",
         "$description": "Ausgewählte Zeile, aktive Fläche",
-        "$extensions": { "css": "--ds-accent-soft" }
+        "$extensions": {
+          "css": "--ds-accent-soft"
+        }
       },
       "onAccent": {
         "$type": "color",
         "$value": "#0a1324",
         "$description": "Text und Icons auf Akzent",
-        "$extensions": { "css": "--ds-on-accent" }
+        "$extensions": {
+          "css": "--ds-on-accent"
+        }
       },
       "buttonBg": {
         "$type": "color",
         "$value": "#8f6320",
         "$description": "Fläche aller Buttons (dunkles Gold, Audiokonverter)",
-        "$extensions": { "css": "--ds-button-bg" }
+        "$extensions": {
+          "css": "--ds-button-bg"
+        }
       },
       "buttonBgHover": {
         "$type": "color",
         "$value": "#7d561c",
         "$description": "Hover und aktiver Zustand der Button-Fläche",
-        "$extensions": { "css": "--ds-button-bg-hover" }
+        "$extensions": {
+          "css": "--ds-button-bg-hover"
+        }
       },
       "onButton": {
         "$type": "color",
         "$value": "#ffffff",
         "$description": "Beschriftung und Icons auf Buttons",
-        "$extensions": { "css": "--ds-on-button" }
+        "$extensions": {
+          "css": "--ds-on-button"
+        }
       },
       "glowBlue": {
         "$type": "color",
         "$value": "rgba(55, 114, 202, 0.2)",
         "$description": "Blauer Lichtschein oben links auf der Landingpage (wie Audio Normalizer)",
-        "$extensions": { "css": "--ds-glow-blue" }
+        "$extensions": {
+          "css": "--ds-glow-blue"
+        }
       },
       "glowCyan": {
         "$type": "color",
         "$value": "rgba(38, 167, 187, 0.16)",
         "$description": "Cyan-Lichtschein oben rechts auf der Landingpage (wie Audio Normalizer)",
-        "$extensions": { "css": "--ds-glow-cyan" }
+        "$extensions": {
+          "css": "--ds-glow-cyan"
+        }
       },
       "headingAccent": {
         "$type": "color",
         "$value": "#69d7e9",
         "$description": "Untertitel im Landing-Hero (wie Audio Normalizer)",
-        "$extensions": { "css": "--ds-heading-accent" }
+        "$extensions": {
+          "css": "--ds-heading-accent"
+        }
       },
       "titleGold": {
         "$type": "color",
         "$value": "#e6bc76",
         "$description": "Erstes Wort der Hero-Überschrift (Gold, aus dem KodiniTools-Logo)",
-        "$extensions": { "css": "--ds-title-gold" }
+        "$extensions": {
+          "css": "--ds-title-gold"
+        }
       },
       "titleBlue": {
         "$type": "color",
         "$value": "#48a0d8",
         "$description": "Zweites Wort der Hero-Überschrift (Blau, gemessen im KodiniTools-Logo)",
-        "$extensions": { "css": "--ds-title-blue" }
+        "$extensions": {
+          "css": "--ds-title-blue"
+        }
       },
       "link": {
         "$type": "color",
         "$value": "#6aaef5",
         "$description": "Links im Fließtext",
-        "$extensions": { "css": "--ds-link" }
+        "$extensions": {
+          "css": "--ds-link"
+        }
       },
       "success": {
         "$type": "color",
         "$value": "#5fcf8a",
-        "$extensions": { "css": "--ds-success" }
+        "$extensions": {
+          "css": "--ds-success"
+        }
       },
       "warning": {
         "$type": "color",
         "$value": "#e3b341",
-        "$extensions": { "css": "--ds-warning" }
+        "$extensions": {
+          "css": "--ds-warning"
+        }
       },
-      "danger": { "$type": "color", "$value": "#ef6b6b", "$extensions": { "css": "--ds-danger" } },
-      "info": { "$type": "color", "$value": "#6aaef5", "$extensions": { "css": "--ds-info" } }
+      "danger": {
+        "$type": "color",
+        "$value": "#ef6b6b",
+        "$extensions": {
+          "css": "--ds-danger"
+        }
+      },
+      "info": {
+        "$type": "color",
+        "$value": "#6aaef5",
+        "$extensions": {
+          "css": "--ds-info"
+        }
+      },
+      "tint": {
+        "$type": "color",
+        "$value": "#3c98b9",
+        "$description": "Tönung der Seitennavigation",
+        "$extensions": {
+          "css": "--ds-tint"
+        }
+      }
     },
     "light": {
       "surface0": {
         "$type": "color",
         "$value": "#f6f5f1",
         "$description": "Seite",
-        "$extensions": { "css": "--ds-surface-0" }
+        "$extensions": {
+          "css": "--ds-surface-0"
+        }
       },
       "surface1": {
         "$type": "color",
         "$value": "#ffffff",
         "$description": "Panel, Kopfzeile, Player, Toast",
-        "$extensions": { "css": "--ds-surface-1" }
+        "$extensions": {
+          "css": "--ds-surface-1"
+        }
       },
       "surface2": {
         "$type": "color",
         "$value": "#f0eee8",
         "$description": "Eingaben, Dropzone, Chips, aktives Segment",
-        "$extensions": { "css": "--ds-surface-2" }
+        "$extensions": {
+          "css": "--ds-surface-2"
+        }
       },
       "surface3": {
         "$type": "color",
         "$value": "#e8e5dd",
         "$description": "Hover auf Flächen und Zeilen",
-        "$extensions": { "css": "--ds-surface-3" }
+        "$extensions": {
+          "css": "--ds-surface-3"
+        }
       },
       "border": {
         "$type": "color",
         "$value": "#e2dfd7",
         "$description": "Rahmen, Trennlinien",
-        "$extensions": { "css": "--ds-border" }
+        "$extensions": {
+          "css": "--ds-border"
+        }
       },
       "borderStrong": {
         "$type": "color",
         "$value": "#cbc6ba",
         "$description": "Rahmen von Feldern und Sekundär-Buttons",
-        "$extensions": { "css": "--ds-border-strong" }
+        "$extensions": {
+          "css": "--ds-border-strong"
+        }
       },
       "text": {
         "$type": "color",
         "$value": "#14213a",
         "$description": "Primärtext",
-        "$extensions": { "css": "--ds-text" }
+        "$extensions": {
+          "css": "--ds-text"
+        }
       },
       "text2": {
         "$type": "color",
         "$value": "#3f4a60",
         "$description": "Sekundärtext, Labels, Meta",
-        "$extensions": { "css": "--ds-text-2" }
+        "$extensions": {
+          "css": "--ds-text-2"
+        }
       },
       "text3": {
         "$type": "color",
         "$value": "#5f6b84",
         "$description": "Tertiärtext, Platzhalter, Icons in Ruhe",
-        "$extensions": { "css": "--ds-text-3" }
+        "$extensions": {
+          "css": "--ds-text-3"
+        }
       },
       "accent": {
         "$type": "color",
         "$value": "#c9984d",
         "$description": "Primäraktion, Fokus, aktive Zustände",
-        "$extensions": { "css": "--ds-accent" }
+        "$extensions": {
+          "css": "--ds-accent"
+        }
       },
       "accentHover": {
         "$type": "color",
         "$value": "#b8842f",
         "$description": "Primäraktion :hover",
-        "$extensions": { "css": "--ds-accent-hover" }
+        "$extensions": {
+          "css": "--ds-accent-hover"
+        }
       },
       "accentSoft": {
         "$type": "color",
         "$value": "rgba(201, 152, 77, 0.16)",
         "$description": "Ausgewählte Zeile, aktive Fläche",
-        "$extensions": { "css": "--ds-accent-soft" }
+        "$extensions": {
+          "css": "--ds-accent-soft"
+        }
       },
       "onAccent": {
         "$type": "color",
         "$value": "#14213a",
         "$description": "Text und Icons auf Akzent",
-        "$extensions": { "css": "--ds-on-accent" }
+        "$extensions": {
+          "css": "--ds-on-accent"
+        }
       },
       "buttonBg": {
         "$type": "color",
         "$value": "#8f6320",
         "$description": "Fläche aller Buttons (dunkles Gold, Audiokonverter)",
-        "$extensions": { "css": "--ds-button-bg" }
+        "$extensions": {
+          "css": "--ds-button-bg"
+        }
       },
       "buttonBgHover": {
         "$type": "color",
         "$value": "#7d561c",
         "$description": "Hover und aktiver Zustand der Button-Fläche",
-        "$extensions": { "css": "--ds-button-bg-hover" }
+        "$extensions": {
+          "css": "--ds-button-bg-hover"
+        }
       },
       "onButton": {
         "$type": "color",
         "$value": "#ffffff",
         "$description": "Beschriftung und Icons auf Buttons",
-        "$extensions": { "css": "--ds-on-button" }
+        "$extensions": {
+          "css": "--ds-on-button"
+        }
       },
       "glowBlue": {
         "$type": "color",
         "$value": "rgba(86, 147, 216, 0.15)",
         "$description": "Blauer Lichtschein oben links auf der Landingpage (wie Audio Normalizer)",
-        "$extensions": { "css": "--ds-glow-blue" }
+        "$extensions": {
+          "css": "--ds-glow-blue"
+        }
       },
       "glowCyan": {
         "$type": "color",
         "$value": "rgba(35, 162, 195, 0.16)",
         "$description": "Cyan-Lichtschein oben rechts auf der Landingpage (wie Audio Normalizer)",
-        "$extensions": { "css": "--ds-glow-cyan" }
+        "$extensions": {
+          "css": "--ds-glow-cyan"
+        }
       },
       "headingAccent": {
         "$type": "color",
         "$value": "#086a80",
         "$description": "Untertitel im Landing-Hero (wie Audio Normalizer)",
-        "$extensions": { "css": "--ds-heading-accent" }
+        "$extensions": {
+          "css": "--ds-heading-accent"
+        }
       },
       "titleGold": {
         "$type": "color",
         "$value": "#775115",
         "$description": "Erstes Wort der Hero-Überschrift (Gold, aus dem KodiniTools-Logo)",
-        "$extensions": { "css": "--ds-title-gold" }
+        "$extensions": {
+          "css": "--ds-title-gold"
+        }
       },
       "titleBlue": {
         "$type": "color",
         "$value": "#0058a0",
         "$description": "Zweites Wort der Hero-Überschrift (Blau, gemessen im KodiniTools-Logo)",
-        "$extensions": { "css": "--ds-title-blue" }
+        "$extensions": {
+          "css": "--ds-title-blue"
+        }
       },
       "link": {
         "$type": "color",
         "$value": "#0f5aa8",
         "$description": "Links im Fließtext",
-        "$extensions": { "css": "--ds-link" }
+        "$extensions": {
+          "css": "--ds-link"
+        }
       },
       "success": {
         "$type": "color",
         "$value": "#177a42",
-        "$extensions": { "css": "--ds-success" }
+        "$extensions": {
+          "css": "--ds-success"
+        }
       },
       "warning": {
         "$type": "color",
         "$value": "#9a6416",
-        "$extensions": { "css": "--ds-warning" }
+        "$extensions": {
+          "css": "--ds-warning"
+        }
       },
-      "danger": { "$type": "color", "$value": "#c93c3c", "$extensions": { "css": "--ds-danger" } },
-      "info": { "$type": "color", "$value": "#0f5aa8", "$extensions": { "css": "--ds-info" } }
+      "danger": {
+        "$type": "color",
+        "$value": "#c93c3c",
+        "$extensions": {
+          "css": "--ds-danger"
+        }
+      },
+      "info": {
+        "$type": "color",
+        "$value": "#0f5aa8",
+        "$extensions": {
+          "css": "--ds-info"
+        }
+      },
+      "tint": {
+        "$type": "color",
+        "$value": "#3c98b9",
+        "$description": "Tönung der Seitennavigation",
+        "$extensions": {
+          "css": "--ds-tint"
+        }
+      }
     }
   },
   "effect": {
@@ -303,25 +439,105 @@
         "$type": "shadow",
         "$value": "0 0 0 2px var(--ds-surface-0), 0 0 0 4px var(--ds-accent)",
         "$description": "Fokus-Ring mit 2 px Abstand, ersetzt den Glow",
-        "$extensions": { "css": "--ds-focus-ring" }
+        "$extensions": {
+          "css": "--ds-focus-ring"
+        }
       },
       "shadowOverlay": {
         "$type": "shadow",
         "$value": "0 8px 24px rgba(0, 0, 0, 0.35)",
         "$description": "Einziger Schatten: Dialog, Popover, Menü",
-        "$extensions": { "css": "--ds-shadow-overlay" }
+        "$extensions": {
+          "css": "--ds-shadow-overlay"
+        }
       },
       "buttonGrad": {
         "$type": "gradient",
         "$value": "linear-gradient(180deg, #9c6c26 0%, #7a5218 45%, #4a2f0a 100%)",
         "$description": "Fläche der Primär-Buttons: dreistufiger dunkelgoldener Verlauf (oberste Stufe 4,58:1 mit Weiß)",
-        "$extensions": { "css": "--ds-button-grad" }
+        "$extensions": {
+          "css": "--ds-button-grad"
+        }
       },
       "buttonGradHover": {
         "$type": "gradient",
         "$value": "linear-gradient(180deg, #8c5f1f 0%, #6a4614 45%, #402908 100%)",
         "$description": "Primär-Button :hover",
-        "$extensions": { "css": "--ds-button-grad-hover" }
+        "$extensions": {
+          "css": "--ds-button-grad-hover"
+        }
+      },
+      "shadowConsole": {
+        "$type": "shadow",
+        "$value": "0 30px 60px -20px rgba(0, 0, 0, 0.6), inset 0 1px rgba(255, 255, 255, 0.08)",
+        "$description": "Schatten des Gehäuses",
+        "$extensions": {
+          "css": "--ds-eq-shadow-console"
+        }
+      },
+      "appGlow": {
+        "$type": "gradient",
+        "$value": "radial-gradient(ellipse 72% 38% at 82% 4%, rgba(37, 105, 157, 0.13), transparent 75%), radial-gradient(ellipse 58% 38% at 5% 42%, rgba(27, 91, 130, 0.07), transparent 76%)",
+        "$description": "Lichtschein hinter dem Werkzeug",
+        "$extensions": {
+          "css": "--ds-app-glow"
+        }
+      },
+      "subnavBg": {
+        "$type": "color",
+        "$value": "color-mix(in srgb, var(--ds-surface-1) 94%, var(--ds-tint) 6%)",
+        "$description": "Fläche der Seitennavigation",
+        "$extensions": {
+          "css": "--ds-subnav-bg"
+        }
+      },
+      "subnavBorder": {
+        "$type": "color",
+        "$value": "color-mix(in srgb, var(--ds-border) 78%, var(--ds-tint) 22%)",
+        "$description": "Kante der Seitennavigation",
+        "$extensions": {
+          "css": "--ds-subnav-border"
+        }
+      },
+      "subnavHoverBg": {
+        "$type": "color",
+        "$value": "color-mix(in srgb, var(--ds-surface-2) 84%, var(--ds-tint) 16%)",
+        "$description": "Link der Seitennavigation bei Hover",
+        "$extensions": {
+          "css": "--ds-subnav-hover-bg"
+        }
+      },
+      "subnavHoverBorder": {
+        "$type": "color",
+        "$value": "color-mix(in srgb, var(--ds-border) 72%, var(--ds-tint) 28%)",
+        "$description": "Kante bei Hover",
+        "$extensions": {
+          "css": "--ds-subnav-hover-border"
+        }
+      },
+      "subnavActiveBg": {
+        "$type": "color",
+        "$value": "color-mix(in srgb, var(--ds-surface-2) 90%, var(--ds-button-bg) 10%)",
+        "$description": "Aktive Seite in der Seitennavigation",
+        "$extensions": {
+          "css": "--ds-subnav-active-bg"
+        }
+      },
+      "subnavActiveBorder": {
+        "$type": "color",
+        "$value": "color-mix(in srgb, var(--ds-border) 64%, var(--ds-button-bg) 36%)",
+        "$description": "Kante der aktiven Seite",
+        "$extensions": {
+          "css": "--ds-subnav-active-border"
+        }
+      },
+      "subnavActiveLine": {
+        "$type": "shadow",
+        "$value": "inset 0 -2px 0 var(--ds-button-bg)",
+        "$description": "Goldene Linie unter der aktiven Seite",
+        "$extensions": {
+          "css": "--ds-subnav-active-line"
+        }
       }
     },
     "light": {
@@ -329,25 +545,105 @@
         "$type": "shadow",
         "$value": "0 0 0 2px var(--ds-surface-0), 0 0 0 4px var(--ds-accent)",
         "$description": "Fokus-Ring mit 2 px Abstand, ersetzt den Glow",
-        "$extensions": { "css": "--ds-focus-ring" }
+        "$extensions": {
+          "css": "--ds-focus-ring"
+        }
       },
       "shadowOverlay": {
         "$type": "shadow",
         "$value": "0 8px 24px rgba(20, 33, 58, 0.12)",
         "$description": "Einziger Schatten: Dialog, Popover, Menü",
-        "$extensions": { "css": "--ds-shadow-overlay" }
+        "$extensions": {
+          "css": "--ds-shadow-overlay"
+        }
       },
       "buttonGrad": {
         "$type": "gradient",
         "$value": "linear-gradient(180deg, #9c6c26 0%, #7a5218 45%, #4a2f0a 100%)",
         "$description": "Fläche der Primär-Buttons: dreistufiger dunkelgoldener Verlauf (oberste Stufe 4,58:1 mit Weiß)",
-        "$extensions": { "css": "--ds-button-grad" }
+        "$extensions": {
+          "css": "--ds-button-grad"
+        }
       },
       "buttonGradHover": {
         "$type": "gradient",
         "$value": "linear-gradient(180deg, #8c5f1f 0%, #6a4614 45%, #402908 100%)",
         "$description": "Primär-Button :hover",
-        "$extensions": { "css": "--ds-button-grad-hover" }
+        "$extensions": {
+          "css": "--ds-button-grad-hover"
+        }
+      },
+      "shadowConsole": {
+        "$type": "shadow",
+        "$value": "0 30px 60px -24px rgba(40, 30, 10, 0.35), inset 0 1px rgba(255, 255, 255, 0.08)",
+        "$description": "Schatten des Gehäuses",
+        "$extensions": {
+          "css": "--ds-eq-shadow-console"
+        }
+      },
+      "appGlow": {
+        "$type": "gradient",
+        "$value": "radial-gradient(ellipse 72% 38% at 82% 4%, rgba(54, 135, 183, 0.075), transparent 75%), radial-gradient(ellipse 58% 38% at 5% 42%, rgba(75, 137, 169, 0.045), transparent 76%)",
+        "$description": "Lichtschein hinter dem Werkzeug",
+        "$extensions": {
+          "css": "--ds-app-glow"
+        }
+      },
+      "subnavBg": {
+        "$type": "color",
+        "$value": "color-mix(in srgb, var(--ds-surface-1) 94%, var(--ds-tint) 6%)",
+        "$description": "Fläche der Seitennavigation",
+        "$extensions": {
+          "css": "--ds-subnav-bg"
+        }
+      },
+      "subnavBorder": {
+        "$type": "color",
+        "$value": "color-mix(in srgb, var(--ds-border) 78%, var(--ds-tint) 22%)",
+        "$description": "Kante der Seitennavigation",
+        "$extensions": {
+          "css": "--ds-subnav-border"
+        }
+      },
+      "subnavHoverBg": {
+        "$type": "color",
+        "$value": "color-mix(in srgb, var(--ds-surface-2) 84%, var(--ds-tint) 16%)",
+        "$description": "Link der Seitennavigation bei Hover",
+        "$extensions": {
+          "css": "--ds-subnav-hover-bg"
+        }
+      },
+      "subnavHoverBorder": {
+        "$type": "color",
+        "$value": "color-mix(in srgb, var(--ds-border) 72%, var(--ds-tint) 28%)",
+        "$description": "Kante bei Hover",
+        "$extensions": {
+          "css": "--ds-subnav-hover-border"
+        }
+      },
+      "subnavActiveBg": {
+        "$type": "color",
+        "$value": "color-mix(in srgb, var(--ds-surface-2) 90%, var(--ds-button-bg) 10%)",
+        "$description": "Aktive Seite in der Seitennavigation",
+        "$extensions": {
+          "css": "--ds-subnav-active-bg"
+        }
+      },
+      "subnavActiveBorder": {
+        "$type": "color",
+        "$value": "color-mix(in srgb, var(--ds-border) 64%, var(--ds-button-bg) 36%)",
+        "$description": "Kante der aktiven Seite",
+        "$extensions": {
+          "css": "--ds-subnav-active-border"
+        }
+      },
+      "subnavActiveLine": {
+        "$type": "shadow",
+        "$value": "inset 0 -2px 0 var(--ds-button-bg)",
+        "$description": "Goldene Linie unter der aktiven Seite",
+        "$extensions": {
+          "css": "--ds-subnav-active-line"
+        }
       }
     }
   },
@@ -356,83 +652,121 @@
       "$type": "fontFamily",
       "$value": "'Supreme', sans-serif",
       "$description": "Supreme in 400/500/600/700 als echte Schnitte deployen (/fonts/)",
-      "$extensions": { "css": "--ds-font-sans" }
+      "$extensions": {
+        "css": "--ds-font-sans"
+      }
     },
     "fontMono": {
       "$type": "fontFamily",
       "$value": "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace",
       "$description": "Code-Block, Chips, Dateinamen in Meta",
-      "$extensions": { "css": "--ds-font-mono" }
+      "$extensions": {
+        "css": "--ds-font-mono"
+      }
     },
     "size": {
       "xs": {
         "$type": "dimension",
         "$value": "12px",
         "$description": "Chips, Zeilennummern, Kbd",
-        "$extensions": { "css": "--ds-text-xs" }
+        "$extensions": {
+          "css": "--ds-text-xs"
+        }
       },
       "sm": {
         "$type": "dimension",
         "$value": "13px",
         "$description": "Labels, Meta, Captions, Code",
-        "$extensions": { "css": "--ds-text-sm" }
+        "$extensions": {
+          "css": "--ds-text-sm"
+        }
       },
       "md": {
         "$type": "dimension",
         "$value": "14px",
         "$description": "Fließtext, Buttons, Felder",
-        "$extensions": { "css": "--ds-text-md" }
+        "$extensions": {
+          "css": "--ds-text-md"
+        }
       },
       "lg": {
         "$type": "dimension",
         "$value": "16px",
         "$description": "Panel-Titel, Dialog-Titel",
-        "$extensions": { "css": "--ds-text-lg" }
+        "$extensions": {
+          "css": "--ds-text-lg"
+        }
       },
       "xl": {
         "$type": "dimension",
         "$value": "20px",
         "$description": "Abschnitts-Titel",
-        "$extensions": { "css": "--ds-text-xl" }
+        "$extensions": {
+          "css": "--ds-text-xl"
+        }
       },
       "2xl": {
         "$type": "dimension",
         "$value": "24px",
         "$description": "Seitentitel",
-        "$extensions": { "css": "--ds-text-2xl" }
+        "$extensions": {
+          "css": "--ds-text-2xl"
+        }
       },
       "3xl": {
         "$type": "dimension",
         "$value": "32px",
         "$description": "Hero",
-        "$extensions": { "css": "--ds-text-3xl" }
+        "$extensions": {
+          "css": "--ds-text-3xl"
+        }
       }
     },
     "weight": {
       "regular": {
         "$type": "fontWeight",
         "$value": 400,
-        "$extensions": { "css": "--ds-weight-regular" }
+        "$extensions": {
+          "css": "--ds-weight-regular"
+        }
       },
       "medium": {
         "$type": "fontWeight",
         "$value": 500,
-        "$extensions": { "css": "--ds-weight-medium" }
+        "$extensions": {
+          "css": "--ds-weight-medium"
+        }
       },
       "semibold": {
         "$type": "fontWeight",
         "$value": 600,
-        "$extensions": { "css": "--ds-weight-semibold" }
+        "$extensions": {
+          "css": "--ds-weight-semibold"
+        }
       },
-      "bold": { "$type": "fontWeight", "$value": 700, "$extensions": { "css": "--ds-weight-bold" } }
+      "bold": {
+        "$type": "fontWeight",
+        "$value": 700,
+        "$extensions": {
+          "css": "--ds-weight-bold"
+        }
+      }
     },
     "leading": {
-      "base": { "$type": "number", "$value": 1.5, "$extensions": { "css": "--ds-leading" } },
+      "base": {
+        "$type": "number",
+        "$value": 1.5,
+        "$extensions": {
+          "css": "--ds-leading"
+        }
+      },
       "tight": {
         "$type": "number",
         "$value": 1.25,
         "$description": "Titel ab 24 px",
-        "$extensions": { "css": "--ds-leading-tight" }
+        "$extensions": {
+          "css": "--ds-leading-tight"
+        }
       }
     },
     "tracking": {
@@ -440,47 +774,117 @@
         "$type": "dimension",
         "$value": "-0.01em",
         "$description": "Titel ab 24 px",
-        "$extensions": { "css": "--ds-tracking-tight" }
+        "$extensions": {
+          "css": "--ds-tracking-tight"
+        }
       }
     }
   },
   "spacing": {
     "$description": "4er-Raster. Schlüssel = Vielfaches von 4 px.",
-    "1": { "$type": "dimension", "$value": "4px", "$extensions": { "css": "--ds-space-1" } },
-    "2": { "$type": "dimension", "$value": "8px", "$extensions": { "css": "--ds-space-2" } },
-    "3": { "$type": "dimension", "$value": "12px", "$extensions": { "css": "--ds-space-3" } },
-    "4": { "$type": "dimension", "$value": "16px", "$extensions": { "css": "--ds-space-4" } },
-    "5": { "$type": "dimension", "$value": "20px", "$extensions": { "css": "--ds-space-5" } },
-    "6": { "$type": "dimension", "$value": "24px", "$extensions": { "css": "--ds-space-6" } },
-    "8": { "$type": "dimension", "$value": "32px", "$extensions": { "css": "--ds-space-8" } },
-    "10": { "$type": "dimension", "$value": "40px", "$extensions": { "css": "--ds-space-10" } },
-    "12": { "$type": "dimension", "$value": "48px", "$extensions": { "css": "--ds-space-12" } },
-    "16": { "$type": "dimension", "$value": "64px", "$extensions": { "css": "--ds-space-16" } }
+    "1": {
+      "$type": "dimension",
+      "$value": "4px",
+      "$extensions": {
+        "css": "--ds-space-1"
+      }
+    },
+    "2": {
+      "$type": "dimension",
+      "$value": "8px",
+      "$extensions": {
+        "css": "--ds-space-2"
+      }
+    },
+    "3": {
+      "$type": "dimension",
+      "$value": "12px",
+      "$extensions": {
+        "css": "--ds-space-3"
+      }
+    },
+    "4": {
+      "$type": "dimension",
+      "$value": "16px",
+      "$extensions": {
+        "css": "--ds-space-4"
+      }
+    },
+    "5": {
+      "$type": "dimension",
+      "$value": "20px",
+      "$extensions": {
+        "css": "--ds-space-5"
+      }
+    },
+    "6": {
+      "$type": "dimension",
+      "$value": "24px",
+      "$extensions": {
+        "css": "--ds-space-6"
+      }
+    },
+    "8": {
+      "$type": "dimension",
+      "$value": "32px",
+      "$extensions": {
+        "css": "--ds-space-8"
+      }
+    },
+    "10": {
+      "$type": "dimension",
+      "$value": "40px",
+      "$extensions": {
+        "css": "--ds-space-10"
+      }
+    },
+    "12": {
+      "$type": "dimension",
+      "$value": "48px",
+      "$extensions": {
+        "css": "--ds-space-12"
+      }
+    },
+    "16": {
+      "$type": "dimension",
+      "$value": "64px",
+      "$extensions": {
+        "css": "--ds-space-16"
+      }
+    }
   },
   "radius": {
     "sm": {
       "$type": "dimension",
       "$value": "6px",
       "$description": "Controls, Chips, Segmente",
-      "$extensions": { "css": "--ds-radius-sm" }
+      "$extensions": {
+        "css": "--ds-radius-sm"
+      }
     },
     "md": {
       "$type": "dimension",
       "$value": "10px",
       "$description": "Felder, Buttons, Karten, Code-Block",
-      "$extensions": { "css": "--ds-radius-md" }
+      "$extensions": {
+        "css": "--ds-radius-md"
+      }
     },
     "lg": {
       "$type": "dimension",
       "$value": "16px",
       "$description": "Panels, Dialoge",
-      "$extensions": { "css": "--ds-radius-lg" }
+      "$extensions": {
+        "css": "--ds-radius-lg"
+      }
     },
     "full": {
       "$type": "dimension",
       "$value": "999px",
       "$description": "Pills, Play-Button",
-      "$extensions": { "css": "--ds-radius-full" }
+      "$extensions": {
+        "css": "--ds-radius-full"
+      }
     }
   },
   "border": {
@@ -488,7 +892,9 @@
       "$type": "dimension",
       "$value": "1px",
       "$description": "Einzige Rahmenstärke",
-      "$extensions": { "css": "--ds-border-width" }
+      "$extensions": {
+        "css": "--ds-border-width"
+      }
     }
   },
   "motion": {
@@ -496,19 +902,25 @@
       "$type": "duration",
       "$value": "150ms",
       "$description": "Hover, Fokus, Segment-Wechsel",
-      "$extensions": { "css": "--ds-duration" }
+      "$extensions": {
+        "css": "--ds-duration"
+      }
     },
     "durationSlow": {
       "$type": "duration",
       "$value": "250ms",
       "$description": "Dialog, Toast, Popover",
-      "$extensions": { "css": "--ds-duration-slow" }
+      "$extensions": {
+        "css": "--ds-duration-slow"
+      }
     },
     "ease": {
       "$type": "cubicBezier",
       "$value": "cubic-bezier(0.2, 0, 0, 1)",
       "$description": "Standard-Easing, keine Spring-Kurven",
-      "$extensions": { "css": "--ds-ease" }
+      "$extensions": {
+        "css": "--ds-ease"
+      }
     }
   },
   "size": {
@@ -517,57 +929,75 @@
         "$type": "dimension",
         "$value": "28px",
         "$description": "Segment, Zeilen-Aktion, Chip-Button",
-        "$extensions": { "css": "--ds-control-sm" }
+        "$extensions": {
+          "css": "--ds-control-sm"
+        }
       },
       "md": {
         "$type": "dimension",
         "$value": "36px",
         "$description": "Buttons, Select, Icon-Button",
-        "$extensions": { "css": "--ds-control-md" }
+        "$extensions": {
+          "css": "--ds-control-md"
+        }
       },
       "lg": {
         "$type": "dimension",
         "$value": "40px",
         "$description": "Textfelder",
-        "$extensions": { "css": "--ds-control-lg" }
+        "$extensions": {
+          "css": "--ds-control-lg"
+        }
       }
     },
     "row": {
       "$type": "dimension",
       "$value": "44px",
       "$description": "Listenzeile",
-      "$extensions": { "css": "--ds-row-height" }
+      "$extensions": {
+        "css": "--ds-row-height"
+      }
     },
     "topbar": {
       "$type": "dimension",
       "$value": "56px",
       "$description": "Kopfzeile",
-      "$extensions": { "css": "--ds-topbar-height" }
+      "$extensions": {
+        "css": "--ds-topbar-height"
+      }
     },
     "player": {
       "$type": "dimension",
       "$value": "60px",
       "$description": "Player-Bar",
-      "$extensions": { "css": "--ds-player-height" }
+      "$extensions": {
+        "css": "--ds-player-height"
+      }
     },
     "icon": {
       "sm": {
         "$type": "dimension",
         "$value": "16px",
         "$description": "In Buttons und Zeilen",
-        "$extensions": { "css": "--ds-icon-sm" }
+        "$extensions": {
+          "css": "--ds-icon-sm"
+        }
       },
       "md": {
         "$type": "dimension",
         "$value": "20px",
         "$description": "Freistehend, Kopfzeile",
-        "$extensions": { "css": "--ds-icon-md" }
+        "$extensions": {
+          "css": "--ds-icon-md"
+        }
       },
       "stroke": {
         "$type": "number",
         "$value": 1.75,
         "$description": "Lucide stroke-width",
-        "$extensions": { "css": "--ds-icon-stroke" }
+        "$extensions": {
+          "css": "--ds-icon-stroke"
+        }
       }
     }
   },
@@ -575,36 +1005,441 @@
     "container": {
       "$type": "dimension",
       "$value": "1200px",
-      "$extensions": { "css": "--ds-container" }
+      "$extensions": {
+        "css": "--ds-container"
+      }
     },
     "gutter": {
       "$type": "dimension",
       "$value": "24px",
       "$description": "Seitenrand",
-      "$extensions": { "css": "--ds-gutter" }
+      "$extensions": {
+        "css": "--ds-gutter"
+      }
     },
     "gap": {
       "$type": "dimension",
       "$value": "20px",
       "$description": "Abstand zwischen Panels",
-      "$extensions": { "css": "--ds-gap" }
+      "$extensions": {
+        "css": "--ds-gap"
+      }
     },
     "breakpoint": {
       "$description": "Nur für Media Queries und JS.",
-      "phone": { "$type": "dimension", "$value": "480px" },
+      "phone": {
+        "$type": "dimension",
+        "$value": "480px"
+      },
       "tablet": {
         "$type": "dimension",
         "$value": "768px",
         "$description": "Panels stapeln sich darunter"
       },
-      "desktop": { "$type": "dimension", "$value": "1024px" }
+      "desktop": {
+        "$type": "dimension",
+        "$value": "1024px"
+      }
     }
   },
   "zIndex": {
-    "topbar": { "$type": "number", "$value": 500, "$extensions": { "css": "--ds-z-topbar" } },
-    "player": { "$type": "number", "$value": 900, "$extensions": { "css": "--ds-z-player" } },
-    "backdrop": { "$type": "number", "$value": 1000, "$extensions": { "css": "--ds-z-backdrop" } },
-    "dialog": { "$type": "number", "$value": 1001, "$extensions": { "css": "--ds-z-dialog" } },
-    "toast": { "$type": "number", "$value": 9999, "$extensions": { "css": "--ds-z-toast" } }
+    "topbar": {
+      "$type": "number",
+      "$value": 500,
+      "$extensions": {
+        "css": "--ds-z-topbar"
+      }
+    },
+    "player": {
+      "$type": "number",
+      "$value": 900,
+      "$extensions": {
+        "css": "--ds-z-player"
+      }
+    },
+    "backdrop": {
+      "$type": "number",
+      "$value": 1000,
+      "$extensions": {
+        "css": "--ds-z-backdrop"
+      }
+    },
+    "dialog": {
+      "$type": "number",
+      "$value": 1001,
+      "$extensions": {
+        "css": "--ds-z-dialog"
+      }
+    },
+    "toast": {
+      "$type": "number",
+      "$value": 9999,
+      "$extensions": {
+        "css": "--ds-z-toast"
+      }
+    }
+  },
+  "console": {
+    "$description": "Konsolen-Look des Werkzeugs (wie MP3 Konverter). In beiden Themes gleich.",
+    "consoleBg": {
+      "$type": "gradient",
+      "$value": "linear-gradient(180deg, #23262d, #16181d)",
+      "$description": "Gehäuse der Konsole",
+      "$extensions": {
+        "css": "--ds-eq-console-bg"
+      }
+    },
+    "consoleBorder": {
+      "$type": "color",
+      "$value": "#3b4658",
+      "$description": "Rahmen der Konsole",
+      "$extensions": {
+        "css": "--ds-eq-console-border"
+      }
+    },
+    "consoleText": {
+      "$type": "color",
+      "$value": "#eef1f5",
+      "$description": "Text auf der Konsole",
+      "$extensions": {
+        "css": "--ds-eq-console-text"
+      }
+    },
+    "consoleMuted": {
+      "$type": "color",
+      "$value": "#a3acb9",
+      "$description": "Gedämpfter Text auf der Konsole",
+      "$extensions": {
+        "css": "--ds-eq-console-muted"
+      }
+    },
+    "consoleGold": {
+      "$type": "color",
+      "$value": "#e9c27c",
+      "$description": "Goldakzent auf der Konsole",
+      "$extensions": {
+        "css": "--ds-eq-console-gold"
+      }
+    },
+    "consoleBtn": {
+      "$type": "gradient",
+      "$value": "linear-gradient(180deg, #3c3f46, #2a2c31)",
+      "$description": "Taste auf der Konsole",
+      "$extensions": {
+        "css": "--ds-eq-console-btn"
+      }
+    },
+    "consoleBtnHover": {
+      "$type": "gradient",
+      "$value": "linear-gradient(180deg, #474b53, #33363c)",
+      "$description": "Taste bei Hover",
+      "$extensions": {
+        "css": "--ds-eq-console-btn-hover"
+      }
+    },
+    "consoleBtnBorder": {
+      "$type": "color",
+      "$value": "#5a5f69",
+      "$description": "Rahmen der Tasten",
+      "$extensions": {
+        "css": "--ds-eq-console-btn-border"
+      }
+    },
+    "hoverBorder": {
+      "$type": "color",
+      "$value": "#8c6a33",
+      "$description": "Rahmen bei Hover (gedämpftes Gold)",
+      "$extensions": {
+        "css": "--ds-eq-hover-border"
+      }
+    },
+    "screenBg": {
+      "$type": "gradient",
+      "$value": "linear-gradient(180deg, #3a3c42, #26282d)",
+      "$description": "Rahmen um die Anzeige",
+      "$extensions": {
+        "css": "--ds-eq-screen-bg"
+      }
+    },
+    "screenBorder": {
+      "$type": "color",
+      "$value": "#4a4d55",
+      "$description": "Kante des Anzeigerahmens",
+      "$extensions": {
+        "css": "--ds-eq-screen-border"
+      }
+    },
+    "lcdBg": {
+      "$type": "color",
+      "$value": "#151a22",
+      "$description": "Anzeigefläche",
+      "$extensions": {
+        "css": "--ds-eq-lcd-bg"
+      }
+    },
+    "lcdBorder": {
+      "$type": "color",
+      "$value": "#0c0f14",
+      "$description": "Kante der Anzeigefläche",
+      "$extensions": {
+        "css": "--ds-eq-lcd-border"
+      }
+    },
+    "lcdGrid": {
+      "$type": "gradient",
+      "$value": "repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 11.11%), repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 25%)",
+      "$description": "Raster der Anzeige",
+      "$extensions": {
+        "css": "--ds-eq-lcd-grid"
+      }
+    },
+    "knobGold": {
+      "$type": "gradient",
+      "$value": "linear-gradient(180deg, #f7dca0 0%, #d9a856 38%, #b07a2c 62%, #e2b56a 100%)",
+      "$description": "Goldene Haupttaste",
+      "$extensions": {
+        "css": "--ds-eq-knob-gold"
+      }
+    },
+    "knobGoldSide": {
+      "$type": "gradient",
+      "$value": "linear-gradient(90deg, #f7dca0 0%, #d9a856 38%, #b07a2c 62%, #e2b56a 100%)",
+      "$description": "Goldener Reglerknopf",
+      "$extensions": {
+        "css": "--ds-eq-knob-gold-side"
+      }
+    },
+    "knobGroove": {
+      "$type": "gradient",
+      "$value": "linear-gradient(rgba(74, 47, 10, 0.7), rgba(74, 47, 10, 0.7))",
+      "$description": "Rille im Reglerknopf",
+      "$extensions": {
+        "css": "--ds-eq-knob-groove"
+      }
+    },
+    "knobBorder": {
+      "$type": "color",
+      "$value": "#7a5218",
+      "$description": "Kante der Goldteile",
+      "$extensions": {
+        "css": "--ds-eq-knob-border"
+      }
+    },
+    "onKnob": {
+      "$type": "color",
+      "$value": "#2a1a04",
+      "$description": "Text auf Gold",
+      "$extensions": {
+        "css": "--ds-eq-on-knob"
+      }
+    },
+    "railDark": {
+      "$type": "color",
+      "$value": "#101318",
+      "$description": "Reglerschiene",
+      "$extensions": {
+        "css": "--ds-eq-rail-dark"
+      }
+    },
+    "railBlue": {
+      "$type": "color",
+      "$value": "#2f8ae8",
+      "$description": "Gefüllter Teil der Reglerschiene",
+      "$extensions": {
+        "css": "--ds-eq-rail-blue"
+      }
+    },
+    "metalPlate": {
+      "$type": "gradient",
+      "$value": "repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 1px, rgba(0, 0, 0, 0.035) 1px 2px, transparent 2px 4px), linear-gradient(90deg, #8a8f97 0%, #c9ccd1 18%, #e9eaec 32%, #b9bcc2 50%, #dcdde0 66%, #a6aab1 84%, #8d9198 100%)",
+      "$description": "Gebürstete Metallplatte",
+      "$extensions": {
+        "css": "--ds-eq-metal-plate"
+      }
+    },
+    "plateFoot": {
+      "$type": "gradient",
+      "$value": "linear-gradient(to top, #1b1d22 0 34px, #000000 34px 35px, transparent 35px)",
+      "$description": "Dunkle Skalenleiste unter der Metallplatte",
+      "$extensions": {
+        "css": "--ds-eq-plate-foot"
+      }
+    },
+    "plateBorder": {
+      "$type": "color",
+      "$value": "#5d6168",
+      "$description": "Kante der Metallplatte",
+      "$extensions": {
+        "css": "--ds-eq-plate-border"
+      }
+    },
+    "plateText": {
+      "$type": "color",
+      "$value": "#1b2230",
+      "$description": "Text auf der Metallplatte",
+      "$extensions": {
+        "css": "--ds-eq-plate-text"
+      }
+    },
+    "plateValueBg": {
+      "$type": "color",
+      "$value": "rgba(255, 255, 255, 0.6)",
+      "$description": "Wertanzeige auf der Metallplatte",
+      "$extensions": {
+        "css": "--ds-eq-plate-value-bg"
+      }
+    },
+    "plateValueBorder": {
+      "$type": "color",
+      "$value": "rgba(0, 0, 0, 0.12)",
+      "$description": "Kante der Wertanzeige",
+      "$extensions": {
+        "css": "--ds-eq-plate-value-border"
+      }
+    },
+    "plateValueText": {
+      "$type": "color",
+      "$value": "#6b4a12",
+      "$description": "Text der Wertanzeige",
+      "$extensions": {
+        "css": "--ds-eq-plate-value-text"
+      }
+    },
+    "plateScaleText": {
+      "$type": "color",
+      "$value": "#d8dde5",
+      "$description": "Skalenbeschriftung",
+      "$extensions": {
+        "css": "--ds-eq-plate-scale-text"
+      }
+    },
+    "tick": {
+      "$type": "color",
+      "$value": "rgba(0, 0, 0, 0.28)",
+      "$description": "Skalenstriche",
+      "$extensions": {
+        "css": "--ds-eq-tick"
+      }
+    },
+    "kbdBg": {
+      "$type": "color",
+      "$value": "#2a2c31",
+      "$description": "Tastenkürzel auf der Konsole",
+      "$extensions": {
+        "css": "--ds-eq-kbd-bg"
+      }
+    },
+    "dangerText": {
+      "$type": "color",
+      "$value": "#fca5a5",
+      "$description": "Abbrechen auf der Konsole",
+      "$extensions": {
+        "css": "--ds-eq-danger-text"
+      }
+    },
+    "focus": {
+      "$type": "color",
+      "$value": "#69dce8",
+      "$description": "Fokusrahmen auf der Konsole",
+      "$extensions": {
+        "css": "--ds-eq-focus"
+      }
+    },
+    "shadowScreen": {
+      "$type": "shadow",
+      "$value": "inset 0 1px rgba(255, 255, 255, 0.12), 0 2px 8px rgba(0, 0, 0, 0.4)",
+      "$description": "Schatten des Anzeigerahmens",
+      "$extensions": {
+        "css": "--ds-eq-shadow-screen"
+      }
+    },
+    "shadowLcd": {
+      "$type": "shadow",
+      "$value": "inset 0 0 0 1px rgba(255, 255, 255, 0.04)",
+      "$description": "Innenkante der Anzeige",
+      "$extensions": {
+        "css": "--ds-eq-shadow-lcd"
+      }
+    },
+    "shadowBtn": {
+      "$type": "shadow",
+      "$value": "inset 0 1px rgba(255, 255, 255, 0.1)",
+      "$description": "Lichtkante der Tasten",
+      "$extensions": {
+        "css": "--ds-eq-shadow-btn"
+      }
+    },
+    "shadowBtnActive": {
+      "$type": "shadow",
+      "$value": "inset 0 1px rgba(255, 255, 255, 0.1), 0 0 0 1px rgba(233, 194, 124, 0.25)",
+      "$description": "Aktive Taste",
+      "$extensions": {
+        "css": "--ds-eq-shadow-btn-active"
+      }
+    },
+    "shadowPlate": {
+      "$type": "shadow",
+      "$value": "inset 0 1px rgba(255, 255, 255, 0.7), 0 4px 14px rgba(0, 0, 0, 0.45)",
+      "$description": "Schatten der Metallplatte",
+      "$extensions": {
+        "css": "--ds-eq-shadow-plate"
+      }
+    },
+    "shadowRail": {
+      "$type": "shadow",
+      "$value": "inset 0 1px 3px rgba(0, 0, 0, 0.8), 0 1px rgba(255, 255, 255, 0.6)",
+      "$description": "Vertiefte Reglerschiene",
+      "$extensions": {
+        "css": "--ds-eq-shadow-rail"
+      }
+    },
+    "shadowKnob": {
+      "$type": "shadow",
+      "$value": "0 3px 4px rgba(0, 0, 0, 0.45), inset 0 1px rgba(255, 255, 255, 0.6)",
+      "$description": "Schatten der Goldteile",
+      "$extensions": {
+        "css": "--ds-eq-shadow-knob"
+      }
+    },
+    "shadowDrag": {
+      "$type": "shadow",
+      "$value": "inset 0 0 0 2px #2f8ae8",
+      "$description": "Markierung beim Ziehen einer Datei",
+      "$extensions": {
+        "css": "--ds-eq-shadow-drag"
+      }
+    },
+    "radiusConsole": {
+      "$type": "dimension",
+      "$value": "26px",
+      "$description": "Radius des Gehäuses",
+      "$extensions": {
+        "css": "--ds-eq-radius-console"
+      }
+    },
+    "radiusScreen": {
+      "$type": "dimension",
+      "$value": "14px",
+      "$description": "Radius des Anzeigerahmens",
+      "$extensions": {
+        "css": "--ds-eq-radius-screen"
+      }
+    },
+    "radiusPlate": {
+      "$type": "dimension",
+      "$value": "12px",
+      "$description": "Radius von Metallplatte und Haupttaste",
+      "$extensions": {
+        "css": "--ds-eq-radius-plate"
+      }
+    },
+    "radiusKnob": {
+      "$type": "dimension",
+      "$value": "3px",
+      "$description": "Radius des Reglerknopfs",
+      "$extensions": {
+        "css": "--ds-eq-radius-knob"
+      }
+    }
   }
 }
