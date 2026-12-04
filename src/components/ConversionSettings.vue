@@ -1,54 +1,73 @@
 <template>
-  <div class="conversion-settings glass-card">
-    <h3 class="settings-title">{{ t('conversion.title') }}</h3>
+  <section class="conversion-settings options-section" aria-labelledby="options-heading">
+    <h2 id="options-heading" class="settings-title">{{ t('conversion.title') }}</h2>
 
-    <div class="settings-grid">
-      <!-- Format Selection -->
-      <div class="setting-group">
-        <label for="format-select" class="setting-label">
-          {{ t('conversion.format') }}
-        </label>
-        <select
-          id="format-select"
-          v-model="audioStore.currentFormat"
-          class="setting-select"
-          :disabled="audioStore.isConverting"
-        >
-          <option value="mp3">MP3</option>
-          <option value="wav">WAV</option>
-          <option value="flac">FLAC</option>
-          <option value="ogg">OGG</option>
-          <option value="aac">AAC</option>
-          <option value="m4a">M4A</option>
-          <option value="opus">OPUS</option>
-          <option value="aiff">AIFF</option>
-          <option value="wma">WMA</option>
-        </select>
-        <p class="format-hint">{{ formatHint }}</p>
-      </div>
+    <!-- Format Selection -->
+    <div class="setting-group eq-codec">
+      <label for="format-select" class="setting-label">{{ t('conversion.format') }}:</label>
+      <select
+        id="format-select"
+        v-model="audioStore.currentFormat"
+        class="setting-select"
+        :disabled="audioStore.isConverting"
+      >
+        <option value="mp3">MP3</option>
+        <option value="wav">WAV</option>
+        <option value="flac">FLAC</option>
+        <option value="ogg">OGG</option>
+        <option value="aac">AAC</option>
+        <option value="m4a">M4A</option>
+        <option value="opus">OPUS</option>
+        <option value="aiff">AIFF</option>
+        <option value="wma">WMA</option>
+      </select>
+    </div>
 
-      <!-- Quality Slider -->
-      <div class="setting-group">
+    <!-- Quality Slider auf der Metallplatte -->
+    <div class="setting-group eq-plate">
+      <div class="eq-plate-top">
         <label for="quality-slider" class="setting-label">
           {{ t('conversion.quality') }}: <strong>{{ qualityLabel }}</strong>
         </label>
-        <div class="quality-control">
-          <input
-            id="quality-slider"
-            v-model.number="audioStore.currentQuality"
-            type="range"
-            min="1"
-            max="10"
-            class="quality-slider"
-            :disabled="audioStore.isConverting"
-          />
-          <div class="quality-markers">
-            <span>{{ t('conversion.qualityLevels.low') }}</span>
-            <span>{{ t('conversion.qualityLevels.maximum') }}</span>
-          </div>
-        </div>
-        <p class="quality-info">{{ qualityInfo }}</p>
+        <span class="quality-info eq-plate-value">{{ qualityInfo }}</span>
       </div>
+      <div class="quality-control eq-fader-wrap">
+        <span class="eq-fader-ticks" aria-hidden="true">
+          <i v-for="tick in QUALITY_MAX" :key="tick"></i>
+        </span>
+        <input
+          id="quality-slider"
+          v-model.number="audioStore.currentQuality"
+          type="range"
+          :min="QUALITY_MIN"
+          :max="QUALITY_MAX"
+          class="quality-slider eq-fader"
+          :style="{ '--fill': fillPercent }"
+          :disabled="audioStore.isConverting"
+        />
+      </div>
+      <div class="quality-markers eq-plate-scale" aria-hidden="true">
+        <span
+          v-for="level in QUALITY_LEVELS"
+          :key="level.key"
+          :class="{ 'is-active': level.key === qualityLevel }"
+          :style="{ left: level.position }"
+        >
+          {{ t(`conversion.qualityLevels.${level.key}`) }}
+        </span>
+      </div>
+    </div>
+
+    <div class="options-footer">
+      <span class="format-chip" role="status" aria-live="polite">
+        {{
+          t('console.output', {
+            format: audioStore.currentFormat.toUpperCase(),
+            quality: qualityLabel,
+          })
+        }}
+      </span>
+      <p class="format-hint">{{ formatHint }}</p>
     </div>
 
     <!-- Convert Button -->
@@ -82,7 +101,7 @@
     >
       {{ audioStore.isCancelling ? t('conversion.cancelling') : t('conversion.cancel') }}
     </button>
-  </div>
+  </section>
 </template>
 
 <script setup lang="ts">
@@ -104,13 +123,36 @@ const hasPendingFiles = computed(() => {
   return audioStore.audioFiles.some((f) => f.status === 'pending' || f.status === 'error')
 })
 
-const qualityLabel = computed(() => {
+const QUALITY_MIN = 1
+const QUALITY_MAX = 10
+
+type QualityLevel = 'low' | 'medium' | 'high' | 'maximum'
+
+/** Position eines Reglerwerts auf der Skala in Prozent. */
+function scalePosition(value: number): string {
+  return `${((value - QUALITY_MIN) / (QUALITY_MAX - QUALITY_MIN)) * 100}%`
+}
+
+/** Skalenbeschriftung: jede Stufe steht an ihrem ersten Reglerwert, Maximum am Ende. */
+const QUALITY_LEVELS: ReadonlyArray<{ key: QualityLevel; position: string }> = [
+  { key: 'low', position: scalePosition(1) },
+  { key: 'medium', position: scalePosition(4) },
+  { key: 'high', position: scalePosition(7) },
+  { key: 'maximum', position: scalePosition(10) },
+]
+
+const qualityLevel = computed((): QualityLevel => {
   const quality = audioStore.currentQuality
-  if (quality <= 3) return t('conversion.qualityLevels.low')
-  if (quality <= 6) return t('conversion.qualityLevels.medium')
-  if (quality <= 8) return t('conversion.qualityLevels.high')
-  return t('conversion.qualityLevels.maximum')
+  if (quality <= 3) return 'low'
+  if (quality <= 6) return 'medium'
+  if (quality <= 8) return 'high'
+  return 'maximum'
 })
+
+const qualityLabel = computed(() => t(`conversion.qualityLevels.${qualityLevel.value}`))
+
+/** Gefüllter Teil der Reglerschiene. */
+const fillPercent = computed((): string => scalePosition(audioStore.currentQuality))
 
 const convertLabel = computed((): string => {
   if (audioStore.isPreparing) return t('conversion.preparing')

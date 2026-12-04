@@ -13,7 +13,8 @@ export interface TokenLeaf {
   cssVar?: string
 }
 
-export const normalize = (value: string): string => value.replace(/\s+/g, ' ').trim()
+export const normalize = (value: string): string =>
+  value.replace(/\s+/g, ' ').replace(/\( /g, '(').replace(/ \)/g, ')').trim()
 
 export function resolveFrom(baseUrl: string, relative: string): string {
   return fileURLToPath(new URL(relative, baseUrl))

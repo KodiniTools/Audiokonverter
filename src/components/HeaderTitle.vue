@@ -1,6 +1,10 @@
 <template>
-  <div class="header-title">
-    <h1 class="main-title">{{ t('app.title') }}</h1>
+  <div class="header-title converter-intro">
+    <h1 class="main-title">
+      <span class="eq-title-lead">{{ t('app.titleLead') }}</span>
+      {{ ' ' }}
+      <span class="eq-title-accent">{{ t('app.titleAccent') }}</span>
+    </h1>
     <p class="main-subtitle">{{ t('app.subtitle') }}</p>
   </div>
 </template>

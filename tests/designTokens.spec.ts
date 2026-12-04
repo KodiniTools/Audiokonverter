@@ -59,6 +59,10 @@ const audioWorkspaceCss = stripComments(
   readFileSync(join(SRC, 'assets/styles/audio-workspace.css'), 'utf8')
 )
 
+const audioConsoleCss = stripComments(
+  readFileSync(join(SRC, 'assets/styles/audio-console.css'), 'utf8')
+)
+
 /** Alle zu prüfenden Stylesheets: main.css, audio-layout.css, audio-header.css und jede Komponente. */
 const sheets = [
   { file: 'assets/styles/main.css', css: mainCssNoComments },
@@ -66,6 +70,7 @@ const sheets = [
   { file: 'assets/styles/audio-header.css', css: audioHeaderCss },
   { file: 'assets/styles/audio-controls.css', css: audioControlsCss },
   { file: 'assets/styles/audio-workspace.css', css: audioWorkspaceCss },
+  { file: 'assets/styles/audio-console.css', css: audioConsoleCss },
   ...vueStyles.map(({ file, css }) => ({ file, css })),
 ]
 
@@ -86,6 +91,7 @@ const LEGACY_VARIABLES =
 const EXTERNAL_VARIABLES = new Set([
   '--nav-height', // setzt die globale SSI-Navigation; Fallback 60px
   '--toast-status', // lokale Statusfarbe des Toasts, aus --ds-* gesetzt
+  '--fill', // Füllstand des Qualitätsreglers, setzt ConversionSettings.vue als Inline-Style
 ])
 
 describe('Stylesheets auf Tokens v2', () => {
@@ -115,7 +121,8 @@ describe('Stylesheets auf Tokens v2', () => {
         file !== 'assets/styles/audio-layout.css' &&
         file !== 'assets/styles/audio-header.css' &&
         file !== 'assets/styles/audio-controls.css' &&
-        file !== 'assets/styles/audio-workspace.css'
+        file !== 'assets/styles/audio-workspace.css' &&
+        file !== 'assets/styles/audio-console.css'
     )
     const hits = outsideLanding.flatMap(({ file, css }) =>
       [...css.matchAll(/gradient\(|backdrop-filter|filter:\s*blur|color-mix\(|text-shadow/g)].map(
@@ -183,15 +190,37 @@ describe('Stylesheets auf Tokens v2', () => {
     expect(audioWorkspaceCss).not.toMatch(/backdrop-filter|filter:\s*blur|color-mix\(|text-shadow/)
   })
 
+  it('erlaubt in audio-console.css nur den Füllstand des Qualitätsreglers als Verlauf', () => {
+    const flatConsole = audioConsoleCss.replace(/\s+/g, ' ')
+    const gradients = [
+      ...flatConsole.matchAll(/(?:radial|linear)-gradient\((?:[^()]|\([^()]*\))*\)/g),
+    ].map((m) => m[0].replace(/\( /g, '(').replace(/ \)/g, ')'))
+    expect(gradients).toEqual([
+      'linear-gradient(to right, var(--ds-eq-rail-blue) 0 var(--fill, 50%), var(--ds-eq-rail-dark) var(--fill, 50%))',
+    ])
+    expect(flatConsole).not.toMatch(/backdrop-filter|filter:\s*blur|color-mix\(|text-shadow/)
+  })
+
   it('zeigt den Lautstärkeregler des Players auch auf kleinen Bildschirmen', () => {
     expect(audioWorkspaceCss.replace(/\s+/g, ' ')).toMatch(
       /@media \(max-width: 768px\) \{.*\.sticky-player \.sp-volume \{ display: flex;/
     )
   })
 
-  it('setzen Schatten nur als Overlay-Schatten oder Fokus-Ring', () => {
-    const allowed = ['var(--ds-focus-ring)', 'var(--ds-shadow-overlay)', 'none']
-    expect(findAll(/box-shadow:\s*([^;]+);/, (value) => !allowed.includes(value))).toEqual([])
+  it('setzen Schatten nur als Overlay-Schatten, Fokus-Ring oder Geräte-Token', () => {
+    const allowed = [
+      'var(--ds-focus-ring)',
+      'var(--ds-shadow-overlay)',
+      'var(--ds-subnav-active-line)',
+      'none',
+    ]
+    const consoleShadow = /^var\(--ds-eq-shadow-[a-z-]+\)$/
+    expect(
+      findAll(
+        /box-shadow:\s*([^;]+);/,
+        (value) => !allowed.includes(value) && !consoleShadow.test(value)
+      )
+    ).toEqual([])
   })
 
   it('heben oder skalieren bei Hover nichts (Hover ändert nur Farbe)', () => {
@@ -204,9 +233,13 @@ describe('Stylesheets auf Tokens v2', () => {
   })
 
   it('nutzen nur die Token-Radien (oder 50 % für Punkte und Slider-Daumen)', () => {
-    const tokenRadius = /^var\(--ds-radius-(sm|md|lg|full)\)$/
+    const tokenRadius =
+      /^var\(--ds-(?:radius-(sm|md|lg|full)|eq-radius-(console|screen|plate|knob))\)$/
     expect(
-      findAll(/border-radius:\s*([^;]+);/, (value) => !tokenRadius.test(value) && value !== '50%')
+      findAll(
+        /border-radius:\s*([^;]+);/,
+        (value) => !tokenRadius.test(value) && value !== '50%' && value !== '0'
+      )
     ).toEqual([])
   })
 
@@ -356,11 +389,12 @@ describe('Partial-Angleichung aus dem Collage Maker', () => {
     )
   })
 
-  it('markiert die aktive Seite der Audio-Konverter-Navigation dunkelgold mit weißer Schrift', () => {
+  it('markiert die aktive Seite der Audio-Konverter-Navigation wie der MP3 Konverter (getönt, goldene Linie)', () => {
     const flatHeader = audioHeaderCss.replace(/\s+/g, ' ')
     expect(flatHeader).toMatch(
-      /\.anchor-nav__link\[aria-current='page'\], \.anchor-nav__link\[aria-current='page'\]:hover \{ color: var\(--ds-on-button\); background: var\(--ds-button-grad\);/
+      /\.anchor-nav__link\[aria-current='page'\], \.anchor-nav__link\[aria-current='page'\]:hover \{ color: var\(--ds-text\); background: var\(--ds-subnav-active-bg\); border-color: var\(--ds-subnav-active-border\); box-shadow: var\(--ds-subnav-active-line\);/
     )
+    expect(flatHeader).toMatch(/\.anchor-nav \{[^}]*background: var\(--ds-subnav-bg\);/)
   })
 
   it('stellt die Navigation vor die Landingpage, damit sie auch auf /app sichtbar ist', () => {
@@ -408,6 +442,40 @@ describe('index.html', () => {
   it('zeigt das Hero-Bild im Seitenverhältnis der Datei (2752 × 1536)', () => {
     expect(indexHtml).toMatch(/src="\/audio-konverter-hero\.webp"\s+width="2752"\s+height="1536"/)
     expect(audioLayoutCss).not.toMatch(/aspect-ratio: 16 \/ 9/)
+  })
+
+  it('baut die Landingpage wie der MP3 Konverter auf (Kennzeilen, Schritte, Abschluss)', () => {
+    expect(indexHtml).toMatch(/class="hero-eyebrow"><span class="hero-status-dot"/)
+    expect(indexHtml).toMatch(/<a class="hero-secondary" href="#features"/)
+    expect(indexHtml.match(/<li class="trust-badge">/g)).toHaveLength(4)
+    expect(indexHtml.match(/<div class="section-header">/g)).toHaveLength(4)
+    expect(indexHtml.match(/<div class="feature-card glass-card">/g)).toHaveLength(6)
+    expect(indexHtml.match(/<li class="step-card">/g)).toHaveLength(3)
+    expect(indexHtml.match(/<svg class="tool-arrow"/g)).toHaveLength(6)
+    expect(indexHtml).toMatch(/<section class="full-width-section cta-section app-surface"/)
+  })
+
+  it('übersetzt jeden data-i18n-Schlüssel der Landingpage in Deutsch und Englisch', () => {
+    const source = indexHtml.match(/var translations = (\{[\s\S]*?\n {2}\});/)?.[1]
+    expect(source).toBeDefined()
+    const translations = new Function(`return ${source}`)() as Record<string, unknown>
+    const lookup = (locale: string, key: string): unknown =>
+      key
+        .split('.')
+        .reduce<unknown>(
+          (node, part) =>
+            node !== null && typeof node === 'object'
+              ? (node as Record<string, unknown>)[part]
+              : undefined,
+          translations[locale]
+        )
+    const keys = [
+      ...new Set([...indexHtml.matchAll(/data-i18n(?:-alt|-label)?="([\w.]+)"/g)].map((m) => m[1])),
+    ].filter((key): key is string => key !== undefined)
+    expect(keys.length).toBeGreaterThan(50)
+    for (const locale of ['de', 'en']) {
+      expect(keys.filter((key) => typeof lookup(locale, key) !== 'string')).toEqual([])
+    }
   })
 
   it('nutzt keine Emoji als Icons', () => {

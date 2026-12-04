@@ -1,34 +1,42 @@
 <template>
-  <div class="app-container">
+  <div class="app-container converter-page eq-look">
     <NavControls />
 
-    <!-- Hero: Titel + Upload -->
-    <section id="converter" class="hero-section">
+    <section id="converter" class="hero-section converter-section">
       <div class="container">
         <HeaderTitle />
-        <FileUpload />
+
+        <main class="main-content eq-workbench">
+          <!-- Konsole: Eingang, Einstellungen, Aktionen -->
+          <div class="eq-console">
+            <FileUpload />
+            <ConversionSettings />
+            <GlobalActions v-if="audioStore.hasFiles" />
+          </div>
+
+          <!-- Seitenleiste: Dateiliste -->
+          <aside class="eq-side">
+            <FileList v-if="audioStore.hasFiles" />
+            <section
+              v-else
+              class="file-list-section eq-empty-panel"
+              aria-labelledby="files-empty-heading"
+            >
+              <h2 id="files-empty-heading" class="file-list-title">{{ t('console.playlist') }}</h2>
+              <p class="eq-empty">{{ t('console.empty') }}</p>
+            </section>
+          </aside>
+
+          <div class="eq-status">
+            <p v-if="!audioStore.hasFiles" class="eq-ready" role="status">
+              {{ t('console.ready') }}
+            </p>
+            <StatusDisplay />
+            <ShareButton />
+          </div>
+        </main>
       </div>
     </section>
-
-    <main class="main-content">
-      <!-- Converter area: Two-column layout when files exist -->
-      <div class="container">
-        <div v-if="!workflowStore.isUploadStep" class="converter-area">
-          <div class="converter-left">
-            <FileList />
-          </div>
-          <div class="converter-right">
-            <ConversionSettings />
-            <GlobalActions />
-          </div>
-        </div>
-
-        <StatusDisplay />
-        <ShareButton />
-      </div>
-
-      <!-- Download, Tools, FAQ — jetzt statisches HTML in index.html -->
-    </main>
 
     <StickyPlayer />
     <ToastContainer />
@@ -39,7 +47,6 @@
 import { onMounted } from 'vue'
 import { useThemeStore } from '@/stores/themeStore'
 import { useAudioStore } from '@/stores/audioStore'
-import { useWorkflowStore } from '@/stores/workflowStore'
 import { useScrollReveal } from '@/composables/useScrollReveal'
 import { useToast } from '@/composables/useToast'
 import { importSharedFiles } from '@/composables/useSharedImport'
@@ -58,7 +65,6 @@ import ToastContainer from '@/components/ToastContainer.vue'
 
 useThemeStore()
 const audioStore = useAudioStore()
-const workflowStore = useWorkflowStore()
 useScrollReveal()
 const { showToast } = useToast()
 const { t } = useI18n()

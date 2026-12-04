@@ -3,6 +3,17 @@ const de = {
   app: {
     title: 'Audio Konverter',
     subtitle: 'MP3 in WAV umwandeln, FLAC in MP3 und mehr',
+    titleLead: 'Audio',
+    titleAccent: 'Konverter',
+  },
+  console: {
+    input: 'Eingang',
+    uploadHeading: 'Dateien hochladen',
+    maxSize: 'bis {size} MB',
+    playlist: 'Playliste',
+    empty: 'Noch keine Dateien ausgewählt',
+    ready: 'Bereit – Audiodateien auswählen',
+    output: 'Ausgabe: {format} · {quality}',
   },
   nav: {
     home: 'Start',

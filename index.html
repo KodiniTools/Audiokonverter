@@ -110,7 +110,7 @@
 <!-- =============================================================
      AUDIO-KONVERTER-NAVIGATION — gemeinsam für Landingpage und Werkzeug
      Marke links; Übersicht | Konverter | Features | FAQ | Blog rechts.
-     Die aktive Seite trägt aria-current="page" (dunkles Gold, weiße Schrift).
+     Die aktive Seite trägt aria-current="page" (getönt, goldene Linie unten).
      Features/FAQ/Blog nur auf der Landingpage. Der Dunkelmodus-Schalter
      erscheint nur ohne SSI-Navigation (lokaler Vite-Test), siehe src/main.ts.
      ============================================================= -->
@@ -141,11 +141,21 @@
 
 <section class="audio-landing__hero" aria-labelledby="audio-landing-title">
   <div class="container audio-landing__hero-grid">
-    <div>
+    <div class="hero-copy">
+      <p class="hero-eyebrow"><span class="hero-status-dot" aria-hidden="true"></span><span data-i18n="landing.hero.eyebrow">KodiniTools · Audio-Werkzeuge</span></p>
       <h1 id="audio-landing-title"><span class="audio-landing__title-brand" data-i18n="landing.hero.titleBrand">Audio</span> <span class="audio-landing__title-tool" data-i18n="landing.hero.titleTool">Konverter</span></h1>
       <p class="audio-landing__subtitle" data-i18n="landing.hero.subtitle">Audiodateien in Ihr Wunschformat umwandeln</p>
       <p class="audio-landing__description" data-i18n="landing.hero.description">Konvertieren Sie einzelne Dateien oder ganze Stapel in MP3, WAV, FLAC und sechs weitere Formate. Kostenlos und ohne Anmeldung.</p>
-      <a class="audio-landing__cta" href="%BASE_URL%app" data-audio-route data-i18n="landing.hero.cta">Audio konvertieren →</a>
+      <div class="hero-actions">
+        <a class="audio-landing__cta" href="%BASE_URL%app" data-audio-route data-i18n="landing.hero.cta">Audio konvertieren →</a>
+        <a class="hero-secondary" href="#features" data-i18n="landing.hero.more">Mehr erfahren</a>
+      </div>
+      <ul class="trust-badges">
+        <li class="trust-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="landing.hero.badges.formats">9 Formate</span></li>
+        <li class="trust-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="landing.hero.badges.browser">Bis 20 MB im Browser</span></li>
+        <li class="trust-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="landing.hero.badges.free">Kostenlos</span></li>
+        <li class="trust-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="landing.hero.badges.noSignup">Ohne Anmeldung</span></li>
+      </ul>
     </div>
     <figure class="audio-landing__media">
       <img
@@ -167,7 +177,11 @@
      ============================================================= -->
 <section class="full-width-section full-width-section--band app-surface" id="features" data-reveal>
   <div class="container">
-    <h2 class="landing-section-title" data-i18n="landing.features.title">Features</h2>
+    <div class="section-header">
+      <span class="section-eyebrow" data-i18n="landing.features.eyebrow">Vorteile</span>
+      <h2 class="landing-section-title" data-i18n="landing.features.title">Warum unser Audio Konverter?</h2>
+      <p class="section-subtitle" data-i18n="landing.features.subtitle">Alles für die Umwandlung Ihrer Audiodateien – ohne Installation und ohne Konto.</p>
+    </div>
     <div class="features-grid">
 
       <div class="feature-card glass-card">
@@ -194,70 +208,137 @@
         <p class="feature-card-desc" data-i18n="landing.features.batch.desc">Mehrere Dateien gleichzeitig konvertieren – schnell und effizient.</p>
       </div>
 
+      <div class="feature-card glass-card">
+        <span class="feature-card-icon-box"><svg class="feature-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg></span>
+        <h3 class="feature-card-title" data-i18n="landing.features.archive.title">ZIP und Ordner</h3>
+        <p class="feature-card-desc" data-i18n="landing.features.archive.desc">Laden Sie einen ganzen Ordner oder ein ZIP-Archiv hoch und holen Sie alle Ergebnisse als ZIP ab.</p>
+      </div>
+
+      <div class="feature-card glass-card">
+        <span class="feature-card-icon-box"><svg class="feature-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="14" height="10" rx="2"/><path d="M6 18h6"/><rect x="17" y="9" width="5" height="11" rx="1"/></svg></span>
+        <h3 class="feature-card-title" data-i18n="landing.features.everywhere.title">Überall verfügbar</h3>
+        <p class="feature-card-desc" data-i18n="landing.features.everywhere.desc">Läuft in jedem modernen Browser, auf dem Rechner ebenso wie auf Tablet und Smartphone.</p>
+      </div>
+
     </div>
+  </div>
+</section>
+
+<!-- =============================================================
+     SO FUNKTIONIERT ES — Statisches HTML
+     ============================================================= -->
+<section class="full-width-section app-surface" id="how-it-works" data-reveal>
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow" data-i18n="landing.steps.eyebrow">So funktioniert es</span>
+      <h2 class="landing-section-title" data-i18n="landing.steps.title">In drei Schritten zur neuen Audiodatei</h2>
+      <p class="section-subtitle" data-i18n="landing.steps.subtitle">Dateien wählen, Format einstellen, Ergebnis speichern.</p>
+    </div>
+    <ol class="steps-grid">
+      <li class="step-card">
+        <span class="step-number" aria-hidden="true">01</span>
+        <span class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg></span>
+        <h3 data-i18n="landing.steps.select.title">Dateien auswählen</h3>
+        <p data-i18n="landing.steps.select.desc">Ziehen Sie Audiodateien, einen Ordner oder ein ZIP-Archiv in den Konverter.</p>
+      </li>
+      <li class="step-card">
+        <span class="step-number" aria-hidden="true">02</span>
+        <span class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M2 14h4"/><path d="M10 8h4"/><path d="M18 16h4"/></svg></span>
+        <h3 data-i18n="landing.steps.configure.title">Format und Qualität wählen</h3>
+        <p data-i18n="landing.steps.configure.desc">Wählen Sie eines von 9 Zielformaten und stellen Sie die Qualität in 10 Stufen ein.</p>
+      </li>
+      <li class="step-card">
+        <span class="step-number" aria-hidden="true">03</span>
+        <span class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg></span>
+        <h3 data-i18n="landing.steps.save.title">Konvertieren und speichern</h3>
+        <p data-i18n="landing.steps.save.desc">Starten Sie die Umwandlung und laden Sie die Dateien einzeln oder gesammelt als ZIP herunter.</p>
+      </li>
+    </ol>
   </div>
 </section>
 
 <!-- =============================================================
      TOOL CARDS — Statisches HTML
      ============================================================= -->
-<section class="full-width-section app-surface" data-reveal>
+<section class="full-width-section full-width-section--band app-surface" data-reveal>
   <div class="container">
-    <h2 class="landing-section-title" data-i18n="tools.title">Unsere Audio-Tools</h2>
+    <div class="section-header">
+      <span class="section-eyebrow" data-i18n="tools.eyebrow">Mehr von KodiniTools</span>
+      <h2 class="landing-section-title" data-i18n="tools.title">Entdecken Sie unsere anderen Audio-Tools</h2>
+      <p class="section-subtitle" data-i18n="tools.subtitle">Weitere kostenlose Werkzeuge für Ihre Audiodateien.</p>
+    </div>
 
     <div class="tools-grid">
       <a href="https://kodinitools.com/visualizer/"
          class="tool-card glass-card"
          target="_blank"
          rel="noopener noreferrer">
-        <h3 class="tool-card-title" data-i18n="tools.visualizer.title">Audio Visualizer</h3>
-        <p class="tool-card-desc" data-i18n="tools.visualizer.description">Verwandeln Sie Ihre Musik in ein visuelles Erlebnis! Dieses moderne Tool bietet eine professionelle Echtzeit-Visualisierung Ihrer Audiodaten direkt im Browser.</p>
-        <span class="tool-card-link"><span data-i18n="tools.visitTool">Zum Tool</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        <span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4"/><path d="M8 6v12"/><path d="M12 3v18"/><path d="M16 8v8"/><path d="M20 11v2"/></svg></span>
+        <div class="tool-body">
+          <h3 class="tool-card-title" data-i18n="tools.visualizer.title">Audio Visualizer</h3>
+          <p class="tool-card-desc" data-i18n="tools.visualizer.description">Verwandeln Sie Ihre Musik in ein visuelles Erlebnis! Dieses moderne Tool bietet eine professionelle Echtzeit-Visualisierung Ihrer Audiodaten direkt im Browser.</p>
+        </div>
+        <svg class="tool-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
       </a>
 
       <a href="https://kodinitools.com/audionormalisierer/"
          class="tool-card glass-card"
          target="_blank"
          rel="noopener noreferrer">
-        <h3 class="tool-card-title" data-i18n="tools.normalizer.title">Audio Normalisierer</h3>
-        <p class="tool-card-desc" data-i18n="tools.normalizer.description">Mit dem Audio Normalizer bringen Sie Ihre gesamte Musikbibliothek auf ein einheitliches Lautstärkeniveau, ohne die Klangqualität zu beeinträchtigen.</p>
-        <span class="tool-card-link"><span data-i18n="tools.visitTool">Zum Tool</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        <span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg></span>
+        <div class="tool-body">
+          <h3 class="tool-card-title" data-i18n="tools.normalizer.title">Audio Normalisierer</h3>
+          <p class="tool-card-desc" data-i18n="tools.normalizer.description">Mit dem Audio Normalizer bringen Sie Ihre gesamte Musikbibliothek auf ein einheitliches Lautstärkeniveau, ohne die Klangqualität zu beeinträchtigen.</p>
+        </div>
+        <svg class="tool-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
       </a>
 
       <a href="https://kodinitools.com/equaliser19/"
          class="tool-card glass-card"
          target="_blank"
          rel="noopener noreferrer">
-        <h3 class="tool-card-title" data-i18n="tools.equalizer.title">Equalizer 19</h3>
-        <p class="tool-card-desc" data-i18n="tools.equalizer.description">Der Equalizer 19 ist ein leistungsstarker 19-Band-Equalizer, der auf der Web Audio API basiert und eine chirurgisch genaue Frequenzkontrolle ermöglicht.</p>
-        <span class="tool-card-link"><span data-i18n="tools.visitTool">Zum Tool</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        <span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M2 14h4"/><path d="M10 8h4"/><path d="M18 16h4"/></svg></span>
+        <div class="tool-body">
+          <h3 class="tool-card-title" data-i18n="tools.equalizer.title">Equalizer 19</h3>
+          <p class="tool-card-desc" data-i18n="tools.equalizer.description">Der Equalizer 19 ist ein leistungsstarker 19-Band-Equalizer, der auf der Web Audio API basiert und eine chirurgisch genaue Frequenzkontrolle ermöglicht.</p>
+        </div>
+        <svg class="tool-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
       </a>
 
       <a href="https://kodinitools.com/ultimativer-musikplayer/"
          class="tool-card glass-card"
          target="_blank"
          rel="noopener noreferrer">
-        <h3 class="tool-card-title" data-i18n="tools.musicPlayer.title">Ultimativer Musikplayer</h3>
-        <p class="tool-card-desc" data-i18n="tools.musicPlayer.description">Spielen Sie MP3, WAV, FLAC und mehr direkt im Browser ab – mit Visualisierung, Playlist-Verwaltung und Equalizer. Ihre Dateien bleiben auf Ihrem Gerät.</p>
-        <span class="tool-card-link"><span data-i18n="tools.visitTool">Zum Tool</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        <span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></svg></span>
+        <div class="tool-body">
+          <h3 class="tool-card-title" data-i18n="tools.musicPlayer.title">Ultimativer Musikplayer</h3>
+          <p class="tool-card-desc" data-i18n="tools.musicPlayer.description">Spielen Sie MP3, WAV, FLAC und mehr direkt im Browser ab – mit Visualisierung, Playlist-Verwaltung und Equalizer. Ihre Dateien bleiben auf Ihrem Gerät.</p>
+        </div>
+        <svg class="tool-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
       </a>
 
       <a href="https://kodinitools.com/playlist_generator/"
          class="tool-card glass-card"
          target="_blank"
          rel="noopener noreferrer">
-        <h3 class="tool-card-title" data-i18n="tools.playlistGenerator.title">Playlist Generator</h3>
-        <p class="tool-card-desc" data-i18n="tools.playlistGenerator.description">Erstellen Sie aus Ihren MP3-, WAV- oder FLAC-Dateien Playlists im Format M3U, XSPF oder JSON – Titel sortieren, benennen und herunterladen.</p>
-        <span class="tool-card-link"><span data-i18n="tools.visitTool">Zum Tool</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        <span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h13"/><path d="M3 12h13"/><path d="M3 18h9"/><path d="m17 15 4 3-4 3z"/></svg></span>
+        <div class="tool-body">
+          <h3 class="tool-card-title" data-i18n="tools.playlistGenerator.title">Playlist Generator</h3>
+          <p class="tool-card-desc" data-i18n="tools.playlistGenerator.description">Erstellen Sie aus Ihren MP3-, WAV- oder FLAC-Dateien Playlists im Format M3U, XSPF oder JSON – Titel sortieren, benennen und herunterladen.</p>
+        </div>
+        <svg class="tool-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
       </a>
 
       <a href="https://kodinitools.com/playlistkonverter/"
          class="tool-card glass-card"
          target="_blank"
          rel="noopener noreferrer">
-        <h3 class="tool-card-title" data-i18n="tools.playlistConverter.title">Playlist Konverter</h3>
-        <p class="tool-card-desc" data-i18n="tools.playlistConverter.description">Fügen Sie mehrere MP3- oder WAV-Dateien zu einer einzigen Audiodatei zusammen – als WebM, MP3 oder OGG in wählbarer Qualität.</p>
-        <span class="tool-card-link"><span data-i18n="tools.visitTool">Zum Tool</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        <span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg></span>
+        <div class="tool-body">
+          <h3 class="tool-card-title" data-i18n="tools.playlistConverter.title">Playlist Konverter</h3>
+          <p class="tool-card-desc" data-i18n="tools.playlistConverter.description">Fügen Sie mehrere MP3- oder WAV-Dateien zu einer einzigen Audiodatei zusammen – als WebM, MP3 oder OGG in wählbarer Qualität.</p>
+        </div>
+        <svg class="tool-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
       </a>
     </div>
   </div>
@@ -266,15 +347,19 @@
 <!-- =============================================================
      FAQ SECTION — Statisches HTML + Vanilla JS Accordion
      ============================================================= -->
-<section class="full-width-section full-width-section--band app-surface" id="faq" data-reveal>
+<section class="full-width-section app-surface" id="faq" data-reveal>
   <div class="container">
-    <h2 class="landing-section-title" data-i18n="faq.title">FAQ</h2>
+    <div class="section-header">
+      <span class="section-eyebrow" data-i18n="faq.eyebrow">Hilfe</span>
+      <h2 class="landing-section-title" data-i18n="faq.title">Häufig gestellte Fragen</h2>
+      <p class="section-subtitle" data-i18n="faq.subtitle">Antworten auf die häufigsten Fragen zur Konvertierung.</p>
+    </div>
 
     <div class="faq-grid" id="faq-grid">
       <div class="faq-item" data-faq="formats">
         <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-answer-formats">
           <span data-i18n="faq.questions.formats.q">Welche Formate werden unterstützt?</span>
-          <span class="faq-toggle" aria-hidden="true"></span>
+          <span class="faq-toggle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
         </button>
         <div class="faq-answer" id="faq-answer-formats">
           <p data-i18n="faq.questions.formats.a">MP3, WAV, FLAC, OGG, AAC, M4A, OPUS, AIFF und WMA werden unterstützt. Zusätzlich lassen sich WebM-Dateien (z. B. Aufnahmen aus dem Browser) als Quelle in jedes dieser Formate umwandeln.</p>
@@ -284,7 +369,7 @@
       <div class="faq-item" data-faq="quality">
         <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-answer-quality">
           <span data-i18n="faq.questions.quality.q">Was bedeutet die Qualitätseinstellung?</span>
-          <span class="faq-toggle" aria-hidden="true"></span>
+          <span class="faq-toggle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
         </button>
         <div class="faq-answer" id="faq-answer-quality">
           <p data-i18n="faq.questions.quality.a">Mit dem Regler wählen Sie eine von 10 Stufen, von „Niedrig“ bis „Maximum“ (Standard: Stufe 7). Unter dem Regler steht, was die Stufe beim gewählten Format bedeutet, etwa 256 kbps bei MP3 oder 24 Bit bei WAV. Höhere Stufe heißt besserer Klang und größere Datei; bei FLAC ändert sich nur die Kompression, der Klang bleibt verlustfrei.</p>
@@ -294,7 +379,7 @@
       <div class="faq-item" data-faq="privacy">
         <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-answer-privacy">
           <span data-i18n="faq.questions.privacy.q">Sind meine Dateien sicher?</span>
-          <span class="faq-toggle" aria-hidden="true"></span>
+          <span class="faq-toggle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
         </button>
         <div class="faq-answer" id="faq-answer-privacy">
           <p data-i18n="faq.questions.privacy.a">Dateien bis 20 MB werden direkt in Ihrem Browser umgewandelt und verlassen Ihr Gerät nicht. Größere Dateien, und kleine nur dann, wenn die Umwandlung im Browser nicht möglich ist, werden auf den KodiniTools-Server übertragen; die Dateiliste zeigt dann „Server“. Dort wird die Originaldatei direkt nach der Umwandlung gelöscht, das Ergebnis spätestens nach 6 Stunden.</p>
@@ -304,12 +389,25 @@
       <div class="faq-item" data-faq="batch">
         <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-answer-batch">
           <span data-i18n="faq.questions.batch.q">Kann ich mehrere Dateien gleichzeitig konvertieren?</span>
-          <span class="faq-toggle" aria-hidden="true"></span>
+          <span class="faq-toggle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
         </button>
         <div class="faq-answer" id="faq-answer-batch">
           <p data-i18n="faq.questions.batch.a">Ja. Wählen Sie mehrere Dateien, einen ganzen Ordner oder ein ZIP-Archiv. „Konvertieren“ wandelt alle in das gewählte Format um; danach laden Sie sie einzeln, mit „Alle laden“ oder als „ZIP Download“ herunter.</p>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================================
+     ABSCHLUSS — Aufruf zum Konverter
+     ============================================================= -->
+<section class="full-width-section cta-section app-surface" data-reveal>
+  <div class="container">
+    <div class="cta-inner">
+      <h2 data-i18n="landing.cta.title">Bereit, Ihre Audiodateien umzuwandeln?</h2>
+      <p data-i18n="landing.cta.text">Starten Sie direkt im Browser – kostenlos und ohne Anmeldung.</p>
+      <a class="audio-landing__cta" href="%BASE_URL%app" data-audio-route data-i18n="landing.cta.button">Zum Audio Konverter →</a>
     </div>
   </div>
 </section>
@@ -352,18 +450,40 @@
           subtitle: "Audiodateien in Ihr Wunschformat umwandeln",
           description: "Konvertieren Sie einzelne Dateien oder ganze Stapel in MP3, WAV, FLAC und sechs weitere Formate. Kostenlos und ohne Anmeldung.",
           cta: "Audio konvertieren →",
+          eyebrow: "KodiniTools · Audio-Werkzeuge",
+          more: "Mehr erfahren",
+          badges: { formats: "9 Formate", browser: "Bis 20 MB im Browser", free: "Kostenlos", noSignup: "Ohne Anmeldung" },
           imageAlt: "Eine WAV-Datei fließt über Lichtleiter in einen goldenen Konverter mit Zahnrädern und Spektralanzeige und kommt als MP3 und FLAC heraus.",
         },
         features: {
-          title: 'Features',
+          eyebrow: 'Vorteile',
+          title: 'Warum unser Audio Konverter?',
+          subtitle: 'Alles für die Umwandlung Ihrer Audiodateien \u2013 ohne Installation und ohne Konto.',
           formats: { title: '9 Audio-Formate', desc: 'MP3, WAV, FLAC, OGG, AAC, M4A, OPUS, AIFF und WMA werden vollständig unterstützt.' },
           quality: { title: 'Qualitätskontrolle', desc: 'Von niedrig bis Maximum \u2013 wählen Sie die Qualität, die zu Ihnen passt.' },
           privacy: { title: 'Datenschutz', desc: 'Dateien bis 20 MB werden im Browser umgewandelt. Größere Dateien werden auf dem Server umgewandelt und dort spätestens nach 6 Stunden gelöscht.' },
-          batch: { title: 'Batch-Konvertierung', desc: 'Mehrere Dateien gleichzeitig konvertieren \u2013 schnell und effizient.' }
+          batch: { title: 'Batch-Konvertierung', desc: 'Mehrere Dateien gleichzeitig konvertieren \u2013 schnell und effizient.' },
+          archive: { title: 'ZIP und Ordner', desc: 'Laden Sie einen ganzen Ordner oder ein ZIP-Archiv hoch und holen Sie alle Ergebnisse als ZIP ab.' },
+          everywhere: { title: 'Überall verfügbar', desc: 'Läuft in jedem modernen Browser, auf dem Rechner ebenso wie auf Tablet und Smartphone.' }
+        },
+        steps: {
+          eyebrow: 'So funktioniert es',
+          title: 'In drei Schritten zur neuen Audiodatei',
+          subtitle: 'Dateien wählen, Format einstellen, Ergebnis speichern.',
+          select: { title: 'Dateien auswählen', desc: 'Ziehen Sie Audiodateien, einen Ordner oder ein ZIP-Archiv in den Konverter.' },
+          configure: { title: 'Format und Qualität wählen', desc: 'Wählen Sie eines von 9 Zielformaten und stellen Sie die Qualität in 10 Stufen ein.' },
+          save: { title: 'Konvertieren und speichern', desc: 'Starten Sie die Umwandlung und laden Sie die Dateien einzeln oder gesammelt als ZIP herunter.' }
+        },
+        cta: {
+          title: 'Bereit, Ihre Audiodateien umzuwandeln?',
+          text: 'Starten Sie direkt im Browser \u2013 kostenlos und ohne Anmeldung.',
+          button: 'Zum Audio Konverter →'
         }
       },
       tools: {
-        title: 'Unsere Audio-Tools', visitTool: 'Zum Tool',
+        eyebrow: 'Mehr von KodiniTools',
+        title: 'Entdecken Sie unsere anderen Audio-Tools',
+        subtitle: 'Weitere kostenlose Werkzeuge für Ihre Audiodateien.',
         visualizer: { title: 'Audio Visualizer', description: 'Verwandeln Sie Ihre Musik in ein visuelles Erlebnis! Dieses moderne Tool bietet eine professionelle Echtzeit-Visualisierung Ihrer Audiodaten direkt im Browser.' },
         normalizer: { title: 'Audio Normalisierer', description: 'Mit dem Audio Normalizer bringen Sie Ihre gesamte Musikbibliothek auf ein einheitliches Lautstärkeniveau, ohne die Klangqualität zu beeinträchtigen.' },
         equalizer: { title: 'Equalizer 19', description: 'Der Equalizer 19 ist ein leistungsstarker 19-Band-Equalizer, der auf der Web Audio API basiert und eine chirurgisch genaue Frequenzkontrolle ermöglicht.' },
@@ -372,7 +492,9 @@
         playlistConverter: { title: 'Playlist Konverter', description: 'Fügen Sie mehrere MP3- oder WAV-Dateien zu einer einzigen Audiodatei zusammen \u2013 als WebM, MP3 oder OGG in wählbarer Qualität.' }
       },
       faq: {
-        title: 'FAQ',
+        eyebrow: 'Hilfe',
+        title: 'Häufig gestellte Fragen',
+        subtitle: 'Antworten auf die häufigsten Fragen zur Konvertierung.',
         questions: {
           formats: { q: 'Welche Formate werden unterstützt?', a: 'MP3, WAV, FLAC, OGG, AAC, M4A, OPUS, AIFF und WMA werden unterstützt. Zusätzlich lassen sich WebM-Dateien (z. B. Aufnahmen aus dem Browser) als Quelle in jedes dieser Formate umwandeln.' },
           quality: { q: 'Was bedeutet die Qualitätseinstellung?', a: 'Mit dem Regler wählen Sie eine von 10 Stufen, von „Niedrig“ bis „Maximum“ (Standard: Stufe 7). Unter dem Regler steht, was die Stufe beim gewählten Format bedeutet, etwa 256 kbps bei MP3 oder 24 Bit bei WAV. Höhere Stufe heißt besserer Klang und größere Datei; bei FLAC ändert sich nur die Kompression, der Klang bleibt verlustfrei.' },
@@ -391,18 +513,40 @@
           subtitle: "Convert audio files to the format you need",
           description: "Convert individual files or batches to MP3, WAV, FLAC, and six more formats. Free and no sign-up required.",
           cta: "Convert audio →",
+          eyebrow: "KodiniTools · Audio tools",
+          more: "Learn more",
+          badges: { formats: "9 formats", browser: "Up to 20 MB in your browser", free: "Free", noSignup: "No sign-up" },
           imageAlt: "A WAV file flows through fibre-optic cables into a golden converter with gears and a spectrum display and comes out as MP3 and FLAC.",
         },
         features: {
-          title: 'Features',
+          eyebrow: 'Benefits',
+          title: 'Why our Audio Converter?',
+          subtitle: 'Everything you need to convert your audio files \u2013 no installation and no account.',
           formats: { title: '9 Audio Formats', desc: 'MP3, WAV, FLAC, OGG, AAC, M4A, OPUS, AIFF and WMA are fully supported.' },
           quality: { title: 'Quality Control', desc: 'From low to maximum \u2013 choose the quality that suits you.' },
           privacy: { title: 'Privacy', desc: 'Files up to 20 MB are converted in your browser. Larger files are converted on the server and deleted there after 6 hours at the latest.' },
-          batch: { title: 'Batch Conversion', desc: 'Convert multiple files at once \u2013 fast and efficient.' }
+          batch: { title: 'Batch Conversion', desc: 'Convert multiple files at once \u2013 fast and efficient.' },
+          archive: { title: 'ZIP and folders', desc: 'Upload a whole folder or a ZIP archive and collect all results as a ZIP.' },
+          everywhere: { title: 'Available everywhere', desc: 'Runs in every modern browser, on your computer as well as on tablet and phone.' }
+        },
+        steps: {
+          eyebrow: 'How it works',
+          title: 'Three steps to your new audio file',
+          subtitle: 'Choose files, set the format, save the result.',
+          select: { title: 'Choose files', desc: 'Drag audio files, a folder or a ZIP archive into the converter.' },
+          configure: { title: 'Pick format and quality', desc: 'Choose one of 9 target formats and set the quality in 10 levels.' },
+          save: { title: 'Convert and save', desc: 'Start the conversion and download the files one by one or together as a ZIP.' }
+        },
+        cta: {
+          title: 'Ready to convert your audio files?',
+          text: 'Start right in your browser \u2013 free and without sign-up.',
+          button: 'Open the Audio Converter →'
         }
       },
       tools: {
-        title: 'Our Audio Tools', visitTool: 'Open Tool',
+        eyebrow: 'More from KodiniTools',
+        title: 'Discover our other audio tools',
+        subtitle: 'More free tools for your audio files.',
         visualizer: { title: 'Audio Visualizer', description: 'Turn your music into a visual experience! This modern tool offers professional real-time visualization of your audio data right in the browser.' },
         normalizer: { title: 'Audio Normalizer', description: 'With the Audio Normalizer, bring your entire music library to a consistent volume level without compromising sound quality.' },
         equalizer: { title: 'Equalizer 19', description: 'Equalizer 19 is a powerful 19-band equalizer based on the Web Audio API that enables surgically precise frequency control.' },
@@ -411,7 +555,9 @@
         playlistConverter: { title: 'Playlist Converter', description: 'Merge multiple MP3 or WAV files into a single audio file \u2013 as WebM, MP3 or OGG with selectable quality.' }
       },
       faq: {
-        title: 'FAQ',
+        eyebrow: 'Help',
+        title: 'Frequently asked questions',
+        subtitle: 'Answers to the most common questions about converting.',
         questions: {
           formats: { q: 'Which formats are supported?', a: 'MP3, WAV, FLAC, OGG, AAC, M4A, OPUS, AIFF and WMA are supported. WebM files (e.g. browser recordings) can also be used as a source and converted to any of these formats.' },
           quality: { q: 'What does the quality setting mean?', a: 'The slider sets one of 10 levels, from “Low” to “Maximum” (default: level 7). Below the slider you see what the level means for the chosen format, e.g. 256 kbps for MP3 or 24-bit for WAV. A higher level means better sound and a larger file; for FLAC only the compression changes and the sound stays lossless.' },
