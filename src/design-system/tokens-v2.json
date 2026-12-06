@@ -215,6 +215,22 @@
         "$extensions": {
           "css": "--ds-tint"
         }
+      },
+      "doneSoft": {
+        "$type": "color",
+        "$value": "rgba(95, 207, 138, 0.08)",
+        "$description": "Fertig konvertierte Datei: leichte grüne Fläche",
+        "$extensions": {
+          "css": "--ds-done-soft"
+        }
+      },
+      "doneBorder": {
+        "$type": "color",
+        "$value": "rgba(95, 207, 138, 0.5)",
+        "$description": "Fertig konvertierte Datei: grüner Rahmen",
+        "$extensions": {
+          "css": "--ds-done-border"
+        }
       }
     },
     "light": {
@@ -428,6 +444,22 @@
         "$description": "Tönung der Seitennavigation",
         "$extensions": {
           "css": "--ds-tint"
+        }
+      },
+      "doneSoft": {
+        "$type": "color",
+        "$value": "rgba(23, 122, 66, 0.09)",
+        "$description": "Fertig konvertierte Datei: leichte grüne Fläche",
+        "$extensions": {
+          "css": "--ds-done-soft"
+        }
+      },
+      "doneBorder": {
+        "$type": "color",
+        "$value": "rgba(23, 122, 66, 0.45)",
+        "$description": "Fertig konvertierte Datei: grüner Rahmen",
+        "$extensions": {
+          "css": "--ds-done-border"
         }
       }
     }
