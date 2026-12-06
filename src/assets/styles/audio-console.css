@@ -4,7 +4,7 @@
    Dunkles Gerätegehäuse mit Anzeige (Eingang), Tasten, Metallplatte mit
    Schieberegler und goldener Haupttaste; daneben die Dateiliste als helle
    Karte. Farben, Verläufe, Schatten und Sonderradien kommen ausschließlich
-   aus den --ds-eq-*-Tokens (in beiden Themes gleich, wie im MP3 Konverter).
+   aus den --ds-eq-*-Tokens; im Hellmodus ist das Gehäuse hell (tokens-v2.css).
    ========================================================================== */
 
 /* === Seite: Lichtschein hinter dem Werkzeug, Titel links === */
@@ -371,7 +371,7 @@
   outline-offset: var(--ds-space-2);
 }
 
-/* Skala auf der dunklen Leiste (34 px) */
+/* Skala auf der Leiste unter der Platte (34 px, dunkel bzw. hell) */
 .audio-tool-shell .eq-console .eq-plate-scale {
   position: relative;
   display: block;
@@ -533,6 +533,8 @@
 
 .audio-tool-shell .eq-look .sticky-player :is(.sp-volume-slider, .sp-seek) {
   background: var(--ds-eq-rail-dark);
+  /* Innenschatten zeichnet die Schiene auch auf dem hellen Gehäuse nach */
+  box-shadow: var(--ds-eq-shadow-rail);
 }
 
 /* === Schmale Ansichten: Dateiliste unter die Konsole === */

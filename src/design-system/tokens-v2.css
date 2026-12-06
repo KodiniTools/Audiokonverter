@@ -68,7 +68,7 @@
   --ds-subnav-active-border: color-mix(in srgb, var(--ds-border) 64%, var(--ds-button-bg) 36%);
   --ds-subnav-active-line: inset 0 -2px 0 var(--ds-button-bg);
 
-  /* === Konsolen-Look des Werkzeugs (wie MP3 Konverter), in beiden Themes gleich === */
+  /* === Konsolen-Look des Werkzeugs (wie MP3 Konverter), dunkel; hell in .light-theme === */
   --ds-eq-console-bg: linear-gradient(180deg, #23262d, #16181d);
   --ds-eq-console-border: #3b4658;
   --ds-eq-console-text: #eef1f5;
@@ -245,7 +245,7 @@
   --ds-shadow-overlay: 0 8px 24px rgba(20, 33, 58, 0.12);
   --ds-tint: #3c98b9;
   --ds-eq-shadow-console:
-    0 30px 60px -24px rgba(40, 30, 10, 0.35), inset 0 1px rgba(255, 255, 255, 0.08);
+    0 24px 48px -24px rgba(20, 33, 58, 0.28), inset 0 1px rgba(255, 255, 255, 0.9);
   --ds-app-glow:
     radial-gradient(ellipse 72% 38% at 82% 4%, rgba(54, 135, 183, 0.075), transparent 75%),
     radial-gradient(ellipse 58% 38% at 5% 42%, rgba(75, 137, 169, 0.045), transparent 76%);
@@ -256,6 +256,37 @@
   --ds-subnav-active-bg: color-mix(in srgb, var(--ds-surface-2) 90%, var(--ds-button-bg) 10%);
   --ds-subnav-active-border: color-mix(in srgb, var(--ds-border) 64%, var(--ds-button-bg) 36%);
   --ds-subnav-active-line: inset 0 -2px 0 var(--ds-button-bg);
+  /* Konsole im Hellmodus: helles Gehäuse, Kontraste geprüft (Text ≥ 4,5:1, Kanten ≥ 3:1) */
+  --ds-eq-console-bg: linear-gradient(180deg, #ffffff, #eeebe4);
+  --ds-eq-console-border: #b5ae9f;
+  --ds-eq-console-text: #14213a;
+  --ds-eq-console-muted: #4a5468;
+  --ds-eq-console-gold: #775115;
+  --ds-eq-console-btn: linear-gradient(180deg, #ffffff, #ebe7df);
+  --ds-eq-console-btn-hover: linear-gradient(180deg, #f7f5f0, #e2ddd3);
+  --ds-eq-console-btn-border: #8a8274;
+  --ds-eq-hover-border: #8f6320;
+  --ds-eq-screen-bg: linear-gradient(180deg, #efece6, #e4e0d7);
+  --ds-eq-screen-border: #b5ae9f;
+  --ds-eq-lcd-bg: #fbfaf7;
+  --ds-eq-lcd-border: #7d7567;
+  --ds-eq-lcd-grid:
+    repeating-linear-gradient(90deg, rgba(20, 33, 58, 0.06) 0 1px, transparent 1px 11.11%),
+    repeating-linear-gradient(0deg, rgba(20, 33, 58, 0.06) 0 1px, transparent 1px 25%);
+  --ds-eq-rail-dark: #ece9e2;
+  --ds-eq-rail-blue: #1a5fae;
+  --ds-eq-plate-foot: linear-gradient(to top, #e4e0d7 0 34px, #8a8274 34px 35px, transparent 35px);
+  --ds-eq-plate-scale-text: #3f4a60;
+  --ds-eq-kbd-bg: #ffffff;
+  --ds-eq-danger-text: #b42318;
+  --ds-eq-focus: #0f5aa8;
+  --ds-eq-shadow-screen: inset 0 1px rgba(255, 255, 255, 0.9), 0 1px 3px rgba(20, 33, 58, 0.08);
+  --ds-eq-shadow-lcd: inset 0 1px 3px rgba(20, 33, 58, 0.08);
+  --ds-eq-shadow-btn: inset 0 1px rgba(255, 255, 255, 0.9), 0 1px 2px rgba(20, 33, 58, 0.1);
+  --ds-eq-shadow-btn-active: inset 0 1px rgba(255, 255, 255, 0.9), 0 0 0 1px rgba(143, 99, 32, 0.3);
+  --ds-eq-shadow-plate: inset 0 1px rgba(255, 255, 255, 0.7), 0 2px 8px rgba(20, 33, 58, 0.18);
+  --ds-eq-shadow-rail: inset 0 1px 2px rgba(20, 33, 58, 0.45), 0 1px rgba(255, 255, 255, 0.7);
+  --ds-eq-shadow-drag: inset 0 0 0 2px #0f5aa8;
   /* Primär-Buttons: dreistufiger dunkelgoldener Verlauf, weiße Schrift bleibt über 4,5:1 */
   --ds-button-grad: linear-gradient(180deg, #9c6c26 0%, #7a5218 45%, #4a2f0a 100%);
   --ds-button-grad-hover: linear-gradient(180deg, #8c5f1f 0%, #6a4614 45%, #402908 100%);
@@ -297,7 +328,7 @@
   --ds-shadow-overlay: 0 8px 24px rgba(20, 33, 58, 0.12);
   --ds-tint: #3c98b9;
   --ds-eq-shadow-console:
-    0 30px 60px -24px rgba(40, 30, 10, 0.35), inset 0 1px rgba(255, 255, 255, 0.08);
+    0 24px 48px -24px rgba(20, 33, 58, 0.28), inset 0 1px rgba(255, 255, 255, 0.9);
   --ds-app-glow:
     radial-gradient(ellipse 72% 38% at 82% 4%, rgba(54, 135, 183, 0.075), transparent 75%),
     radial-gradient(ellipse 58% 38% at 5% 42%, rgba(75, 137, 169, 0.045), transparent 76%);
@@ -308,6 +339,37 @@
   --ds-subnav-active-bg: color-mix(in srgb, var(--ds-surface-2) 90%, var(--ds-button-bg) 10%);
   --ds-subnav-active-border: color-mix(in srgb, var(--ds-border) 64%, var(--ds-button-bg) 36%);
   --ds-subnav-active-line: inset 0 -2px 0 var(--ds-button-bg);
+  /* Konsole im Hellmodus: helles Gehäuse, Kontraste geprüft (Text ≥ 4,5:1, Kanten ≥ 3:1) */
+  --ds-eq-console-bg: linear-gradient(180deg, #ffffff, #eeebe4);
+  --ds-eq-console-border: #b5ae9f;
+  --ds-eq-console-text: #14213a;
+  --ds-eq-console-muted: #4a5468;
+  --ds-eq-console-gold: #775115;
+  --ds-eq-console-btn: linear-gradient(180deg, #ffffff, #ebe7df);
+  --ds-eq-console-btn-hover: linear-gradient(180deg, #f7f5f0, #e2ddd3);
+  --ds-eq-console-btn-border: #8a8274;
+  --ds-eq-hover-border: #8f6320;
+  --ds-eq-screen-bg: linear-gradient(180deg, #efece6, #e4e0d7);
+  --ds-eq-screen-border: #b5ae9f;
+  --ds-eq-lcd-bg: #fbfaf7;
+  --ds-eq-lcd-border: #7d7567;
+  --ds-eq-lcd-grid:
+    repeating-linear-gradient(90deg, rgba(20, 33, 58, 0.06) 0 1px, transparent 1px 11.11%),
+    repeating-linear-gradient(0deg, rgba(20, 33, 58, 0.06) 0 1px, transparent 1px 25%);
+  --ds-eq-rail-dark: #ece9e2;
+  --ds-eq-rail-blue: #1a5fae;
+  --ds-eq-plate-foot: linear-gradient(to top, #e4e0d7 0 34px, #8a8274 34px 35px, transparent 35px);
+  --ds-eq-plate-scale-text: #3f4a60;
+  --ds-eq-kbd-bg: #ffffff;
+  --ds-eq-danger-text: #b42318;
+  --ds-eq-focus: #0f5aa8;
+  --ds-eq-shadow-screen: inset 0 1px rgba(255, 255, 255, 0.9), 0 1px 3px rgba(20, 33, 58, 0.08);
+  --ds-eq-shadow-lcd: inset 0 1px 3px rgba(20, 33, 58, 0.08);
+  --ds-eq-shadow-btn: inset 0 1px rgba(255, 255, 255, 0.9), 0 1px 2px rgba(20, 33, 58, 0.1);
+  --ds-eq-shadow-btn-active: inset 0 1px rgba(255, 255, 255, 0.9), 0 0 0 1px rgba(143, 99, 32, 0.3);
+  --ds-eq-shadow-plate: inset 0 1px rgba(255, 255, 255, 0.7), 0 2px 8px rgba(20, 33, 58, 0.18);
+  --ds-eq-shadow-rail: inset 0 1px 2px rgba(20, 33, 58, 0.45), 0 1px rgba(255, 255, 255, 0.7);
+  --ds-eq-shadow-drag: inset 0 0 0 2px #0f5aa8;
   /* Primär-Buttons: dreistufiger dunkelgoldener Verlauf, weiße Schrift bleibt über 4,5:1 */
   --ds-button-grad: linear-gradient(180deg, #9c6c26 0%, #7a5218 45%, #4a2f0a 100%);
   --ds-button-grad-hover: linear-gradient(180deg, #8c5f1f 0%, #6a4614 45%, #402908 100%);

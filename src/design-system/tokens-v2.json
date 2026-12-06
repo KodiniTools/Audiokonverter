@@ -575,7 +575,7 @@
       },
       "shadowConsole": {
         "$type": "shadow",
-        "$value": "0 30px 60px -24px rgba(40, 30, 10, 0.35), inset 0 1px rgba(255, 255, 255, 0.08)",
+        "$value": "0 24px 48px -24px rgba(20, 33, 58, 0.28), inset 0 1px rgba(255, 255, 255, 0.9)",
         "$description": "Schatten des Gehäuses",
         "$extensions": {
           "css": "--ds-eq-shadow-console"
@@ -1080,7 +1080,7 @@
     }
   },
   "console": {
-    "$description": "Konsolen-Look des Werkzeugs (wie MP3 Konverter). In beiden Themes gleich.",
+    "$description": "Konsolen-Look des Werkzeugs (wie MP3 Konverter). Dunkel in :root, hell in .light-theme (Untergruppe light).",
     "consoleBg": {
       "$type": "gradient",
       "$value": "linear-gradient(180deg, #23262d, #16181d)",
@@ -1439,6 +1439,233 @@
       "$description": "Radius des Reglerknopfs",
       "$extensions": {
         "css": "--ds-eq-radius-knob"
+      }
+    },
+    "light": {
+      "$description": "Hellmodus: helles Gehäuse. Texte mindestens 4,5:1, Bedienkanten und Fokus mindestens 3:1 (WCAG 2.2 AA).",
+      "consoleBg": {
+        "$type": "gradient",
+        "$value": "linear-gradient(180deg, #ffffff, #eeebe4)",
+        "$description": "Gehäuse der Konsole (hell)",
+        "$extensions": {
+          "css": "--ds-eq-console-bg"
+        }
+      },
+      "consoleBorder": {
+        "$type": "color",
+        "$value": "#b5ae9f",
+        "$description": "Rahmen der Konsole (hell)",
+        "$extensions": {
+          "css": "--ds-eq-console-border"
+        }
+      },
+      "consoleText": {
+        "$type": "color",
+        "$value": "#14213a",
+        "$description": "Text auf der Konsole (hell)",
+        "$extensions": {
+          "css": "--ds-eq-console-text"
+        }
+      },
+      "consoleMuted": {
+        "$type": "color",
+        "$value": "#4a5468",
+        "$description": "Gedämpfter Text auf der Konsole (hell)",
+        "$extensions": {
+          "css": "--ds-eq-console-muted"
+        }
+      },
+      "consoleGold": {
+        "$type": "color",
+        "$value": "#775115",
+        "$description": "Goldakzent auf der Konsole (hell)",
+        "$extensions": {
+          "css": "--ds-eq-console-gold"
+        }
+      },
+      "consoleBtn": {
+        "$type": "gradient",
+        "$value": "linear-gradient(180deg, #ffffff, #ebe7df)",
+        "$description": "Taste auf der Konsole (hell)",
+        "$extensions": {
+          "css": "--ds-eq-console-btn"
+        }
+      },
+      "consoleBtnHover": {
+        "$type": "gradient",
+        "$value": "linear-gradient(180deg, #f7f5f0, #e2ddd3)",
+        "$description": "Taste bei Hover (hell)",
+        "$extensions": {
+          "css": "--ds-eq-console-btn-hover"
+        }
+      },
+      "consoleBtnBorder": {
+        "$type": "color",
+        "$value": "#8a8274",
+        "$description": "Rahmen der Tasten (hell)",
+        "$extensions": {
+          "css": "--ds-eq-console-btn-border"
+        }
+      },
+      "hoverBorder": {
+        "$type": "color",
+        "$value": "#8f6320",
+        "$description": "Rahmen bei Hover (gedämpftes Gold) (hell)",
+        "$extensions": {
+          "css": "--ds-eq-hover-border"
+        }
+      },
+      "screenBg": {
+        "$type": "gradient",
+        "$value": "linear-gradient(180deg, #efece6, #e4e0d7)",
+        "$description": "Rahmen um die Anzeige (hell)",
+        "$extensions": {
+          "css": "--ds-eq-screen-bg"
+        }
+      },
+      "screenBorder": {
+        "$type": "color",
+        "$value": "#b5ae9f",
+        "$description": "Kante des Anzeigerahmens (hell)",
+        "$extensions": {
+          "css": "--ds-eq-screen-border"
+        }
+      },
+      "lcdBg": {
+        "$type": "color",
+        "$value": "#fbfaf7",
+        "$description": "Anzeigefläche (hell)",
+        "$extensions": {
+          "css": "--ds-eq-lcd-bg"
+        }
+      },
+      "lcdBorder": {
+        "$type": "color",
+        "$value": "#7d7567",
+        "$description": "Kante der Anzeigefläche (hell)",
+        "$extensions": {
+          "css": "--ds-eq-lcd-border"
+        }
+      },
+      "lcdGrid": {
+        "$type": "gradient",
+        "$value": "repeating-linear-gradient(90deg, rgba(20, 33, 58, 0.06) 0 1px, transparent 1px 11.11%), repeating-linear-gradient(0deg, rgba(20, 33, 58, 0.06) 0 1px, transparent 1px 25%)",
+        "$description": "Raster der Anzeige (hell)",
+        "$extensions": {
+          "css": "--ds-eq-lcd-grid"
+        }
+      },
+      "railDark": {
+        "$type": "color",
+        "$value": "#ece9e2",
+        "$description": "Reglerschiene (hell)",
+        "$extensions": {
+          "css": "--ds-eq-rail-dark"
+        }
+      },
+      "railBlue": {
+        "$type": "color",
+        "$value": "#1a5fae",
+        "$description": "Gefüllter Teil der Reglerschiene (hell)",
+        "$extensions": {
+          "css": "--ds-eq-rail-blue"
+        }
+      },
+      "plateFoot": {
+        "$type": "gradient",
+        "$value": "linear-gradient(to top, #e4e0d7 0 34px, #8a8274 34px 35px, transparent 35px)",
+        "$description": "Dunkle Skalenleiste unter der Metallplatte (hell)",
+        "$extensions": {
+          "css": "--ds-eq-plate-foot"
+        }
+      },
+      "plateScaleText": {
+        "$type": "color",
+        "$value": "#3f4a60",
+        "$description": "Skalenbeschriftung (hell)",
+        "$extensions": {
+          "css": "--ds-eq-plate-scale-text"
+        }
+      },
+      "kbdBg": {
+        "$type": "color",
+        "$value": "#ffffff",
+        "$description": "Tastenkürzel auf der Konsole (hell)",
+        "$extensions": {
+          "css": "--ds-eq-kbd-bg"
+        }
+      },
+      "dangerText": {
+        "$type": "color",
+        "$value": "#b42318",
+        "$description": "Abbrechen auf der Konsole (hell)",
+        "$extensions": {
+          "css": "--ds-eq-danger-text"
+        }
+      },
+      "focus": {
+        "$type": "color",
+        "$value": "#0f5aa8",
+        "$description": "Fokusrahmen auf der Konsole (hell)",
+        "$extensions": {
+          "css": "--ds-eq-focus"
+        }
+      },
+      "shadowScreen": {
+        "$type": "shadow",
+        "$value": "inset 0 1px rgba(255, 255, 255, 0.9), 0 1px 3px rgba(20, 33, 58, 0.08)",
+        "$description": "Schatten des Anzeigerahmens (hell)",
+        "$extensions": {
+          "css": "--ds-eq-shadow-screen"
+        }
+      },
+      "shadowLcd": {
+        "$type": "shadow",
+        "$value": "inset 0 1px 3px rgba(20, 33, 58, 0.08)",
+        "$description": "Innenkante der Anzeige (hell)",
+        "$extensions": {
+          "css": "--ds-eq-shadow-lcd"
+        }
+      },
+      "shadowBtn": {
+        "$type": "shadow",
+        "$value": "inset 0 1px rgba(255, 255, 255, 0.9), 0 1px 2px rgba(20, 33, 58, 0.1)",
+        "$description": "Lichtkante der Tasten (hell)",
+        "$extensions": {
+          "css": "--ds-eq-shadow-btn"
+        }
+      },
+      "shadowBtnActive": {
+        "$type": "shadow",
+        "$value": "inset 0 1px rgba(255, 255, 255, 0.9), 0 0 0 1px rgba(143, 99, 32, 0.3)",
+        "$description": "Aktive Taste (hell)",
+        "$extensions": {
+          "css": "--ds-eq-shadow-btn-active"
+        }
+      },
+      "shadowPlate": {
+        "$type": "shadow",
+        "$value": "inset 0 1px rgba(255, 255, 255, 0.7), 0 2px 8px rgba(20, 33, 58, 0.18)",
+        "$description": "Schatten der Metallplatte (hell)",
+        "$extensions": {
+          "css": "--ds-eq-shadow-plate"
+        }
+      },
+      "shadowRail": {
+        "$type": "shadow",
+        "$value": "inset 0 1px 2px rgba(20, 33, 58, 0.45), 0 1px rgba(255, 255, 255, 0.7)",
+        "$description": "Vertiefte Reglerschiene (hell)",
+        "$extensions": {
+          "css": "--ds-eq-shadow-rail"
+        }
+      },
+      "shadowDrag": {
+        "$type": "shadow",
+        "$value": "inset 0 0 0 2px #0f5aa8",
+        "$description": "Markierung beim Ziehen einer Datei (hell)",
+        "$extensions": {
+          "css": "--ds-eq-shadow-drag"
+        }
       }
     }
   }
