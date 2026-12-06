@@ -170,3 +170,69 @@ describe('Verlauf der Buttons', () => {
     }
   })
 })
+
+describe('Konsole (Werkzeugseite): Kontraste nach WCAG 2.2 AA', () => {
+  /** Letzter Farbstopp eines Verlaufs bzw. die Farbe selbst (für Verläufe der dunklere Endstopp). */
+  const solid = (value: string | undefined): string => {
+    const hexes = value?.match(/#[0-9a-f]{6}/gi) ?? []
+    const last = hexes[hexes.length - 1]
+    if (last === undefined) throw new Error(`Keine Farbe in ${value}`)
+    return last
+  }
+  const blocks = { dunkel: rootBlock, hell: lightBlock } as const
+  const TEXT_PAIRS: ReadonlyArray<[string, string]> = [
+    ['--ds-eq-console-text', '--ds-eq-console-bg'],
+    ['--ds-eq-console-text', '--ds-eq-lcd-bg'],
+    ['--ds-eq-console-text', '--ds-eq-console-btn'],
+    ['--ds-eq-console-text', '--ds-eq-console-btn-hover'],
+    ['--ds-eq-console-muted', '--ds-eq-console-bg'],
+    ['--ds-eq-console-muted', '--ds-eq-screen-bg'],
+    ['--ds-eq-console-muted', '--ds-eq-lcd-bg'],
+    ['--ds-eq-console-gold', '--ds-eq-screen-bg'],
+    ['--ds-eq-console-gold', '--ds-eq-lcd-bg'],
+    ['--ds-eq-console-gold', '--ds-eq-console-btn'],
+    ['--ds-eq-console-gold', '--ds-eq-plate-foot'],
+    ['--ds-eq-danger-text', '--ds-eq-console-btn'],
+    ['--ds-eq-danger-text', '--ds-eq-console-btn-hover'],
+    ['--ds-eq-plate-scale-text', '--ds-eq-plate-foot'],
+  ]
+  const UI_PAIRS: ReadonlyArray<[string, string]> = [
+    ['--ds-eq-focus', '--ds-eq-console-bg'],
+    ['--ds-eq-focus', '--ds-eq-lcd-bg'],
+    ['--ds-eq-hover-border', '--ds-eq-lcd-bg'],
+  ]
+
+  it.each(Object.keys(blocks) as Array<keyof typeof blocks>)(
+    '%s: Texte auf der Konsole mindestens 4.5:1',
+    (theme) => {
+      const block = { ...rootBlock, ...blocks[theme] }
+      const failures = TEXT_PAIRS.flatMap(([fg, bg]) => {
+        // Die Leiste unter der Platte ist ein Verlauf mit der Leistenfarbe als erstem Stopp
+        const background =
+          bg === '--ds-eq-plate-foot'
+            ? (block[bg]?.match(/#[0-9a-f]{6}/i)?.[0] ?? '')
+            : solid(block[bg])
+        const ratio = contrastRatio(solid(block[fg]), background)
+        return ratio >= AA ? [] : [`${fg} auf ${bg}: ${ratio.toFixed(2)}`]
+      })
+      expect(failures).toEqual([])
+    }
+  )
+
+  it.each(Object.keys(blocks) as Array<keyof typeof blocks>)(
+    '%s: Fokus- und Hover-Kanten mindestens 3:1',
+    (theme) => {
+      const block = { ...rootBlock, ...blocks[theme] }
+      const failures = UI_PAIRS.flatMap(([fg, bg]) => {
+        const ratio = contrastRatio(solid(block[fg]), solid(block[bg]))
+        return ratio >= 3 ? [] : [`${fg} auf ${bg}: ${ratio.toFixed(2)}`]
+      })
+      expect(failures).toEqual([])
+    }
+  )
+
+  it('hell: Gehäuse ist hell (Text dunkel), dunkel: Gehäuse ist dunkel (Text hell)', () => {
+    expect(contrastRatio(solid(lightBlock['--ds-eq-console-bg']), '#ffffff')).toBeLessThan(1.2)
+    expect(contrastRatio(solid(rootBlock['--ds-eq-console-bg']), '#000000')).toBeLessThan(1.3)
+  })
+})
