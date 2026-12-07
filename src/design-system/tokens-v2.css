@@ -32,6 +32,8 @@
   --ds-accent: #d4a257;
   --ds-accent-hover: #e0b06a;
   --ds-accent-soft: rgba(212, 162, 87, 0.14);
+  --ds-done-soft: rgba(95, 207, 138, 0.08);
+  --ds-done-border: rgba(95, 207, 138, 0.5);
   --ds-on-accent: #0a1324;
   --ds-button-bg: #8f6320;
   --ds-button-bg-hover: #7d561c;
@@ -225,6 +227,8 @@
   --ds-accent: #c9984d;
   --ds-accent-hover: #b8842f;
   --ds-accent-soft: rgba(201, 152, 77, 0.16);
+  --ds-done-soft: rgba(23, 122, 66, 0.09);
+  --ds-done-border: rgba(23, 122, 66, 0.45);
   --ds-on-accent: #14213a;
   --ds-button-bg: #8f6320;
   --ds-button-bg-hover: #7d561c;
@@ -308,6 +312,8 @@
   --ds-accent: #c9984d;
   --ds-accent-hover: #b8842f;
   --ds-accent-soft: rgba(201, 152, 77, 0.16);
+  --ds-done-soft: rgba(23, 122, 66, 0.09);
+  --ds-done-border: rgba(23, 122, 66, 0.45);
   --ds-on-accent: #14213a;
   --ds-button-bg: #8f6320;
   --ds-button-bg-hover: #7d561c;

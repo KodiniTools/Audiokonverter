@@ -60,7 +60,14 @@
   margin-inline-start: auto;
 }
 
-/* Laufende Datei: Cyan-Schimmer und Cyan-Rahmen */
+/* Fertig konvertierte Datei: leichte grüne Fläche und grüner Rahmen.
+   Der Status steht zusätzlich als Text („Fertig“) daneben, Farbe ist nicht das einzige Merkmal. */
+.audio-tool-shell .file-list-section .file-item.completed {
+  background: var(--ds-done-soft);
+  border-color: var(--ds-done-border);
+}
+
+/* Laufende Datei: Cyan-Schimmer und Cyan-Rahmen (steht nach .completed und gewinnt) */
 .audio-tool-shell .file-list-section .file-item.playing {
   background: var(--ds-glow-cyan);
   border-color: var(--ds-heading-accent);

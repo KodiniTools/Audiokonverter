@@ -505,3 +505,15 @@ describe('Vue-Komponenten', () => {
     expect(hits.map(({ file }) => file)).toEqual([])
   })
 })
+
+describe('Dateiliste: Markierung fertiger Dateien', () => {
+  it('färbt fertige Dateien grün und lässt den laufenden Titel Cyan (Regel steht danach)', () => {
+    const flat = audioWorkspaceCss.replace(/\s+/g, ' ')
+    const done = flat.indexOf(
+      '.file-list-section .file-item.completed { background: var(--ds-done-soft); border-color: var(--ds-done-border); }'
+    )
+    const playing = flat.indexOf('.file-list-section .file-item.playing {')
+    expect(done).toBeGreaterThan(0)
+    expect(playing).toBeGreaterThan(done)
+  })
+})

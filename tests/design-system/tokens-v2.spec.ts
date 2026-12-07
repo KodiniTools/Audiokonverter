@@ -236,3 +236,31 @@ describe('Konsole (Werkzeugseite): Kontraste nach WCAG 2.2 AA', () => {
     expect(contrastRatio(solid(rootBlock['--ds-eq-console-bg']), '#000000')).toBeLessThan(1.3)
   })
 })
+
+describe('Fertige Dateien: grüne Fläche bleibt lesbar', () => {
+  /** rgba(r, g, b, a) über einer deckenden #rrggbb-Fläche als #rrggbb. */
+  const over = (rgba: string, base: string): string => {
+    const [r, g, b, a] = (rgba.match(/[\d.]+/g) ?? []).map(Number)
+    if (r === undefined || g === undefined || b === undefined || a === undefined) {
+      throw new Error(`Kein rgba-Wert: ${rgba}`)
+    }
+    const channels = [r, g, b].map((value, index) => {
+      const under = parseInt(base.slice(1 + index * 2, 3 + index * 2), 16)
+      return Math.round(value * a + under * (1 - a))
+    })
+    return `#${channels.map((value) => value.toString(16).padStart(2, '0')).join('')}`
+  }
+
+  it.each(THEMES)('%s: Text 1–3 auf der grünen Fläche über Fläche 1 mindestens 4.5:1', (theme) => {
+    const block = theme === 'dark' ? rootBlock : lightBlock
+    const colors = themeColorsV2(theme)
+    const doneSoft = block['--ds-done-soft']
+    expect(doneSoft).toMatch(/^rgba\(/)
+    const background = over(doneSoft ?? '', colors.surface1)
+    const failures = TEXT_TOKENS.flatMap((text) => {
+      const ratio = contrastRatio(colors[text], background)
+      return ratio >= AA ? [] : [`${text}: ${ratio.toFixed(2)}`]
+    })
+    expect(failures).toEqual([])
+  })
+})
