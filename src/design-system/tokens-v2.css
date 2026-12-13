@@ -37,7 +37,7 @@
   --ds-on-accent: #0a1324;
   --ds-button-bg: #d9b062;
   --ds-button-bg-hover: #cc9f4c;
-  --ds-on-button: #ffffff;
+  --ds-on-button: #2a1a04;
   --ds-on-button-outline: #2e1f06;
   --ds-glow-blue: rgba(55, 114, 202, 0.2);
   --ds-glow-cyan: rgba(38, 167, 187, 0.16);
@@ -142,18 +142,11 @@
   --ds-eq-radius-screen: 14px;
   --ds-eq-radius-plate: 12px;
   --ds-eq-radius-knob: 3px;
-  /* Buttons: hellgoldener Verlauf, weiße Schrift mit dunklem 1-px-Umriss (Umriss trägt den Kontrast) */
+  /* Buttons: hellgoldener Verlauf; dunkel dunkle Schrift ohne Umriss, hell weiße Schrift mit 1-px-Umriss */
   --ds-button-grad: linear-gradient(180deg, #f7e0a3 0%, #ebc97e 45%, #d9b062 100%);
   --ds-button-grad-hover: linear-gradient(180deg, #f0d48c 0%, #e0b965 45%, #cc9f4c 100%);
-  --ds-button-text-outline:
-    1px 0 0 var(--ds-on-button-outline), -1px 0 0 var(--ds-on-button-outline),
-    0 1px 0 var(--ds-on-button-outline), 0 -1px 0 var(--ds-on-button-outline),
-    1px 1px 0 var(--ds-on-button-outline), -1px -1px 0 var(--ds-on-button-outline),
-    1px -1px 0 var(--ds-on-button-outline), -1px 1px 0 var(--ds-on-button-outline);
-  --ds-button-icon-outline: drop-shadow(1px 0 0 var(--ds-on-button-outline))
-    drop-shadow(-1px 0 0 var(--ds-on-button-outline))
-    drop-shadow(0 1px 0 var(--ds-on-button-outline))
-    drop-shadow(0 -1px 0 var(--ds-on-button-outline));
+  --ds-button-text-outline: none;
+  --ds-button-icon-outline: none;
 
   /* === Typografie === */
   --ds-font-sans: 'Supreme', sans-serif;
