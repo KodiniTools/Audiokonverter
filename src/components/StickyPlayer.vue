@@ -165,7 +165,7 @@ onBeforeUnmount(() => {
   min-width: 0;
 }
 
-/* Play/Pause: rund, dunkelgoldene Button-Fläche wie alle Buttons */
+/* Play/Pause: rund, hellgoldene Button-Fläche wie alle Buttons */
 .sp-play-btn {
   display: flex;
   align-items: center;
@@ -177,6 +177,7 @@ onBeforeUnmount(() => {
   border: 0;
   border-radius: var(--ds-radius-full);
   color: var(--ds-on-button);
+  text-shadow: var(--ds-button-text-outline);
   cursor: pointer;
   transition: background-color var(--ds-duration) var(--ds-ease);
 }

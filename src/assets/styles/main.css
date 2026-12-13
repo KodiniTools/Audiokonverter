@@ -10,7 +10,8 @@
      surface-2, Hover surface-3. Ein Rahmen (1 px), drei Radien (6/10/16)
      plus voll gerundet.
    - Alle Buttons (auch die Sprach-Umschalter der SSI-Navigation) tragen
-     dunkles Gold (--ds-button-bg) mit weißer Beschriftung (--ds-on-button).
+     Hellgold (--ds-button-grad) mit weißer Beschriftung (--ds-on-button) und
+     dunklem 1-px-Umriss (--ds-button-text-outline), der den Kontrast trägt.
    - Schatten nur für Overlays (Player-Leiste, Toast) und als Fokus-Ring.
    - Hover ändert Farbe, nie Größe; 150 ms (--ds-duration, --ds-ease).
    - Typografie in sieben Stufen 12/13/14/16/20/24/32 px, nur Supreme Regular (400).
@@ -211,8 +212,23 @@ textarea {
   flex-shrink: 0;
 }
 
+/* Weiße SVG-Icons auf Hellgold bekommen denselben dunklen Umriss wie die Schrift
+   (text-shadow wirkt nur auf Text und Icon-Fonts, nicht auf SVG). */
+:is(
+    .btn,
+    .btn-icon,
+    .sp-play-btn,
+    .btn-play-indicator,
+    .anchor-nav__theme-btn,
+    .audio-landing__cta,
+    .global-nav-theme-toggle
+  )
+  svg {
+  filter: var(--ds-button-icon-outline);
+}
+
 /* Alle Button-Varianten (primär, sekundär, ghost, destruktiv) tragen dieselbe
-   dunkelgoldene Fläche mit weißer Beschriftung. Die Klassen bleiben als Hooks
+   hellgoldene Fläche mit weißer Beschriftung. Die Klassen bleiben als Hooks
    für Layout und Tests erhalten. */
 .btn,
 .btn-primary,
@@ -222,12 +238,14 @@ textarea {
   background: var(--ds-button-grad);
   border-color: var(--ds-button-bg);
   color: var(--ds-on-button);
+  text-shadow: var(--ds-button-text-outline);
 }
 
 .btn:hover:not(:disabled) {
   background: var(--ds-button-grad-hover);
   border-color: var(--ds-button-bg-hover);
   color: var(--ds-on-button);
+  text-shadow: var(--ds-button-text-outline);
 }
 
 .btn-lg {
@@ -252,6 +270,7 @@ textarea {
   border: var(--ds-border-width) solid var(--ds-button-bg);
   border-radius: var(--ds-radius-sm);
   color: var(--ds-on-button);
+  text-shadow: var(--ds-button-text-outline);
   cursor: pointer;
   transition:
     background-color var(--ds-duration) var(--ds-ease),
@@ -262,6 +281,7 @@ textarea {
   background: var(--ds-button-grad-hover);
   border-color: var(--ds-button-bg-hover);
   color: var(--ds-on-button);
+  text-shadow: var(--ds-button-text-outline);
 }
 
 .btn-icon svg {
@@ -576,7 +596,7 @@ body
 }
 
 /* Die Angleichung oben macht alle Hintergründe transparent und alle Texte einfarbig.
-   Der Theme-Umschalter und die aktive Sprache tragen wie alle Buttons dunkles Gold
+   Der Theme-Umschalter und die aktive Sprache tragen wie alle Buttons Hellgold
    mit weißer Beschriftung. Die inaktive Sprache bleibt ohne Fläche, damit die
    gewählte Sprache eindeutig erkennbar ist.
    Gleicher Präfix, eine Klasse mehr, damit diese Regeln gewinnen. */
@@ -592,6 +612,7 @@ body
   .global-nav-theme-toggle {
   background: var(--ds-button-grad) !important;
   color: var(--ds-on-button) !important;
+  text-shadow: var(--ds-button-text-outline) !important;
 }
 
 body
@@ -607,6 +628,7 @@ body
   .global-nav-theme-toggle
   * {
   color: var(--ds-on-button) !important;
+  text-shadow: var(--ds-button-text-outline) !important;
 }
 
 body

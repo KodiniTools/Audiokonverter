@@ -142,7 +142,7 @@ body > .global-nav .global-nav-links.is-open {
 }
 
 /* === Lokaler Dunkelmodus-Schalter (nur ohne SSI-Navigation sichtbar) ===
-   Wie alle Buttons dunkelgold mit weißer Beschriftung; eingeschaltet dunkler. */
+   Wie alle Buttons hellgold mit weißer, dunkel umrandeter Beschriftung; eingeschaltet kräftiger. */
 .anchor-nav__theme-btn {
   display: inline-flex;
   align-items: center;
@@ -153,6 +153,7 @@ body > .global-nav .global-nav-links.is-open {
   border-radius: var(--ds-radius-md);
   background: var(--ds-button-grad);
   color: var(--ds-on-button);
+  text-shadow: var(--ds-button-text-outline);
   font-size: var(--ds-text-md);
   white-space: nowrap;
   cursor: pointer;
@@ -164,6 +165,7 @@ body > .global-nav .global-nav-links.is-open {
   background: var(--ds-button-grad-hover);
   border-color: var(--ds-button-bg-hover);
   color: var(--ds-on-button);
+  text-shadow: var(--ds-button-text-outline);
 }
 
 .anchor-nav__theme-icon {

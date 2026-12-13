@@ -320,6 +320,7 @@ function removeFile(fileId: string): void {
   border: var(--ds-border-width) solid var(--ds-button-bg);
   border-radius: var(--ds-radius-full);
   color: var(--ds-on-button);
+  text-shadow: var(--ds-button-text-outline);
   transition:
     background-color var(--ds-duration) var(--ds-ease),
     border-color var(--ds-duration) var(--ds-ease),
@@ -336,6 +337,7 @@ function removeFile(fileId: string): void {
   background: var(--ds-button-grad-hover);
   border-color: var(--ds-on-button);
   color: var(--ds-on-button);
+  text-shadow: var(--ds-button-text-outline);
 }
 
 .file-details {

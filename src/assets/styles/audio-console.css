@@ -189,8 +189,16 @@
   color: var(--ds-eq-console-muted);
 }
 
-/* === Tasten auf der Konsole (Dateien wählen, Format, Listenaktionen) === */
-.audio-tool-shell .eq-console :is(.upload-actions, .global-actions) .btn,
+/* === Tasten auf der Konsole (Dateien wählen, Listenaktionen) ===
+   Form wie Gerätetasten, Fläche und Beschriftung wie alle Buttons (Hellgold, main.css). */
+.audio-tool-shell .eq-console :is(.upload-actions, .global-actions) .btn {
+  min-height: var(--ds-control-lg);
+  padding: var(--ds-space-2) var(--ds-space-4);
+  border-radius: var(--ds-radius-md);
+  box-shadow: var(--ds-eq-shadow-btn);
+}
+
+/* === Formatwahl auf der Konsole === */
 .audio-tool-shell .eq-console .setting-select {
   min-height: var(--ds-control-lg);
   padding: var(--ds-space-2) var(--ds-space-4);
@@ -201,18 +209,10 @@
   color: var(--ds-eq-console-text);
 }
 
-.audio-tool-shell .eq-console :is(.upload-actions, .global-actions) .btn:hover:not(:disabled),
 .audio-tool-shell .eq-console .setting-select:hover:not(:disabled) {
   border-color: var(--ds-eq-hover-border);
   background: var(--ds-eq-console-btn-hover);
   color: var(--ds-eq-console-text);
-}
-
-.audio-tool-shell .eq-console .global-actions .btn-danger,
-.audio-tool-shell .eq-console .global-actions .btn-danger:hover:not(:disabled),
-.audio-tool-shell .eq-console .btn-cancel,
-.audio-tool-shell .eq-console .btn-cancel:hover:not(:disabled) {
-  color: var(--ds-eq-danger-text);
 }
 
 /* === Einstellungen === */
@@ -434,15 +434,20 @@
   margin: 0;
 }
 
-.audio-tool-shell .eq-console .btn-convert,
-.audio-tool-shell .eq-console .btn-convert:hover:not(:disabled) {
+.audio-tool-shell .eq-console .btn-convert {
   min-height: calc(var(--ds-row-height) + var(--ds-space-1) + var(--ds-space-1) / 2);
-  border: var(--ds-border-width) solid var(--ds-eq-knob-border);
+  border: var(--ds-border-width) solid var(--ds-button-bg);
   border-radius: var(--ds-eq-radius-plate);
-  background: var(--ds-eq-knob-gold);
+  background: var(--ds-button-grad);
   box-shadow: var(--ds-eq-shadow-knob);
   font-size: var(--ds-text-lg);
-  color: var(--ds-eq-on-knob);
+  color: var(--ds-on-button);
+  text-shadow: var(--ds-button-text-outline);
+}
+
+.audio-tool-shell .eq-console .btn-convert:hover:not(:disabled) {
+  border-color: var(--ds-button-bg-hover);
+  background: var(--ds-button-grad-hover);
 }
 
 .audio-tool-shell .eq-console .btn-convert:disabled {
@@ -451,15 +456,8 @@
 
 .audio-tool-shell .eq-console .btn-cancel {
   min-height: var(--ds-control-lg);
-  border: var(--ds-border-width) solid var(--ds-eq-console-btn-border);
   border-radius: var(--ds-radius-md);
-  background: var(--ds-eq-console-btn);
   box-shadow: var(--ds-eq-shadow-btn);
-}
-
-.audio-tool-shell .eq-console .btn-cancel:hover:not(:disabled) {
-  border-color: var(--ds-eq-hover-border);
-  background: var(--ds-eq-console-btn-hover);
 }
 
 .audio-tool-shell .eq-console .global-actions {

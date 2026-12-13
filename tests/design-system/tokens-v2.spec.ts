@@ -120,8 +120,8 @@ describe('Kontrast (WCAG AA, mindestens 4.5:1)', () => {
     const colors = themeColorsV2(theme)
     expect(contrastRatio(colors.onAccent, colors.accent)).toBeGreaterThanOrEqual(AA)
     expect(contrastRatio(colors.onAccent, colors.accentHover)).toBeGreaterThanOrEqual(AA)
-    expect(contrastRatio(colors.onButton, colors.buttonBg)).toBeGreaterThanOrEqual(AA)
-    expect(contrastRatio(colors.onButton, colors.buttonBgHover)).toBeGreaterThanOrEqual(AA)
+    // Weiße Button-Schrift auf Hellgold: den Kontrast trägt der dunkle Umriss
+    expect(contrastRatio(colors.onButton, colors.onButtonOutline)).toBeGreaterThanOrEqual(AA)
     expect(contrastRatio(colors.headingAccent, colors.surface0)).toBeGreaterThanOrEqual(AA)
   })
 
@@ -155,19 +155,43 @@ describe('tokens-v2.ts', () => {
   })
 })
 
-describe('Verlauf der Buttons', () => {
+describe('Verlauf der Buttons (Hellgold, weiße Schrift mit dunklem Umriss)', () => {
   it.each([
     ['dark', rootBlock],
     ['light (.light-theme)', lightBlock],
     ["light ([data-theme='light'])", dataThemeLightBlock],
-  ] as const)('%s: jede Stufe hält mit weißer Schrift AA', (_name, block) => {
+  ] as const)('%s: jede Stufe ist hell und hält mit dem Umriss AA', (_name, block) => {
+    const outline = block['--ds-on-button-outline'] ?? rootBlock['--ds-on-button-outline'] ?? ''
+    expect(outline).toMatch(/^#[0-9a-f]{6}$/i)
     for (const name of ['--ds-button-grad', '--ds-button-grad-hover']) {
       const stops = block[name]?.match(/#[0-9a-f]{6}/gi) ?? []
       expect(stops).toHaveLength(3)
       for (const stop of stops) {
-        expect(contrastRatio('#ffffff', stop)).toBeGreaterThanOrEqual(AA)
+        // hell: deutlich heller als die Seite im Dunkelmodus, kein Dunkelgold mehr
+        expect(contrastRatio('#ffffff', stop)).toBeLessThan(2.5)
+        expect(contrastRatio(outline, stop)).toBeGreaterThanOrEqual(AA)
       }
     }
+  })
+
+  it.each([
+    ['dark', rootBlock],
+    ['light (.light-theme)', lightBlock],
+    ["light ([data-theme='light'])", dataThemeLightBlock],
+  ] as const)('%s: Umriss-Tokens nutzen die Umrissfarbe', (_name, block) => {
+    expect(block['--ds-button-text-outline']).toContain('var(--ds-on-button-outline)')
+    expect(block['--ds-button-icon-outline']).toContain('var(--ds-on-button-outline)')
+  })
+
+  it.each(THEMES)('%s: Button-Kante hebt sich von Fläche 0–2 ab (mindestens 3:1)', (theme) => {
+    const colors = themeColorsV2(theme)
+    const failures = SURFACE_TOKENS.flatMap((surface) =>
+      (['buttonBg', 'buttonBgHover'] as const).flatMap((edge) => {
+        const ratio = contrastRatio(colors[edge], colors[surface])
+        return ratio >= 3 ? [] : [`${edge} auf ${surface}: ${ratio.toFixed(2)}`]
+      })
+    )
+    expect(failures).toEqual([])
   })
 })
 
