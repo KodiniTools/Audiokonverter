@@ -97,6 +97,7 @@
   border-radius: var(--ds-radius-md);
   background: var(--ds-button-grad);
   color: var(--ds-on-button);
+  text-shadow: var(--ds-button-text-outline);
   font-size: var(--ds-text-lg);
   text-decoration: none;
   transition: background-color var(--ds-duration) var(--ds-ease);
@@ -105,6 +106,7 @@
 .audio-landing__cta:hover {
   background: var(--ds-button-grad-hover);
   color: var(--ds-on-button);
+  text-shadow: var(--ds-button-text-outline);
 }
 
 .audio-landing__cta:focus-visible,
@@ -144,17 +146,18 @@
   gap: var(--ds-space-3);
 }
 
-/* Zweite Aktion: Umriss statt Goldfläche */
+/* Zweite Aktion: wie alle Buttons hellgold mit dunkel umrandeter Beschriftung */
 .audio-landing .hero-secondary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   height: var(--ds-control-lg);
   padding: 0 var(--ds-space-5);
-  border: var(--ds-border-width) solid var(--ds-border-strong);
+  border: var(--ds-border-width) solid var(--ds-button-bg);
   border-radius: var(--ds-radius-md);
-  background: var(--ds-surface-1);
-  color: var(--ds-text);
+  background: var(--ds-button-grad);
+  color: var(--ds-on-button);
+  text-shadow: var(--ds-button-text-outline);
   font-size: var(--ds-text-lg);
   text-decoration: none;
   transition:
@@ -163,9 +166,10 @@
 }
 
 .audio-landing .hero-secondary:hover {
-  border-color: var(--ds-link);
-  background: var(--ds-surface-2);
-  color: var(--ds-text);
+  border-color: var(--ds-button-bg-hover);
+  background: var(--ds-button-grad-hover);
+  color: var(--ds-on-button);
+  text-shadow: var(--ds-button-text-outline);
 }
 
 .audio-landing .trust-badges {

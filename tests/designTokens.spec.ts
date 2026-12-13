@@ -125,9 +125,11 @@ describe('Stylesheets auf Tokens v2', () => {
         file !== 'assets/styles/audio-console.css'
     )
     const hits = outsideLanding.flatMap(({ file, css }) =>
-      [...css.matchAll(/gradient\(|backdrop-filter|filter:\s*blur|color-mix\(|text-shadow/g)].map(
-        (m) => `${file}: ${m[0]}`
-      )
+      [
+        ...css.matchAll(
+          /gradient\(|backdrop-filter|filter:\s*blur|color-mix\(|text-shadow(?!:\s*var\(--ds-button-text-outline\))/g
+        ),
+      ].map((m) => `${file}: ${m[0]}`)
     )
     expect(hits).toEqual([])
   })
@@ -144,7 +146,9 @@ describe('Stylesheets auf Tokens v2', () => {
       'radial-gradient(ellipse at 12% 0%, var(--ds-glow-blue), transparent 62%)',
       'radial-gradient(ellipse at 85% 0%, var(--ds-glow-cyan), transparent 68%)',
     ])
-    expect(audioLayoutCss).not.toMatch(/backdrop-filter|filter:\s*blur|color-mix\(|text-shadow/)
+    expect(audioLayoutCss).not.toMatch(
+      /backdrop-filter|filter:\s*blur|color-mix\(|text-shadow(?!:\s*var\(--ds-button-text-outline\))/
+    )
   })
 
   it('erlaubt in audio-header.css nur den Lichtschein über dem Werkzeug-Kopfbereich', () => {
@@ -154,7 +158,9 @@ describe('Stylesheets auf Tokens v2', () => {
     expect(gradients).toEqual([
       'radial-gradient(ellipse at 50% 0%, var(--ds-glow-cyan), transparent 72%);',
     ])
-    expect(audioHeaderCss).not.toMatch(/backdrop-filter|filter:\s*blur|color-mix\(|text-shadow/)
+    expect(audioHeaderCss).not.toMatch(
+      /backdrop-filter|filter:\s*blur|color-mix\(|text-shadow(?!:\s*var\(--ds-button-text-outline\))/
+    )
   })
 
   it('erlaubt in audio-controls.css nur den Lichtschein der Dropzone und den Panel-Verlauf', () => {
@@ -168,7 +174,9 @@ describe('Stylesheets auf Tokens v2', () => {
       'linear-gradient(145deg, var(--ds-surface-1), var(--ds-surface-0))',
       'radial-gradient(ellipse at 50% 0%, var(--ds-glow-cyan), transparent 75%)',
     ])
-    expect(audioControlsCss).not.toMatch(/backdrop-filter|filter:\s*blur|color-mix\(|text-shadow/)
+    expect(audioControlsCss).not.toMatch(
+      /backdrop-filter|filter:\s*blur|color-mix\(|text-shadow(?!:\s*var\(--ds-button-text-outline\))/
+    )
   })
 
   it('markiert die Dropzone beim Ziehen sichtbar (Akzentfläche, durchgezogener Rahmen)', () => {
@@ -187,7 +195,9 @@ describe('Stylesheets auf Tokens v2', () => {
       'linear-gradient(145deg, var(--ds-surface-1), var(--ds-surface-0))',
     ])
     expect(gradients.length).toBe(3)
-    expect(audioWorkspaceCss).not.toMatch(/backdrop-filter|filter:\s*blur|color-mix\(|text-shadow/)
+    expect(audioWorkspaceCss).not.toMatch(
+      /backdrop-filter|filter:\s*blur|color-mix\(|text-shadow(?!:\s*var\(--ds-button-text-outline\))/
+    )
   })
 
   it('erlaubt in audio-console.css nur den Füllstand des Qualitätsreglers als Verlauf', () => {
@@ -198,7 +208,9 @@ describe('Stylesheets auf Tokens v2', () => {
     expect(gradients).toEqual([
       'linear-gradient(to right, var(--ds-eq-rail-blue) 0 var(--fill, 50%), var(--ds-eq-rail-dark) var(--fill, 50%))',
     ])
-    expect(flatConsole).not.toMatch(/backdrop-filter|filter:\s*blur|color-mix\(|text-shadow/)
+    expect(flatConsole).not.toMatch(
+      /backdrop-filter|filter:\s*blur|color-mix\(|text-shadow(?!:\s*var\(--ds-button-text-outline\))/
+    )
   })
 
   it('zeigt den Lautstärkeregler des Players auch auf kleinen Bildschirmen', () => {
@@ -310,16 +322,41 @@ describe('UI-Schrift: ausschließlich Supreme Regular', () => {
   })
 })
 
-describe('Buttons: dunkles Gold mit weißer Beschriftung', () => {
+describe('Buttons: Hellgold mit weißer, dunkel umrandeter Beschriftung', () => {
   const flatCss = mainCssNoComments.replace(/\s+/g, ' ')
 
   it('gibt allen .btn-Varianten und .btn-icon die Button-Fläche', () => {
     expect(flatCss).toMatch(
-      /\.btn, \.btn-primary, \.btn-secondary, \.btn-ghost, \.btn-danger \{ background: var\(--ds-button-grad\); border-color: var\(--ds-button-bg\); color: var\(--ds-on-button\);/
+      /\.btn, \.btn-primary, \.btn-secondary, \.btn-ghost, \.btn-danger \{ background: var\(--ds-button-grad\); border-color: var\(--ds-button-bg\); color: var\(--ds-on-button\); text-shadow: var\(--ds-button-text-outline\);/
     )
     expect(flatCss).toMatch(
       /\.btn-icon \{[^}]*background: var\(--ds-button-grad\);[^}]*color: var\(--ds-on-button\);/
     )
+  })
+
+  it('umrandet jede weiße Button-Beschriftung dunkel (text-shadow-Token)', () => {
+    const missing = sheets.flatMap(({ file, css }) =>
+      [...css.matchAll(/([^{}]*)\{([^}]*)\}/g)]
+        .filter((m) => /color:\s*var\(--ds-on-button\)/.test(m[2] ?? ''))
+        .filter((m) => !/text-shadow:\s*var\(--ds-button-text-outline\)/.test(m[2] ?? ''))
+        .map((m) => `${file}: ${(m[1] ?? '').trim()}`)
+    )
+    expect(missing).toEqual([])
+  })
+
+  it('umrandet SVG-Icons auf Buttons mit dem Filter-Token', () => {
+    expect(flatCss).toMatch(
+      /:is\( \.btn, \.btn-icon, \.sp-play-btn, \.btn-play-indicator, [^)]*\) svg \{ filter: var\(--ds-button-icon-outline\);/
+    )
+  })
+
+  it('färbt die Tasten der Konsole wie alle Buttons', () => {
+    const flatConsole = audioConsoleCss.replace(/\s+/g, ' ')
+    expect(flatConsole).toMatch(
+      /\.eq-console \.btn-convert \{[^}]*background: var\(--ds-button-grad\);[^}]*color: var\(--ds-on-button\); text-shadow: var\(--ds-button-text-outline\);/
+    )
+    // Listen- und Upload-Tasten sowie Abbrechen behalten keine eigene Gerätefläche
+    expect(flatConsole).not.toMatch(/\.btn[^{]*\{[^}]*background: var\(--ds-eq-console-btn/)
   })
 
   it('nutzt für Button-Flächen weder Akzent noch Eingabeflächen', () => {

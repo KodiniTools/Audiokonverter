@@ -110,16 +110,16 @@
       },
       "buttonBg": {
         "$type": "color",
-        "$value": "#8f6320",
-        "$description": "Fläche aller Buttons (dunkles Gold, Audiokonverter)",
+        "$value": "#d9b062",
+        "$description": "Kante der Buttons (hellgoldene Fläche; im Hellmodus dunkler für 3:1 zur Seite)",
         "$extensions": {
           "css": "--ds-button-bg"
         }
       },
       "buttonBgHover": {
         "$type": "color",
-        "$value": "#7d561c",
-        "$description": "Hover und aktiver Zustand der Button-Fläche",
+        "$value": "#cc9f4c",
+        "$description": "Kante bei Hover und aktivem Zustand",
         "$extensions": {
           "css": "--ds-button-bg-hover"
         }
@@ -127,9 +127,17 @@
       "onButton": {
         "$type": "color",
         "$value": "#ffffff",
-        "$description": "Beschriftung und Icons auf Buttons",
+        "$description": "Beschriftung und Icons auf Buttons (weiß, mit dunklem Umriss)",
         "$extensions": {
           "css": "--ds-on-button"
+        }
+      },
+      "onButtonOutline": {
+        "$type": "color",
+        "$value": "#2e1f06",
+        "$description": "Dunkler Umriss der weißen Button-Beschriftung (Weiß darauf ≥ 4,5:1, Umriss auf Hellgold ≥ 4,5:1)",
+        "$extensions": {
+          "css": "--ds-on-button-outline"
         }
       },
       "glowBlue": {
@@ -340,16 +348,16 @@
       },
       "buttonBg": {
         "$type": "color",
-        "$value": "#8f6320",
-        "$description": "Fläche aller Buttons (dunkles Gold, Audiokonverter)",
+        "$value": "#9e7026",
+        "$description": "Kante der Buttons (hellgoldene Fläche; im Hellmodus dunkler für 3:1 zur Seite)",
         "$extensions": {
           "css": "--ds-button-bg"
         }
       },
       "buttonBgHover": {
         "$type": "color",
-        "$value": "#7d561c",
-        "$description": "Hover und aktiver Zustand der Button-Fläche",
+        "$value": "#8a6020",
+        "$description": "Kante bei Hover und aktivem Zustand",
         "$extensions": {
           "css": "--ds-button-bg-hover"
         }
@@ -357,9 +365,17 @@
       "onButton": {
         "$type": "color",
         "$value": "#ffffff",
-        "$description": "Beschriftung und Icons auf Buttons",
+        "$description": "Beschriftung und Icons auf Buttons (weiß, mit dunklem Umriss)",
         "$extensions": {
           "css": "--ds-on-button"
+        }
+      },
+      "onButtonOutline": {
+        "$type": "color",
+        "$value": "#2e1f06",
+        "$description": "Dunkler Umriss der weißen Button-Beschriftung (Weiß darauf ≥ 4,5:1, Umriss auf Hellgold ≥ 4,5:1)",
+        "$extensions": {
+          "css": "--ds-on-button-outline"
         }
       },
       "glowBlue": {
@@ -485,18 +501,34 @@
       },
       "buttonGrad": {
         "$type": "gradient",
-        "$value": "linear-gradient(180deg, #9c6c26 0%, #7a5218 45%, #4a2f0a 100%)",
-        "$description": "Fläche der Primär-Buttons: dreistufiger dunkelgoldener Verlauf (oberste Stufe 4,58:1 mit Weiß)",
+        "$value": "linear-gradient(180deg, #f7e0a3 0%, #ebc97e 45%, #d9b062 100%)",
+        "$description": "Fläche aller Buttons: dreistufiger hellgoldener Verlauf (weiße Schrift mit dunklem Umriss)",
         "$extensions": {
           "css": "--ds-button-grad"
         }
       },
       "buttonGradHover": {
         "$type": "gradient",
-        "$value": "linear-gradient(180deg, #8c5f1f 0%, #6a4614 45%, #402908 100%)",
+        "$value": "linear-gradient(180deg, #f0d48c 0%, #e0b965 45%, #cc9f4c 100%)",
         "$description": "Primär-Button :hover",
         "$extensions": {
           "css": "--ds-button-grad-hover"
+        }
+      },
+      "buttonTextOutline": {
+        "$type": "shadow",
+        "$value": "1px 0 0 var(--ds-on-button-outline), -1px 0 0 var(--ds-on-button-outline), 0 1px 0 var(--ds-on-button-outline), 0 -1px 0 var(--ds-on-button-outline), 1px 1px 0 var(--ds-on-button-outline), -1px -1px 0 var(--ds-on-button-outline), 1px -1px 0 var(--ds-on-button-outline), -1px 1px 0 var(--ds-on-button-outline)",
+        "$description": "1-px-Umriss der Button-Beschriftung (text-shadow in acht Richtungen)",
+        "$extensions": {
+          "css": "--ds-button-text-outline"
+        }
+      },
+      "buttonIconOutline": {
+        "$type": "filter",
+        "$value": "drop-shadow(1px 0 0 var(--ds-on-button-outline)) drop-shadow(-1px 0 0 var(--ds-on-button-outline)) drop-shadow(0 1px 0 var(--ds-on-button-outline)) drop-shadow(0 -1px 0 var(--ds-on-button-outline))",
+        "$description": "1-px-Umriss für SVG-Icons auf Buttons (filter)",
+        "$extensions": {
+          "css": "--ds-button-icon-outline"
         }
       },
       "shadowConsole": {
@@ -591,18 +623,34 @@
       },
       "buttonGrad": {
         "$type": "gradient",
-        "$value": "linear-gradient(180deg, #9c6c26 0%, #7a5218 45%, #4a2f0a 100%)",
-        "$description": "Fläche der Primär-Buttons: dreistufiger dunkelgoldener Verlauf (oberste Stufe 4,58:1 mit Weiß)",
+        "$value": "linear-gradient(180deg, #f7e0a3 0%, #ebc97e 45%, #d9b062 100%)",
+        "$description": "Fläche aller Buttons: dreistufiger hellgoldener Verlauf (weiße Schrift mit dunklem Umriss)",
         "$extensions": {
           "css": "--ds-button-grad"
         }
       },
       "buttonGradHover": {
         "$type": "gradient",
-        "$value": "linear-gradient(180deg, #8c5f1f 0%, #6a4614 45%, #402908 100%)",
+        "$value": "linear-gradient(180deg, #f0d48c 0%, #e0b965 45%, #cc9f4c 100%)",
         "$description": "Primär-Button :hover",
         "$extensions": {
           "css": "--ds-button-grad-hover"
+        }
+      },
+      "buttonTextOutline": {
+        "$type": "shadow",
+        "$value": "1px 0 0 var(--ds-on-button-outline), -1px 0 0 var(--ds-on-button-outline), 0 1px 0 var(--ds-on-button-outline), 0 -1px 0 var(--ds-on-button-outline), 1px 1px 0 var(--ds-on-button-outline), -1px -1px 0 var(--ds-on-button-outline), 1px -1px 0 var(--ds-on-button-outline), -1px 1px 0 var(--ds-on-button-outline)",
+        "$description": "1-px-Umriss der Button-Beschriftung (text-shadow in acht Richtungen)",
+        "$extensions": {
+          "css": "--ds-button-text-outline"
+        }
+      },
+      "buttonIconOutline": {
+        "$type": "filter",
+        "$value": "drop-shadow(1px 0 0 var(--ds-on-button-outline)) drop-shadow(-1px 0 0 var(--ds-on-button-outline)) drop-shadow(0 1px 0 var(--ds-on-button-outline)) drop-shadow(0 -1px 0 var(--ds-on-button-outline))",
+        "$description": "1-px-Umriss für SVG-Icons auf Buttons (filter)",
+        "$extensions": {
+          "css": "--ds-button-icon-outline"
         }
       },
       "shadowConsole": {

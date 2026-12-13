@@ -4,7 +4,7 @@
    Uploadbereich mit sichtbarer Drag-and-drop-Markierung, größere
    Formatauswahl, besser greifbarer Qualitätsregler, umbrechende
    Aktionsbuttons und Bestätigungsmeldungen. Nur --ds-*-Tokens; die
-   dunkelgoldene Button-Fläche kommt bereits aus main.css (--ds-button-bg).
+   hellgoldene Button-Fläche kommt bereits aus main.css (--ds-button-grad).
    ========================================================================== */
 
 /* === Buttons: Mindesthöhe 44 px, Beschriftung darf umbrechen === */
