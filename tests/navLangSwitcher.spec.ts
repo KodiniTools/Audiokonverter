@@ -31,8 +31,9 @@ function styleOf(file: string): string {
   const text = readFileSync(file, 'utf-8')
   const ext = extname(file)
   if (STYLE_EXT.has(ext)) return text
-  if (MARKUP_EXT.has(ext))
+  if (MARKUP_EXT.has(ext)) {
     return [...text.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('\n')
+  }
   return ''
 }
 
