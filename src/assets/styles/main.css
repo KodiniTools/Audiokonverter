@@ -596,15 +596,9 @@ body
 }
 
 /* Die Angleichung oben macht alle Hintergründe transparent und alle Texte einfarbig.
-   Der Theme-Umschalter und die aktive Sprache tragen wie alle Buttons Hellgold
-   mit weißer Beschriftung. Die inaktive Sprache bleibt ohne Fläche, damit die
-   gewählte Sprache eindeutig erkennbar ist.
+   Der Theme-Umschalter trägt wie alle Buttons Hellgold mit weißer Beschriftung.
+   Der Sprachumschalter (.global-nav-lang-*) wird nur zentral im Home-Partial gestylt.
    Gleicher Präfix, eine Klasse mehr, damit diese Regeln gewinnen. */
-body
-  > :not(#app):not(script):not(.app-surface):not(.cookie-banner):not(.cookie-consent):not(
-    [class*='cookie']
-  ):not([id*='cookie'])
-  [data-lang].global-nav-lang-btn.active,
 body
   > :not(#app):not(script):not(.app-surface):not(.cookie-banner):not(.cookie-consent):not(
     [class*='cookie']
@@ -619,31 +613,12 @@ body
   > :not(#app):not(script):not(.app-surface):not(.cookie-banner):not(.cookie-consent):not(
     [class*='cookie']
   ):not([id*='cookie'])
-  [data-lang].global-nav-lang-btn.active
-  *,
-body
-  > :not(#app):not(script):not(.app-surface):not(.cookie-banner):not(.cookie-consent):not(
-    [class*='cookie']
-  ):not([id*='cookie'])
   .global-nav-theme-toggle
   * {
   color: var(--ds-on-button) !important;
   text-shadow: var(--ds-button-text-outline) !important;
 }
 
-body
-  > :not(#app):not(script):not(.app-surface):not(.cookie-banner):not(.cookie-consent):not(
-    [class*='cookie']
-  ):not([id*='cookie'])
-  [data-lang].global-nav-lang-btn:not(.active):hover {
-  text-decoration: underline;
-}
-
-body
-  > :not(#app):not(script):not(.app-surface):not(.cookie-banner):not(.cookie-consent):not(
-    [class*='cookie']
-  ):not([id*='cookie'])
-  [data-lang].global-nav-lang-btn.active:hover,
 body
   > :not(#app):not(script):not(.app-surface):not(.cookie-banner):not(.cookie-consent):not(
     [class*='cookie']
