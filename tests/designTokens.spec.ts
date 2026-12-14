@@ -322,7 +322,7 @@ describe('UI-Schrift: ausschließlich Supreme Regular', () => {
   })
 })
 
-describe('Buttons: Hellgold mit weißer, dunkel umrandeter Beschriftung', () => {
+describe('Buttons: Hellgold; hell weiße Schrift mit Umriss, dunkel dunkle Schrift', () => {
   const flatCss = mainCssNoComments.replace(/\s+/g, ' ')
 
   it('gibt allen .btn-Varianten und .btn-icon die Button-Fläche', () => {

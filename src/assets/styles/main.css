@@ -10,8 +10,9 @@
      surface-2, Hover surface-3. Ein Rahmen (1 px), drei Radien (6/10/16)
      plus voll gerundet.
    - Alle Buttons (auch die Sprach-Umschalter der SSI-Navigation) tragen
-     Hellgold (--ds-button-grad) mit weißer Beschriftung (--ds-on-button) und
+     Hellgold (--ds-button-grad). Hellmodus: weiße Beschriftung (--ds-on-button) mit
      dunklem 1-px-Umriss (--ds-button-text-outline), der den Kontrast trägt.
+     Dunkelmodus: dunkle Beschriftung ohne Umriss (KodiniTools-Design).
    - Schatten nur für Overlays (Player-Leiste, Toast) und als Fokus-Ring.
    - Hover ändert Farbe, nie Größe; 150 ms (--ds-duration, --ds-ease).
    - Typografie in sieben Stufen 12/13/14/16/20/24/32 px, nur Supreme Regular (400).
