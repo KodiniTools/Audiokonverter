@@ -402,17 +402,14 @@ describe('Partial-Angleichung aus dem Collage Maker', () => {
     )
   })
 
-  it('färbt Theme-Umschalter und aktive Sprache wie alle Buttons', () => {
+  it('färbt den Theme-Umschalter wie alle Buttons', () => {
     expect(flat).toMatch(
-      /\[data-lang\]\.global-nav-lang-btn\.active, [^{]*\.global-nav-theme-toggle \{\s*background: var\(--ds-button-grad\) !important;\s*color: var\(--ds-on-button\) !important;/
+      /\.global-nav-theme-toggle \{\s*background: var\(--ds-button-grad\) !important;\s*color: var\(--ds-on-button\) !important;/
     )
   })
 
-  it('lässt die inaktive Sprache ohne Goldfläche', () => {
-    expect(flat).not.toMatch(/\[data-lang\]\.global-nav-lang-btn(?:,| \{)/)
-    expect(flat).toMatch(
-      /\.global-nav-lang-btn:not\(\.active\):hover \{\s*text-decoration: underline;/
-    )
+  it('überlässt den Sprachumschalter dem zentralen Home-Partial', () => {
+    expect(flat).not.toContain('.global-nav-lang-')
   })
 
   it('legt die globale Navigation über die Audio-Konverter-Navigation', () => {
