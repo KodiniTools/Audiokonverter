@@ -155,34 +155,34 @@ const en = {
     title: 'Our Audio Tools',
     visitTool: 'Open Tool',
     visualizer: {
-      title: 'Audio Visualizer',
+      title: 'Visualizer',
       description:
-        'Turn your music into a visual experience! This modern tool offers professional real-time visualization of your audio data right in the browser.',
+        'Turn your finished audio files into a music video with reactive audio visualization, text and images right in the browser.',
     },
     normalizer: {
       title: 'Audio Normalizer',
       description:
-        'With the Audio Normalizer, bring your entire music library to a consistent volume level without compromising sound quality.',
+        'Bring your audio files to a consistent loudness (LUFS), one by one or as a batch.',
     },
     equalizer: {
-      title: 'Equalizer 19',
+      title: '19-Band Equalizer',
       description:
-        'Equalizer 19 is a powerful 19-band equalizer based on the Web Audio API that enables surgically precise frequency control.',
+        'Shape the sound of your audio files before or after converting with 19 frequency bands and a compressor right in the browser.',
     },
     musicPlayer: {
       title: 'Ultimate Music Player',
       description:
-        'Play MP3, WAV, FLAC and more right in your browser – with visualization, playlist management and an equalizer. Your files stay on your device.',
+        'Play MP3, WAV, FLAC and more right in your browser, with visualization, playlist management and an equalizer. Your files stay on your device.',
     },
     playlistGenerator: {
-      title: 'Playlist Generator',
+      title: 'Audio Playlist Generator',
       description:
-        'Create M3U, XSPF or JSON playlists from your MP3, WAV or FLAC files – sort and name the tracks, then download.',
+        'Create M3U, XSPF or JSON playlists from your MP3, WAV or FLAC files: sort and name the tracks, then download.',
     },
     playlistConverter: {
-      title: 'Playlist Converter',
+      title: 'Audio Playlist Converter',
       description:
-        'Merge multiple MP3 or WAV files into a single audio file – as WebM, MP3 or OGG with selectable quality.',
+        'Merge multiple MP3 or WAV files into a single audio file, as WebM, MP3 or OGG with selectable quality.',
     },
   },
   import: {
@@ -229,7 +229,7 @@ const en = {
       },
       privacy: {
         q: 'Are my files safe?',
-        a: 'Files up to 20 MB are converted directly in your browser and do not leave your device. Larger files, and small ones only if the browser cannot convert them, are sent to the KodiniTools server; the file list then shows “Server”. There the original is deleted right after the conversion, the result after 6 hours at the latest.',
+        a: 'Files up to 20 MB are converted directly in your browser and do not leave your device, whatever the format (WMA included). Larger files are sent encrypted to our server; your file list then shows “Server”. Smaller files only go to the server if the conversion in the browser fails, for example because the converter cannot be loaded there. Processing takes place on our server in Germany (GDPR-compliant). There your original is deleted right after the conversion, the finished result after 6 hours at the latest.',
       },
       batch: {
         q: 'Can I convert multiple files at once?',

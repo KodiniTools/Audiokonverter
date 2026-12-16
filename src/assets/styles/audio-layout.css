@@ -283,24 +283,6 @@
   color: var(--ds-text);
 }
 
-.audio-landing :is(.feature-card-icon-box, .step-icon, .tool-icon) {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--ds-control-lg);
-  height: var(--ds-control-lg);
-  margin-bottom: var(--ds-space-3);
-  border-radius: var(--ds-radius-md);
-  background: var(--ds-surface-2);
-}
-
-/* Symbole in Cyan wie im MP3 Konverter */
-.audio-landing :is(.feature-card-icon-box, .step-icon, .tool-icon) svg {
-  width: var(--ds-icon-md);
-  height: var(--ds-icon-md);
-  color: var(--ds-heading-accent);
-}
-
 /* === Schritte: Nummer oben rechts === */
 .audio-landing .step-card {
   position: relative;
@@ -335,16 +317,11 @@
   color: var(--ds-text-2);
 }
 
-/* === Tool-Karten liegend: Symbol, Text, Pfeil === */
+/* === Tool-Karten liegend: Text, Pfeil === */
 .audio-landing .tool-card {
   display: flex;
   align-items: center;
   gap: var(--ds-space-4);
-}
-
-.audio-landing .tool-icon {
-  flex-shrink: 0;
-  margin-bottom: 0;
 }
 
 .audio-landing .tool-body {
