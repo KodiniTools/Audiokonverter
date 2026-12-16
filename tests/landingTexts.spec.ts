@@ -68,6 +68,15 @@ describe('Landingpage-Texte', () => {
     expect(inlineDe).toContain(answer)
   })
 
+  it('zeigt in den Karten keine Symbole', () => {
+    expect(landing).not.toMatch(/feature-card-icon|step-icon|tool-icon/)
+    const cards = landing.match(
+      /<(?:div|li|a)[^>]*class="(?:feature-card|step-card|tool-card)[\s\S]*?<h3/g
+    )
+    expect(cards).toHaveLength(15)
+    for (const card of cards ?? []) expect(card).not.toContain('<svg')
+  })
+
   it('kommt ohne Emojis und ohne Font Awesome aus', () => {
     expect(html).not.toMatch(/\p{Extended_Pictographic}/u)
     expect(html).not.toMatch(/font-?awesome|class="fa[srb]? |\bfa-[a-z]/i)
