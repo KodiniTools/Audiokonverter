@@ -93,7 +93,7 @@ const de = {
     retry: 'Wiederholen',
     confirm: 'Bestätigen',
     cancel: 'Abbrechen',
-    confirmDeleteAll: 'Möchten Sie wirklich alle Dateien löschen?',
+    confirmDeleteAll: 'Möchtest du wirklich alle Dateien löschen?',
     play: 'Abspielen',
     pause: 'Pause',
     volume: 'Lautstärke',
@@ -143,9 +143,9 @@ const de = {
   /** Verständliche Meldungen zu fehlgeschlagenen Konvertierungen (siehe utils/conversionErrors.ts). */
   conversionErrors: {
     serverBusy:
-      'Der Server ist gerade ausgelastet. Bitte klicken Sie in einer Minute auf „Wiederholen“.',
+      'Der Server ist gerade ausgelastet. Bitte klicke in einer Minute auf „Wiederholen“.',
     timeout: 'Die Umwandlung hat zu lange gedauert.',
-    network: 'Netzwerkfehler. Bitte prüfen Sie die Verbindung und klicken Sie auf „Wiederholen“.',
+    network: 'Netzwerkfehler. Bitte prüfe die Verbindung und klicke auf „Wiederholen“.',
     tooLarge: 'Zu groß (max. 300MB)',
     expired:
       'Die Datei liegt nicht mehr auf dem Server (Ergebnisse werden nach 6 Stunden gelöscht). Bitte erneut konvertieren.',
@@ -156,34 +156,34 @@ const de = {
     title: 'Unsere Audio-Tools',
     visitTool: 'Zum Tool',
     visualizer: {
-      title: 'Audio Visualizer',
+      title: 'Visualizer',
       description:
-        'Verwandeln Sie Ihre Musik in ein visuelles Erlebnis! Dieses moderne Tool bietet eine professionelle Echtzeit-Visualisierung Ihrer Audiodaten direkt im Browser.',
+        'Erstelle aus deinen fertigen Audiodateien ein Musikvideo mit reaktiver Audio-Visualisierung, Text und Bild direkt im Browser.',
     },
     normalizer: {
-      title: 'Audio Normalisierer',
+      title: 'Audio-Normalizer',
       description:
-        'Mit dem Audio Normalizer bringen Sie Ihre gesamte Musikbibliothek auf ein einheitliches Lautstärkeniveau, ohne die Klangqualität zu beeinträchtigen.',
+        'Bringe deine Audiodateien auf eine einheitliche Lautstärke (LUFS), einzeln oder im Stapel.',
     },
     equalizer: {
-      title: 'Equalizer 19',
+      title: '19-Band Equalizer',
       description:
-        'Der Equalizer 19 ist ein leistungsstarker 19-Band-Equalizer, der auf der Web Audio API basiert und eine chirurgisch genaue Frequenzkontrolle ermöglicht.',
+        'Passe den Klang deiner Audiodateien vor oder nach der Konvertierung über 19 Frequenzbänder und einen Kompressor direkt im Browser an.',
     },
     musicPlayer: {
       title: 'Ultimativer Musikplayer',
       description:
-        'Spielen Sie MP3, WAV, FLAC und mehr direkt im Browser ab – mit Visualisierung, Playlist-Verwaltung und Equalizer. Ihre Dateien bleiben auf Ihrem Gerät.',
+        'Spiele MP3, WAV, FLAC und mehr direkt im Browser ab, mit Visualisierung, Playlist-Verwaltung und Equalizer. Deine Dateien bleiben auf deinem Gerät.',
     },
     playlistGenerator: {
-      title: 'Playlist Generator',
+      title: 'Wiedergabelisten-Generator',
       description:
-        'Erstellen Sie aus Ihren MP3-, WAV- oder FLAC-Dateien Playlists im Format M3U, XSPF oder JSON – Titel sortieren, benennen und herunterladen.',
+        'Erstelle aus deinen MP3-, WAV- oder FLAC-Dateien Playlists im Format M3U, XSPF oder JSON: Titel sortieren, benennen und herunterladen.',
     },
     playlistConverter: {
-      title: 'Playlist Konverter',
+      title: 'Wiedergabelisten-Konverter',
       description:
-        'Fügen Sie mehrere MP3- oder WAV-Dateien zu einer einzigen Audiodatei zusammen – als WebM, MP3 oder OGG in wählbarer Qualität.',
+        'Füge mehrere MP3- oder WAV-Dateien zu einer einzigen Audiodatei zusammen, als WebM, MP3 oder OGG in wählbarer Qualität.',
     },
   },
   import: {
@@ -195,7 +195,7 @@ const de = {
     playlist: 'Playlist erstellen',
     playlistDesc: 'Playlist aus konvertierten Dateien generieren',
     visualizer: 'Im Visualizer ansehen',
-    visualizerDesc: 'Echtzeit-Visualisierung Ihrer Audiodaten',
+    visualizerDesc: 'Echtzeit-Visualisierung deiner Audiodaten',
     normalizer: 'Lautstärke normalisieren',
     normalizerDesc: 'Einheitliches Level für alle Dateien',
     equalizer: 'Im Equalizer anpassen',
@@ -227,15 +227,15 @@ const de = {
       },
       quality: {
         q: 'Was bedeutet die Qualitätseinstellung?',
-        a: 'Mit dem Regler wählen Sie eine von 10 Stufen, von „Niedrig“ bis „Maximum“ (Standard: Stufe 7). Unter dem Regler steht, was die Stufe beim gewählten Format bedeutet, etwa 256 kbps bei MP3 oder 24 Bit bei WAV. Höhere Stufe heißt besserer Klang und größere Datei; bei FLAC ändert sich nur die Kompression, der Klang bleibt verlustfrei.',
+        a: 'Mit dem Regler wählst du eine von 10 Stufen, von „Niedrig“ bis „Maximum“ (Standard: Stufe 7). Unter dem Regler steht, was die Stufe beim gewählten Format bedeutet, etwa 256 kbps bei MP3 oder 24 Bit bei WAV. Höhere Stufe heißt besserer Klang und größere Datei; bei FLAC ändert sich nur die Kompression, der Klang bleibt verlustfrei.',
       },
       privacy: {
         q: 'Sind meine Dateien sicher?',
-        a: 'Dateien bis 20 MB werden direkt in Ihrem Browser umgewandelt und verlassen Ihr Gerät nicht. Größere Dateien, und kleine nur dann, wenn die Umwandlung im Browser nicht möglich ist, werden auf den KodiniTools-Server übertragen; die Dateiliste zeigt dann „Server“. Dort wird die Originaldatei direkt nach der Umwandlung gelöscht, das Ergebnis spätestens nach 6 Stunden.',
+        a: 'Dateien bis 20 MB werden direkt in deinem Browser umgewandelt und verlassen dein Gerät nicht, unabhängig vom Format (auch WMA). Größere Dateien werden verschlüsselt auf unseren Server übertragen; in deiner Dateiliste steht dann „Server“. Kleinere Dateien gehen nur dann an den Server, wenn die Umwandlung im Browser scheitert, etwa weil der Konverter dort nicht geladen werden kann. Die Verarbeitung erfolgt auf unserem Server in Deutschland (DSGVO-konform). Dort wird deine Originaldatei direkt nach der Umwandlung gelöscht, das fertige Ergebnis spätestens nach 6 Stunden.',
       },
       batch: {
         q: 'Kann ich mehrere Dateien gleichzeitig konvertieren?',
-        a: 'Ja. Wählen Sie mehrere Dateien, einen ganzen Ordner oder ein ZIP-Archiv. „Konvertieren“ wandelt alle in das gewählte Format um; danach laden Sie sie einzeln, mit „Alle laden“ oder als „ZIP Download“ herunter.',
+        a: 'Ja. Wähle mehrere Dateien, einen ganzen Ordner oder ein ZIP-Archiv. „Konvertieren“ wandelt alle in das gewählte Format um; danach lädst du sie einzeln, mit „Alle laden“ oder als „ZIP Download“ herunter.',
       },
     },
   },
