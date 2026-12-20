@@ -205,10 +205,6 @@
   box-shadow: var(--ds-shadow-overlay);
 }
 
-.audio-landing__media {
-  position: relative;
-}
-
 .audio-landing__media video {
   display: block;
   width: 100%;
@@ -216,35 +212,6 @@
   /* Seitenverhältnis des Videos (1920 × 1080); das Standbild füllt dieselbe Fläche */
   aspect-ratio: 16 / 9;
   object-fit: cover;
-}
-
-/* Anhalten/Abspielen: kleine goldene Taste unten rechts im Video */
-.audio-landing .media-toggle {
-  position: absolute;
-  right: var(--ds-space-3);
-  bottom: var(--ds-space-3);
-  height: var(--ds-control-md);
-  padding: 0 var(--ds-space-4);
-  border: var(--ds-border-width) solid var(--ds-button-bg);
-  border-radius: var(--ds-radius-md);
-  background: var(--ds-button-grad);
-  color: var(--ds-on-button);
-  text-shadow: var(--ds-button-text-outline);
-  font: inherit;
-  font-size: var(--ds-text-sm);
-  cursor: pointer;
-}
-
-.audio-landing .media-toggle:hover {
-  border-color: var(--ds-button-bg-hover);
-  background: var(--ds-button-grad-hover);
-  color: var(--ds-on-button);
-  text-shadow: var(--ds-button-text-outline);
-}
-
-.audio-landing .media-toggle:focus-visible {
-  outline: none;
-  box-shadow: var(--ds-focus-ring);
 }
 
 /* === Abschnitte: Features und Tools als Band auf Fläche 1, die übrigen auf der Seite === */
