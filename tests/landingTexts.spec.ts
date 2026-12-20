@@ -83,16 +83,16 @@ describe('Landingpage-Texte', () => {
     expect(pkg).not.toMatch(/fortawesome/)
   })
 
-  it('hat ein stummes Hero-Video mit Standbild, Beschriftung und Pause-Taste in DE und EN', () => {
-    expect(landing).toMatch(/<video[^>]*\sautoplay\s+muted\s+loop\s+playsinline/)
+  it('spielt das Hero-Video einmal ab, ohne Schleife und ohne Taste, in DE und EN', () => {
+    expect(landing).toMatch(/<video[^>]*\sautoplay\s+muted\s+playsinline/)
+    expect(landing).not.toMatch(/<video[^>]*\sloop/)
+    const figure = landing.slice(landing.indexOf('<figure'), landing.indexOf('</figure>'))
+    expect(figure).not.toMatch(/<button|media-toggle/)
     expect(landing).toMatch(/data-i18n-label="landing\.hero\.videoLabel"/)
-    expect(landing).toMatch(/id="hero-video-toggle"[^>]*aria-controls="hero-video"/)
     expect(landing).not.toMatch(/<img[^>]*audio-konverter-hero/)
     expect(html).toContain('(prefers-reduced-motion: reduce)')
     const en = html.slice(html.indexOf('\n    en: {'))
-    for (const key of ['videoLabel', 'videoPause', 'videoPlay']) {
-      expect(inlineDe).toContain(`${key}:`)
-      expect(en).toContain(`${key}:`)
-    }
+    expect(inlineDe).toContain('videoLabel:')
+    expect(en).toContain('videoLabel:')
   })
 })

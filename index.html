@@ -165,7 +165,6 @@
         height="1080"
         autoplay
         muted
-        loop
         playsinline
         preload="metadata"
         aria-label="Animation: Audiobalken laufen durch einen leuchtenden Ring. Dazu der Schriftzug „Audio Konverter“ mit den Formaten MP3, WAV, FLAC, OGG, AAC, M4A und OPUS."
@@ -173,7 +172,6 @@
       >
         <source src="/audio-konverter-landingpage.webm" type="video/webm">
       </video>
-      <button class="media-toggle" id="hero-video-toggle" type="button" aria-controls="hero-video" aria-pressed="false" data-i18n="landing.hero.videoPause">Animation anhalten</button>
     </figure>
   </div>
 </section>
@@ -446,8 +444,6 @@
           more: "Mehr erfahren",
           badges: { formats: "9 Formate", browser: "Bis 20 MB im Browser", free: "Kostenlos", noSignup: "Ohne Anmeldung" },
           videoLabel: "Animation: Audiobalken laufen durch einen leuchtenden Ring. Dazu der Schriftzug „Audio Konverter“ mit den Formaten MP3, WAV, FLAC, OGG, AAC, M4A und OPUS.",
-          videoPause: "Animation anhalten",
-          videoPlay: "Animation abspielen",
         },
         features: {
           eyebrow: 'Vorteile',
@@ -511,8 +507,6 @@
           more: "Learn more",
           badges: { formats: "9 formats", browser: "Up to 20 MB in your browser", free: "Free", noSignup: "No sign-up" },
           videoLabel: "Animation: Audio bars run through a glowing ring. The title “Audio Converter” appears with the formats MP3, WAV, FLAC, OGG, AAC, M4A and OPUS.",
-          videoPause: "Pause animation",
-          videoPlay: "Play animation",
         },
         features: {
           eyebrow: 'Benefits',
@@ -668,34 +662,16 @@
   }
 
   /* ---------------------------------------------------------------
-     HERO-VIDEO — startet nur, wenn keine reduzierte Bewegung gewünscht ist;
-     die Schaltfläche hält es an und startet es wieder (WCAG 2.2.2)
+     HERO-VIDEO — läuft beim Öffnen einmal und bleibt auf dem letzten Bild stehen.
+     Bei reduzierter Bewegung startet es nicht; das Standbild (poster) bleibt.
      --------------------------------------------------------------- */
   function initHeroVideo() {
     var video = document.getElementById('hero-video');
-    var toggle = document.getElementById('hero-video-toggle');
-    if (!video || !toggle) return;
-
-    function label() {
-      var t = translations[getLocale()] || translations.de;
-      var key = video.paused ? 'landing.hero.videoPlay' : 'landing.hero.videoPause';
-      toggle.textContent = getNestedValue(t, key) || toggle.textContent;
-      toggle.setAttribute('aria-pressed', video.paused ? 'true' : 'false');
-      toggle.setAttribute('data-i18n', key);
+    if (!video) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      video.removeAttribute('autoplay');
+      video.pause();
     }
-
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) video.pause();
-    toggle.addEventListener('click', function() {
-      if (video.paused) {
-        var started = video.play();
-        if (started && started.catch) started.catch(function() {});
-      } else {
-        video.pause();
-      }
-    });
-    video.addEventListener('play', label);
-    video.addEventListener('pause', label);
-    label();
   }
 
   /* ---------------------------------------------------------------
