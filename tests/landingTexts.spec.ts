@@ -95,4 +95,11 @@ describe('Landingpage-Texte', () => {
     expect(inlineDe).toContain('videoLabel:')
     expect(en).toContain('videoLabel:')
   })
+
+  it('liefert ein echtes Video aus (nicht leer, WebM-Kennung)', () => {
+    const video = readFileSync(resolve(root, 'public/audio-konverter-landingpage.webm'))
+    expect(video.length).toBeGreaterThan(100_000)
+    // EBML-Kopf jeder WebM-/Matroska-Datei
+    expect([...video.subarray(0, 4)]).toEqual([0x1a, 0x45, 0xdf, 0xa3])
+  })
 })
