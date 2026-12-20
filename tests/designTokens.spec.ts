@@ -473,9 +473,13 @@ describe('index.html', () => {
     )
   })
 
-  it('zeigt das Hero-Bild im Seitenverhältnis der Datei (2752 × 1536)', () => {
-    expect(indexHtml).toMatch(/src="\/audio-konverter-hero\.webp"\s+width="2752"\s+height="1536"/)
-    expect(audioLayoutCss).not.toMatch(/aspect-ratio: 16 \/ 9/)
+  it('zeigt im Hero das Video im Seitenverhältnis 16:9, das Hero-Bild bleibt Standbild', () => {
+    expect(indexHtml).toMatch(/<video\s+id="hero-video"\s+poster="\/audio-konverter-hero\.webp"/)
+    expect(indexHtml).toMatch(
+      /<source src="\/audio-konverter-landingpage\.webm" type="video\/webm">/
+    )
+    expect(indexHtml).toMatch(/width="1920"\s+height="1080"/)
+    expect(audioLayoutCss).toMatch(/\.audio-landing__media video \{[^}]*aspect-ratio: 16 \/ 9;/)
   })
 
   it('baut die Landingpage wie der MP3 Konverter auf (Kennzeilen, Schritte, Abschluss)', () => {
