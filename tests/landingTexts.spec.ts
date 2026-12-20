@@ -82,4 +82,17 @@ describe('Landingpage-Texte', () => {
     expect(html).not.toMatch(/font-?awesome|class="fa[srb]? |\bfa-[a-z]/i)
     expect(pkg).not.toMatch(/fortawesome/)
   })
+
+  it('hat ein stummes Hero-Video mit Standbild, Beschriftung und Pause-Taste in DE und EN', () => {
+    expect(landing).toMatch(/<video[^>]*\sautoplay\s+muted\s+loop\s+playsinline/)
+    expect(landing).toMatch(/data-i18n-label="landing\.hero\.videoLabel"/)
+    expect(landing).toMatch(/id="hero-video-toggle"[^>]*aria-controls="hero-video"/)
+    expect(landing).not.toMatch(/<img[^>]*audio-konverter-hero/)
+    expect(html).toContain('(prefers-reduced-motion: reduce)')
+    const en = html.slice(html.indexOf('\n    en: {'))
+    for (const key of ['videoLabel', 'videoPause', 'videoPlay']) {
+      expect(inlineDe).toContain(`${key}:`)
+      expect(en).toContain(`${key}:`)
+    }
+  })
 })
