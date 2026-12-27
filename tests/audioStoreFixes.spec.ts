@@ -94,6 +94,42 @@ describe('B1: Lokal/Server', () => {
     expect(store.audioFiles.every((f) => !f.processedLocally)).toBe(true)
   })
 
+  it('zählt nur erfolgreiche Rückfälle: scheitert auch der Server, zählt die Datei nicht mit', async () => {
+    shouldProcessLocally.mockReturnValue(true)
+    convertLocally.mockRejectedValue(new Error('wasm_empty_output'))
+    post.mockRejectedValueOnce(new Error('conversion_failed'))
+    post.mockResolvedValueOnce(serverOk())
+    const store = useAudioStore()
+    const [broken, ok] = store.addFiles([audioFile('kaputt.mp3'), audioFile('b.wav')])
+    await flush()
+
+    await store.convertAllFiles()
+
+    expect(byId(store.audioFiles, broken.id).status).toBe('error')
+    expect(byId(store.audioFiles, ok.id).status).toBe('completed')
+    expect(store.lastRunServerFallbacks).toBe(1)
+  })
+
+  it('zählt einen Rückfall nicht mit, der auf dem Server abgebrochen wurde', async () => {
+    shouldProcessLocally.mockReturnValue(true)
+    convertLocally.mockRejectedValue(new Error('wasm_empty_output'))
+    post.mockImplementation((_url, _data, config) =>
+      pendingUntilAborted(config?.signal as AbortSignal)
+    )
+    const store = useAudioStore()
+    const [file] = store.addFiles([audioFile()])
+    await flush()
+
+    const run = store.convertAllFiles()
+    await flush()
+    expect(post).toHaveBeenCalledTimes(1)
+    store.cancelConversion()
+
+    expect(await run).toEqual({ cancelled: true })
+    expect(byId(store.audioFiles, file.id).status).toBe('pending')
+    expect(store.lastRunServerFallbacks).toBe(0)
+  })
+
   it('„Abbrechen“ beendet auch das Warten auf FFmpeg.wasm', async () => {
     shouldProcessLocally.mockReturnValue(true)
     loadFFmpeg.mockImplementation(() => new Promise<Loaded>(() => {}))

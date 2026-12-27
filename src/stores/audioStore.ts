@@ -64,6 +64,9 @@ export const useAudioStore = defineStore('audio', () => {
   const isPreparing = ref(false)
   // Dateien bis 20 MB, die im letzten Lauf statt im Browser auf dem Server umgewandelt wurden
   const lastRunServerFallbacks = ref(0)
+  // Ergebnis des letzten Laufs; abgebrochene und entfernte Dateien zählen in keinem von beiden
+  const lastRunCompleted = ref(0)
+  const lastRunFailed = ref(0)
 
   // Steuert den Abbruch des laufenden Konvertierungslaufs (Server + WASM)
   let abortController: AbortController | null = null
@@ -226,9 +229,12 @@ export const useAudioStore = defineStore('audio', () => {
       // Sichtbar machen: Die Datei geht jetzt doch auf den Server
       const file = audioFiles.value.find((f) => f.id === fileData.id)
       if (file) file.processedLocally = false
-      serverFallbacks++
       localRunningId = null
-      return convertFileRemotely(fileData, settings, signal)
+      const result = await convertFileRemotely(fileData, settings, signal)
+      // Erst nach dem Ergebnis zählen: Die Meldung gilt nur für Dateien, die der
+      // Server wirklich umgewandelt hat, nicht für gescheiterte oder abgebrochene.
+      if (result.success) serverFallbacks++
+      return result
     } finally {
       if (localRunningId === fileData.id) localRunningId = null
     }
@@ -355,9 +361,12 @@ export const useAudioStore = defineStore('audio', () => {
     const signal = fileSignal(fileData.id, runSignal)
     try {
       if (signal.aborted) return { success: false, error: 'cancelled' }
-      return isLocal(fileData)
+      const result = isLocal(fileData)
         ? await convertFileLocally(fileData, settings, signal)
         : await convertFileRemotely(fileData, settings, signal)
+      if (result.success) lastRunCompleted.value++
+      else if (!signal.aborted) lastRunFailed.value++
+      return result
     } finally {
       fileAborts.delete(fileData.id)
     }
@@ -400,6 +409,8 @@ export const useAudioStore = defineStore('audio', () => {
     isConverting.value = true
     isCancelling.value = false
     serverFallbacks = 0
+    lastRunCompleted.value = 0
+    lastRunFailed.value = 0
     // Frischen Abbruch-Controller für diesen Lauf erstellen
     abortController = new AbortController()
     const signal = abortController.signal
@@ -516,6 +527,8 @@ export const useAudioStore = defineStore('audio', () => {
     wasmFailed,
     isPreparing,
     lastRunServerFallbacks,
+    lastRunCompleted,
+    lastRunFailed,
     hasFiles,
     hasConvertedFiles,
     fileCount,

@@ -163,13 +163,24 @@ const qualityInfo = computed((): string =>
   describeQuality(audioStore.currentFormat, audioStore.currentQuality)
 )
 
+/** Abschlussmeldung: „Fertig!“ nur, wenn alle Dateien des Laufs gelungen sind. */
+function showResultToast(completed: number, failed: number): void {
+  if (failed === 0) {
+    if (completed > 0) showToast('success', t('toast.conversionComplete'))
+  } else if (completed === 0) {
+    showToast('error', t('toast.conversionFailed'))
+  } else {
+    showToast('warning', t('status.completedOf', { completed, total: completed + failed }))
+  }
+}
+
 async function startConversion(): Promise<void> {
   try {
     const { cancelled } = await audioStore.convertAllFiles()
     if (cancelled) {
       showToast('info', t('toast.conversionCancelled'))
     } else {
-      showToast('success', t('toast.conversionComplete'))
+      showResultToast(audioStore.lastRunCompleted, audioStore.lastRunFailed)
     }
     const fallbacks = audioStore.lastRunServerFallbacks
     if (fallbacks > 0) {
