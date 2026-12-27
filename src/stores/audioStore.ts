@@ -226,9 +226,12 @@ export const useAudioStore = defineStore('audio', () => {
       // Sichtbar machen: Die Datei geht jetzt doch auf den Server
       const file = audioFiles.value.find((f) => f.id === fileData.id)
       if (file) file.processedLocally = false
-      serverFallbacks++
       localRunningId = null
-      return convertFileRemotely(fileData, settings, signal)
+      const result = await convertFileRemotely(fileData, settings, signal)
+      // Erst nach dem Ergebnis zählen: Die Meldung gilt nur für Dateien, die der
+      // Server wirklich umgewandelt hat, nicht für gescheiterte oder abgebrochene.
+      if (result.success) serverFallbacks++
+      return result
     } finally {
       if (localRunningId === fileData.id) localRunningId = null
     }
